@@ -1,6 +1,13 @@
 inherit_gem:
   rubocop-rails-omakase: rubocop.yml
 
+AllCops:
+  inherit_mode:
+    merge:
+      - Exclude
+  Exclude:
+    - "milo/node_modules/**/*"
+
 require:
   - ./lib/rubocop/cop/sure/sorted_list
   - ./lib/rubocop/cop/sure/no_ai_env

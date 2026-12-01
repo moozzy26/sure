@@ -29,10 +29,11 @@ export function keepSureBeforeImport() { beforeImport = true; }
 
 export async function saveSureData(data: Data) {
   if (revision === undefined) throw new Error("Reload Milo before saving.");
-  const result = await sureRequest("data", "PUT", { milo: { data: validateData(data), revision, before_import: beforeImport } });
+  const preserveRecovery = beforeImport;
+  beforeImport = false;
+  const result = await sureRequest("data", "PUT", { milo: { data: validateData(data), revision, before_import: preserveRecovery } });
   if (!Number.isSafeInteger(result.revision) || result.revision !== revision + 1) throw new Error("Reload Milo to verify this save.");
   revision = result.revision;
-  beforeImport = false;
 }
 
 export async function sureRecovery(): Promise<Data> {

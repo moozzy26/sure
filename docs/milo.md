@@ -52,6 +52,7 @@ npm run --prefix milo typecheck
 npm run --prefix milo build
 ruby test/models/milo/document_test.rb
 bin/rails test test/controllers/milo_controller_test.rb
+DISABLE_PARALLELIZATION=true bin/rails test test/system/milo_test.rb
 bin/rails test
 ```
 
@@ -62,5 +63,7 @@ The Android sources live under `milo/android`. `npm run --prefix milo build:andr
 ## Verification boundaries
 
 Unit tests cover money, dates, legacy backups, voice parsing/recognition lifecycle, Traccar parsing and transport, and the Sure storage client. Ruby document tests exercise server-side input validation independently of a database. Rails controller tests cover authentication, preview access, per-user storage, stale revisions, import recovery, currency checks and transaction copying.
+
+The Milo system test uses a real browser and Rails backend to verify task persistence after reload and repeat-safe copying into a Sure account.
 
 Browser checks against a test-only backend establish rendered frontend behavior; they do not establish Rails endpoint behavior. The Rails tests must run with the repository's required Ruby and an isolated PostgreSQL test database before this branch is pushed. Real microphone accuracy, closed-app Android alarms, a live Traccar device and a production Sure deployment require their respective runtime environments.

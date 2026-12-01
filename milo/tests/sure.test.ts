@@ -32,6 +32,11 @@ test("Sure storage uses the session, detects conflicts and preserves import reco
     assert.equal(JSON.parse(calls.at(-1)!.options.body as string).milo.revision, 1);
     status = 403;
     await assert.rejects(sureRequest("accounts"), /sign-in/);
+    keepSureBeforeImport(); status = 422;
+    await assert.rejects(saveSureData(emptyData()), /could not save/);
+    status = 200; payload = { revision: 2 };
+    await saveSureData(emptyData());
+    assert.equal(JSON.parse(calls.at(-1)!.options.body as string).milo.before_import, false);
     status = 200; payload = { data: null };
     await assert.rejects(sureRecovery(), /No previous/);
     payload = { data: emptyData() };
