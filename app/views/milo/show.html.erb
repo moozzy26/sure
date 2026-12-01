@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="milo-user" content="<%= Current.user.id %>">
+    <title><%= t("milo.title") %></title>
+    <%= csrf_meta_tags %>
+    <% @bundle.fetch("css", []).each do |file| %>
+      <%= stylesheet_link_tag "/milo-assets/#{file}" %>
+    <% end %>
+    <%= javascript_include_tag "/milo-assets/#{@bundle.fetch('file')}", type: "module", nonce: true %>
+  </head>
+  <body>
+    <nav class="sureNavigation" aria-label="<%= t("milo.navigation") %>">
+      <%= link_to t("milo.back"), root_path %>
+      <span><%= t("milo.preview") %></span>
+    </nav>
+    <div id="root"></div>
+    <noscript><%= t("milo.javascript_required") %></noscript>
+  </body>
+</html>

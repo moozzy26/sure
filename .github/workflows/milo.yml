@@ -1,0 +1,26 @@
+name: Milo
+
+on:
+  push:
+    paths: ["milo/**", "public/milo-assets/**", ".github/workflows/milo.yml"]
+  pull_request:
+    paths: ["milo/**", "public/milo-assets/**", ".github/workflows/milo.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  companion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: milo/package-lock.json
+      - run: npm ci --prefix milo
+      - run: npm run --prefix milo test
+      - run: npm run --prefix milo typecheck
+      - run: npm run --prefix milo build
+      - run: git diff --exit-code -- public/milo-assets

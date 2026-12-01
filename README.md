@@ -1,3 +1,13 @@
+## Milo integration fork
+
+This fork adds the complete Milo companion to Sure: reminders, task lists, saved places, voice capture, money entries, future earnings, budgets, savings goals, backup import/export and optional Traccar tracking. Enable **Settings → Preferences → Preview features**, then open **Milo** in the navigation.
+
+Milo records are private to the signed-in Sure user and stored on the Sure server. Existing standalone Android records can be brought in through **Milo → More → Import backup**. **More → Milo and Sure** explicitly copies money entries to a writable cash account in the same currency. See [Milo integration and verification](docs/milo.md) for operation, build commands and platform limits.
+
+Based on Sure and the original Maybe Finance project; this fork is not affiliated with or endorsed by Maybe Finance Inc. The original AGPLv3 license is retained.
+
+---
+
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/we-promise/sure)
 [![View performance data on Skylight](https://badges.skylight.io/typical/s6PEZSKwcklL.svg)](https://oss.skylight.io/app/applications/s6PEZSKwcklL)
 [![Dosu](https://raw.githubusercontent.com/dosu-ai/assets/main/dosu-badge.svg)](https://app.dosu.dev/a72bdcfd-15f5-4edc-bd85-ea0daa6c3adc/ask)

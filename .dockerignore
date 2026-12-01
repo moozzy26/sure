@@ -43,3 +43,8 @@
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+
+/milo/node_modules/
+/milo/android/
+/milo/mobile-dist/
+/vendor/whisper.cpp/

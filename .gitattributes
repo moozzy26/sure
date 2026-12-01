@@ -16,3 +16,7 @@ bin/* text eol=lf
 *.sh text eol=lf
 *.rb text eol=lf
 .devcontainer/.bashrc text eol=lf
+
+# Milo build artifacts and Windows Gradle launcher
+public/milo-assets/** linguist-generated
+milo/android/gradlew.bat text eol=crlf

@@ -19,6 +19,9 @@ else
   ].compact
 end %>
 
+<% mobile_nav_items << preview_gated_nav_item({ name: t("milo.nav"), path: milo_path, icon: "notebook-pen", icon_custom: false, active: page_active?(milo_path) }) unless Current.user.guest? %>
+<% mobile_nav_items.compact! %>
+
 <% desktop_nav_items = mobile_nav_items.reject { |item| item[:mobile_only] } %>
 <% expanded_sidebar_class = "w-full" %>
 <% collapsed_sidebar_class = "w-0 overflow-hidden" %>

@@ -2,6 +2,13 @@ require "sidekiq/web"
 require "sidekiq/cron/web"
 
 Rails.application.routes.draw do
+  get "milo", to: "milo#show", as: :milo
+  get "milo/data", to: "milo#data"
+  put "milo/data", to: "milo#update"
+  get "milo/recovery", to: "milo#recovery"
+  get "milo/accounts", to: "milo#accounts"
+  post "milo/transactions", to: "milo#transactions"
+
   resources :web_push_subscriptions, only: [ :create, :show, :destroy ] do
     post :test_notification, on: :member
   end
