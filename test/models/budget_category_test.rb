@@ -161,6 +161,9 @@ class BudgetCategoryTest < ActiveSupport::TestCase
   # so a parent's figure includes theirs too. Payments outside the budget
   # period belong to another month.
   test "bills_paid sums the period's bill payments, subcategories included" do
+    # Both payments must have happened, even when the suite runs on the first.
+    travel_to @budget.start_date + 2.days
+
     rent = create_bill(category: @parent_category, amount: 30, name: "Parent bill")
     dinner_club = create_bill(category: @subcategory_with_limit, amount: 120, name: "Dinner club")
     pay_bill(rent, date: @budget.start_date)
