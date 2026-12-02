@@ -53,12 +53,22 @@ class AccountStatementImportConcurrencyTest < ActiveSupport::TestCase
     Timeout.timeout(10) { inserted.pop }
 
     deleter_pid = Queue.new
+    begin_delete = Queue.new
     deleter = in_thread do |connection|
       deleter_pid << connection.select_value("SELECT pg_backend_pid()")
+      begin_delete.pop
       AccountStatement.find(@statement.id).destroy
     end
 
-    assert_waits_on_lock deleter, Timeout.timeout(10) { deleter_pid.pop }
+    pid = Timeout.timeout(10) { deleter_pid.pop }
+    ActiveRecord::Base.cache do
+      # A cached pre-lock observation must not hide the subsequent lock wait.
+      assert_not_equal "Lock", ActiveRecord::Base.connection.select_value(
+        "SELECT wait_event_type FROM pg_stat_activity WHERE pid = #{Integer(pid)}"
+      )
+      begin_delete << true
+      assert_waits_on_lock deleter, pid
+    end
     release << true
     assert creator.join(10)
     assert_raises(ActiveRecord::InvalidForeignKey) { deleter.value }
@@ -112,9 +122,11 @@ class AccountStatementImportConcurrencyTest < ActiveSupport::TestCase
       deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 10
       loop do
         flunk "finished without waiting for the other transaction" if thread.join(0.01)
-        wait_event_type = ActiveRecord::Base.connection.select_value(
-          "SELECT wait_event_type FROM pg_stat_activity WHERE pid = #{Integer(pid)}"
-        )
+        wait_event_type = ActiveRecord::Base.uncached do
+          ActiveRecord::Base.connection.select_value(
+            "SELECT wait_event_type FROM pg_stat_activity WHERE pid = #{Integer(pid)}"
+          )
+        end
         break if wait_event_type == "Lock"
         flunk "never waited on the other transaction's lock" if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
       end
