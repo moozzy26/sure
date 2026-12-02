@@ -36,7 +36,7 @@ import TraccarTracking from "./components/TraccarTracking";
 import {Preferences} from "../lib/preferences";
 import {inSure} from "../lib/sure";
 import SureAccount from "./components/SureAccount";
-import SureLauncher from "./components/SureLauncher";
+import ServerConnection from "./components/ServerConnection";
 import VoiceCommands from "./components/VoiceCommands";
 type Tab = "home" | "reminders" | "tasks" | "places" | "money" | "settings";
 const tabs: [Tab, string, string][] = [
@@ -50,13 +50,18 @@ const toInput = (iso: string) => {
   const d = new Date(iso);
   return `${localDay(d)}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 };
-export default function Home() {
+export default function App() {
+  if (native() && !inSure() && new URLSearchParams(window.location.search).get("mode") !== "offline") return <ServerConnection />;
+  return <Home />;
+}
+
+function Home() {
   const [data, setData] = useState<Data>(emptyData);
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
-  const [tab, setTab] = useState<Tab>("reminders");
+  const [tab, setTab] = useState<Tab>(() => { const section = new URLSearchParams(window.location.search).get("tab"); return ["home", "reminders", "tasks", "places", "money", "settings"].includes(section || "") ? section as Tab : "reminders"; });
   const [moneySection, setMoneySection] = useState<"overview"|"activity"|"incoming"|"goals">("overview");
   const [voiceOpen,setVoiceOpen]=useState(false);
   const [voiceSession,setVoiceSession]=useState(0);
@@ -415,7 +420,7 @@ export default function Home() {
               }}
             >
               <Icon name={icon}/>
-              {label}
+              {inSure() && id === "money" ? "Notebook" : label}
             </button>
           ))}
         </nav>
@@ -545,7 +550,7 @@ export default function Home() {
                         aria-pressed={filter === id}
                         onClick={() => setFilter(id)}
                       >
-                        {label}
+                        {inSure() && id === "money" ? "Notebook" : label}
                       </button>
                     ))}
                   </div>
@@ -941,6 +946,7 @@ export default function Home() {
             )}
             {tab === "money" && (
               <>
+                {inSure() && <p className="hint">Money notebook · These companion records are separate from your Sure accounts. Manage your finances from the main dashboard; copy received income and expenses from More when needed.</p>}
                 <div className="moneyHeading"><h1>{moneySection==="overview"?"My money":moneySection==="activity"?"Daily activity":moneySection==="incoming"?"Future earnings":"My goals"}</h1><label><span className="srOnly">Viewing month</span><input aria-label="Viewing month" type="month" required value={month} onChange={e=>{if(e.target.value)setMonth(e.target.value);}}/></label></div>
                 {moneySection!=="overview"&&<button className="moneyBack" onClick={()=>setMoneySection("overview")}><Icon name="arrow" size={18}/>My money</button>}
                 <nav className="moneyTabs" aria-label="Money sections" hidden={moneySection==="overview"}>{(["overview","activity","incoming","goals"] as const).map(section=><button key={section} aria-current={moneySection===section?"page":undefined} onClick={()=>setMoneySection(section)}>{section[0].toUpperCase()+section.slice(1)}</button>)}</nav>
@@ -1295,8 +1301,8 @@ export default function Home() {
             )}
             {tab === "settings" && (
               <div className="contentGrid">
-                {inSure() ? <SureAccount data={data} /> : <SureLauncher />}
-                <section className="panel moreMenu"><h2>More from Milo</h2><p>Milo 1.7.0 · Voice, reminders & Sure</p><button onClick={()=>setTab("tasks")}>Lists</button><button onClick={()=>setTab("places")}>Places</button><button onClick={()=>{setTab("money");setMoneySection("incoming");}}>Future earnings</button><h3>Settings</h3></section>
+                {inSure() ? <SureAccount data={data} /> : <ServerConnection embedded />}
+                <section className="panel moreMenu"><h2>More from Milo</h2><p>Milo 2.0.0 · Built on Sure</p><button onClick={()=>setTab("tasks")}>Lists</button><button onClick={()=>setTab("places")}>Places</button><button onClick={()=>{setTab("money");setMoneySection("incoming");}}>Future earnings</button><h3>Settings</h3></section>
                 <section className="panel">
                   <div className="panelHead">
                     <h2>Milo on your phone</h2>

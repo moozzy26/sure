@@ -1,0 +1,23 @@
+<%= render DS::Card.new(id: "milo-day", class: "mb-6 gap-4", aria: { label: t("milo.dashboard.title") }) do %>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="space-y-1">
+      <h2 class="text-lg font-medium text-primary"><%= t("milo.dashboard.title") %></h2>
+      <p class="text-sm text-secondary"><%= t("milo.dashboard.subtitle") %></p>
+    </div>
+    <%= render DS::Link.new(text: t("milo.dashboard.open"), href: milo_path, variant: "secondary", icon: "notebook-pen") %>
+  </div>
+  <div class="flex flex-wrap gap-3">
+    <%= render DS::Link.new(text: t("milo.dashboard.reminders", count: overview.reminder_count), href: milo_path(tab: "reminders"), variant: "outline", icon: "bell") %>
+    <%= render DS::Link.new(text: t("milo.dashboard.tasks", count: overview.task_count), href: milo_path(tab: "tasks"), variant: "outline", icon: "list-checks") %>
+    <%= render DS::Link.new(text: t("milo.dashboard.places", count: overview.place_count), href: milo_path(tab: "places"), variant: "outline", icon: "map-pin") %>
+  </div>
+  <% if overview.reminders.any? %>
+    <ul class="space-y-2 text-sm text-primary">
+      <% overview.reminders.each do |reminder| %>
+        <li class="flex items-center gap-2"><%= icon "circle", size: "sm" %><span><%= reminder.fetch("title") %></span></li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-sm text-secondary"><%= t("milo.dashboard.empty") %></p>
+  <% end %>
+<% end %>

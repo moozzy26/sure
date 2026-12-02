@@ -40,4 +40,30 @@ class MiloTest < ApplicationSystemTestCase
     assert_equal 1, copied.count
     assert_equal BigDecimal("12.50"), copied.first.amount
   end
+
+  test "Sure remains the home and opens Milo tools from the dashboard" do
+    visit root_path
+    assert_selector "#netWorthChart"
+    page.save_screenshot(Rails.root.join("tmp/screenshots/milo-sure-dashboard-desktop.png"))
+    page.driver.browser.manage.window.resize_to(430, 932)
+    assert_equal false, page.evaluate_script("document.documentElement.scrollWidth > window.innerWidth")
+    page.save_screenshot(Rails.root.join("tmp/screenshots/milo-sure-dashboard-mobile.png"))
+    within "#milo-day" do
+      assert_text "Your day, alongside your finances"
+      click_link "0 tasks to do"
+    end
+    assert_current_path milo_path(tab: "tasks")
+    assert_selector "h2", text: "Your lists"
+    fill_in "Pick up groceries", with: "Plan tomorrow"
+    click_button "Add task", exact: true
+    assert_selector ".record", text: "Plan tomorrow"
+    click_link "Back to dashboard"
+    assert_current_path root_path
+    within "#milo-day" do
+      assert_text "1 task to do"
+      click_link "0 saved places"
+    end
+    assert_current_path milo_path(tab: "places")
+    assert_selector "h2", text: "Your saved places"
+  end
 end

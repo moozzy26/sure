@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# One personal-use instance keeps Rails and Sidekiq on the same upload volume.
+# Stop both if either exits so the host restarts a healthy pair.
+./bin/rails db:prepare
+bundle exec sidekiq &
+worker_pid=$!
+./bin/rails server -b 0.0.0.0 -p "${PORT:-3000}" &
+web_pid=$!
+cleanup() {
+  trap - TERM INT EXIT
+  kill -TERM "$web_pid" "$worker_pid" 2>/dev/null || true
+  wait "$web_pid" "$worker_pid" 2>/dev/null || true
+}
+trap cleanup TERM INT EXIT
+set +e
+wait -n "$web_pid" "$worker_pid"
+status=$?
+# An unexpected clean exit also needs a restart.
+if [ "$status" -eq 0 ]; then status=1; fi
+exit "$status"

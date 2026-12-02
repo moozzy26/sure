@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Native equivalents of Milo's paper, ink and purple semantic tokens. -->
+    <color name="milo_paper">#F8F7F2</color>
+    <color name="milo_ink">#252526</color>
+    <color name="milo_accent">#7762D7</color>
+    <style name="AppTheme.Finance" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:colorAccent">@color/milo_accent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/milo_paper</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+    <string name="finance_title">Milo · Built on Sure</string>
+    <string name="finance_close">Close app</string>
+    <string name="finance_back">Back</string>
+    <string name="finance_menu">App menu</string>
+    <string name="finance_refresh">Reload</string>
+    <string name="finance_print">Print or save PDF</string>
+    <string name="finance_retry">Retry</string>
+    <string name="finance_loading">Loading Milo…</string>
+    <string name="finance_error">Milo could not load. Check your connection and server address, then retry.</string>
+    <string name="finance_tls_error">The server’s secure connection could not be verified. Nothing was sent over an insecure connection.</string>
+    <string name="finance_export_success">Export saved</string>
+    <string name="finance_export_failure">Export could not be saved. Check your connection and try again.</string>
+    <string name="finance_export_busy">Finish the current export first.</string>
+    <string name="finance_import_title">Choose a file to import</string>
+</resources>

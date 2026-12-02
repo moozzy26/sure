@@ -66,7 +66,7 @@ public class MiloFlowsTest {
   }
   void launch(JSONObject data) throws Exception {
     assertTrue(preferences.edit().putString(KEY,data.toString()).commit());
-    scenario=ActivityScenario.launch(MainActivity.class);
+    scenario=ActivityScenario.launch(new android.content.Intent(context, MainActivity.class).putExtra("offline", true));
     waitText("1 open reminder",20000);
     js("localStorage.removeItem('milo-voice-draft-v1')");
     context.getSharedPreferences("MiloVoice",0).edit().clear().commit();

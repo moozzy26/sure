@@ -39,7 +39,7 @@ public class MiloProductionTest extends MiloFlowsTest {
   }
   @Test public void productionFormsAndNumericBudget() throws Exception {
     JSONObject d=fixture(3600).put("entries",new JSONArray()).put("tasks",new JSONArray()).put("places",new JSONArray()).put("goals",new JSONObject());
-    launch(d);
+    launch(d); tab("Reminders");
     input("#reminderForm input:not([type])", "Pay rent QA");
     input("#reminderForm input[type=datetime-local]", java.time.LocalDateTime.now().plusHours(2).format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm")));
     click("Add reminder"); waitStoredCount("reminders",2); waitText("Pay rent QA",10000);

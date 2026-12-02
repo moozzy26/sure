@@ -101,11 +101,15 @@ public class MiloSpeechPlugin extends Plugin {
         transcribing=true;phase("transcribing");WhisperEngine.resetCancellation();
         if(cancelled){Arrays.fill(samples,(short)0);return;}
         String text=WhisperEngine.transcribe(getContext(),samples);
-        if(cancelled)return;
-        if(text.isEmpty())throw new IllegalStateException("No clear speech was heard. Check that the sound meter moves, move closer to the microphone, and try again.");
-        String id=UUID.randomUUID().toString();
-        if(!getContext().getSharedPreferences("MiloVoice",0).edit().putString("text",text).putString("id",id).commit())throw new IllegalStateException("Could not keep the transcript. Check free storage and retry.");
-        JSObject result=new JSObject();result.put("text",text);result.put("id",id);call.resolve(result);
+        synchronized(this){
+          // Logout and transcript persistence share this lock: a finished worker
+          // must never repopulate another user's pending transcript after logout.
+          if(cancelled)return;
+          if(text.isEmpty())throw new IllegalStateException("No clear speech was heard. Check that the sound meter moves, move closer to the microphone, and try again.");
+          String id=UUID.randomUUID().toString();
+          if(!getContext().getSharedPreferences("MiloVoice",0).edit().putString("text",text).putString("id",id).commit())throw new IllegalStateException("Could not keep the transcript. Check free storage and retry.");
+          JSObject result=new JSObject();result.put("text",text);result.put("id",id);call.resolve(result);
+        }
       }catch(Throwable e){
         if(!cancelled)call.reject(e instanceof UnsatisfiedLinkError?"Offline voice is unavailable on this device architecture.":e instanceof SecurityException?"Microphone permission is blocked. Open Milo's app settings and allow Microphone.":e.getMessage()==null?"Offline voice failed. Please try again.":e.getMessage());
       }finally{
@@ -130,6 +134,10 @@ public class MiloSpeechPlugin extends Plugin {
     cancelled=true;recording=false;
     if(transcribing){try{WhisperEngine.cancel();}catch(Throwable ignored){}}
     if(active&&!workerStarted){PluginCall call=pending;pending=null;active=false;if(call!=null){JSObject r=new JSObject();r.put("cancelled",true);r.put("text","");call.resolve(r);}phase("idle");}
+  }
+  synchronized void clearSession(){
+    cancelVoice();
+    getContext().getSharedPreferences("MiloVoice",0).edit().clear().commit();
   }
   @PluginMethod public void openSettings(PluginCall call){
     getActivity().runOnUiThread(()->{try{getActivity().startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getContext().getPackageName())));call.resolve();}catch(Exception e){call.reject("Open Android Settings → Apps → Milo → Permissions → Microphone.");}});
