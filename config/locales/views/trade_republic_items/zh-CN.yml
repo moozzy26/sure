@@ -25,7 +25,7 @@ zh-CN:
       setup_accounts: "设置账户"
       delete: "删除"
       accounts_need_setup: "账户需要设置"
-      accounts_need_setup_description: "您的 Trade Republic 账户需要关联到 Sure 账户。"
+      accounts_need_setup_description: "您的 Trade Republic 账户需要关联到 Milo 账户。"
       no_accounts_discovered: "尚未发现 Trade Republic 账户。"
       no_accounts_discovered_description: "完成登录并运行同步以发现您的账户。"
       data_quality:
@@ -70,7 +70,7 @@ zh-CN:
       status:
         fetching_accounts: "正在从 Trade Republic 获取账户..."
         no_accounts_found_title: "未找到账户。"
-        no_accounts_found_description: "Sure 无法找到 Trade Republic 账户。请检查您的会话是否仍然有效。"
+        no_accounts_found_description: "Milo 无法找到 Trade Republic 账户。请检查您的会话是否仍然有效。"
       available_accounts:
         title: "可用账户"
         account_type_investment: "投资组合"

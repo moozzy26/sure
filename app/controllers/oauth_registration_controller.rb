@@ -4,10 +4,9 @@ class OauthRegistrationController < ApplicationController
   # or are not OAuth redirects.
   FORBIDDEN_SCHEMES = %w[javascript data file about blob ws wss ftp mailto tel sms intent].freeze
   SCHEME_PATTERN = /\A[a-z][a-z0-9+\-.]*\z/.freeze
-  # Client names containing the word "Sure" are reserved for first-party apps
-  # (e.g. "Sure Mobile"), so a registered client cannot pose as one on the
-  # consent screen or share the mobile app's name.
-  RESERVED_CLIENT_NAME_WORD = "sure"
+  # Reserve the current and upstream app names so third-party OAuth clients
+  # cannot impersonate either first-party app on the consent screen.
+  RESERVED_CLIENT_NAME_WORDS = %w[milo sure].freeze
   # Lowercase Cyrillic, Greek and Armenian letters that look like the Latin
   # letters of "sure mobile" (NFKC keeps them apart), e.g. "Ѕurе" with a
   # Cyrillic Ѕ and е. Uppercase look-alikes such as М and В arrive here
@@ -124,14 +123,15 @@ class OauthRegistrationController < ApplicationController
       normalized = name.to_s.unicode_normalize(:nfkc).downcase.gsub(/[\p{Cf}\p{Mn}\p{Me}\p{Default_Ignorable_Code_Point}]/, "")
         .tr(CONFUSABLE_LETTERS, CONFUSABLE_LATIN)
       words = normalized.scan(/[[:alnum:]]+/)
-      reserved_prefix = "#{RESERVED_CLIENT_NAME_WORD}mobile"
-
-      words.each_index do |start|
-        joined = +""
-        words.drop(start).each do |word|
-          joined << word
-          return true if joined == RESERVED_CLIENT_NAME_WORD || joined.start_with?(reserved_prefix)
-          break unless reserved_prefix.start_with?(joined)
+      RESERVED_CLIENT_NAME_WORDS.each do |reserved_word|
+        reserved_prefix = "#{reserved_word}mobile"
+        words.each_index do |start|
+          joined = +""
+          words.drop(start).each do |word|
+            joined << word
+            return true if joined == reserved_word || joined.start_with?(reserved_prefix)
+            break unless reserved_prefix.start_with?(joined)
+          end
         end
       end
 

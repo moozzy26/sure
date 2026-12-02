@@ -80,7 +80,7 @@ pt-BR:
           mansa: Mansa
       assistant_settings:
         title: Assistente de IA
-        description: Escolha como o assistente de chat responde. O integrado usa diretamente o provedor de LLM configurado. O externo delega a um agente de IA remoto que pode acessar as ferramentas financeiras do Sure via MCP. A opção Nenhum no app remove o chat do app e mantém o MCP disponível para seus próprios agentes.
+        description: Escolha como o assistente de chat responde. O integrado usa diretamente o provedor de LLM configurado. O externo delega a um agente de IA remoto que pode acessar as ferramentas financeiras do Milo via MCP. A opção Nenhum no app remove o chat do app e mantém o MCP disponível para seus próprios agentes.
         type_label: Tipo de assistente
         type_builtin: Integrado (LLM direto)
         type_external: Externo (agente remoto)
@@ -99,7 +99,7 @@ pt-BR:
         token_help: O token de autenticação fornecido pelo seu agente externo. Ele é enviado como token Bearer em cada requisição.
         agent_id_label: Agente (obrigatório)
         agent_id_placeholder: main (padrão)
-        agent_id_help: O Sure carrega esta lista a partir da resposta de /v1/models do endpoint. O agente selecionado controla o roteamento; o modelo por trás dele é gerenciado pelo serviço externo.
+        agent_id_help: O Milo carrega esta lista a partir da resposta de /v1/models do endpoint. O agente selecionado controla o roteamento; o modelo por trás dele é gerenciado pelo serviço externo.
         agent_discovery_configure_first: Salve uma URL de endpoint e um token de API válidos para carregar os agentes disponíveis.
         external_agent_required: Selecione um agente externo antes de salvar.
         external_agent_invalid: Selecione um agente retornado pelo endpoint configurado.
@@ -109,8 +109,8 @@ pt-BR:
           title: Configuração de IA externa
           items:
             - Informe a URL completa do endpoint compatível com a OpenAI, terminando em /v1/chat/completions.
-            - O Sure descobre os agentes disponíveis em /v1/models depois que o endpoint e o token são salvos.
-            - O serviço externo escolhe o modelo por trás de cada agente; o Sure apenas seleciona a rota do agente.
+            - O Milo descobre os agentes disponíveis em /v1/models depois que o endpoint e o token são salvos.
+            - O serviço externo escolhe o modelo por trás de cada agente; o Milo apenas seleciona a rota do agente.
             - Erros de autenticação, endpoint ou agente são retornados pelo serviço externo. Consulte os logs dele quando uma requisição falhar.
         disconnect_title: Conexão externa
         disconnect_description: Remova a conexão com o assistente externo e volte a usar o assistente integrado.
@@ -199,7 +199,7 @@ pt-BR:
         access_token_placeholder: Insira seu token de acesso aqui
         uri_base_label: URL Base da API (Opcional)
         uri_base_placeholder: "https://api.openai.com/v1 (padrão)"
-        uri_base_local_help: "Para um modelo no seu próprio computador, informe o endpoint compatível com OpenAI, por exemplo Ollama em http://localhost:11434/v1, ou http://ollama:11434/v1 quando o Sure e o Ollama rodam como serviços do Docker Compose."
+        uri_base_local_help: "Para um modelo no seu próprio computador, informe o endpoint compatível com OpenAI, por exemplo Ollama em http://localhost:11434/v1, ou http://ollama:11434/v1 quando o Milo e o Ollama rodam como serviços do Docker Compose."
         model_label: Modelo (Opcional)
         model_placeholder: "gpt-4.1 (padrão)"
         model_function_calling_help: O assistente de IA lê seus dados por meio de chamadas de função, então escolha um modelo que o seu provedor documente como compatível com tools/function calling. Modelos sem esse recurso fazem o chat falhar com um erro pouco claro do provedor.
@@ -218,7 +218,7 @@ pt-BR:
         max_response_tokens_label: Máximo de tokens na resposta (opcional)
         max_response_tokens_help: "Tokens reservados para a resposta do modelo. Padrão: 512. Reduza para liberar espaço para um histórico mais longo."
         timeout_heading: Tempos limite
-        timeout_description: Controla por quanto tempo as chamadas a modelos compatíveis com OpenAI podem durar antes que o Sure desista. Aumente esses valores se você roda um modelo local em hardware lento.
+        timeout_description: Controla por quanto tempo as chamadas a modelos compatíveis com OpenAI podem durar antes que o Milo desista. Aumente esses valores se você roda um modelo local em hardware lento.
         openai_request_timeout_label: Tempo limite da requisição em segundos (opcional)
         openai_request_timeout_help: "Padrão: 60. Aplica-se a cada requisição HTTP compatível com OpenAI, incluindo categorização automática, detecção de estabelecimentos, chat, processamento de PDFs e chamadas ao vector store. OPENAI_REQUEST_TIMEOUT substitui este campo."
         ai_response_timeout_label: Tempo limite da resposta em segundos (opcional)
@@ -232,7 +232,7 @@ pt-BR:
         status_healthy: O Yahoo Finance está ativo e funcionando.
         status_rate_limited: O Yahoo Finance está limitando temporariamente as requisições.
         rate_limited_title: Limite de requisições do Yahoo Finance atingido.
-        rate_limited_message: Nenhuma ação é necessária. O Sure evitará novas verificações de status por 30 minutos. As operações de preços e taxas de câmbio continuam normalmente.
+        rate_limited_message: Nenhuma ação é necessária. O Milo evitará novas verificações de status por 30 minutos. As operações de preços e taxas de câmbio continuam normalmente.
         status_unavailable: O Yahoo Finance está indisponível no momento.
         unavailable_title: Não foi possível verificar o Yahoo Finance.
         unavailable_message: Não foi possível acessar o Yahoo Finance ou ele retornou uma resposta inesperada. Verifique sua conexão com a internet e tente novamente mais tarde.
@@ -257,7 +257,7 @@ pt-BR:
         usage: "%{used} de %{limit} requisições mensais usadas"
       chimnie_settings:
         title: Chimnie
-        description: Insira sua chave de API do Chimnie para avaliar imóveis residenciais no Reino Unido pelo UPRN. Crie uma chave gratuita em dashboard.chimnie.com (o cadastro exige um endereço de e-mail corporativo ou de domínio próprio; endereços do Gmail, Outlook e similares não são aceitos). As avaliações por UPRN são gratuitas e atualizadas mensalmente; o Sure as limita a 1.000 requisições por mês, o que você pode alterar com a variável de ambiente CHIMNIE_MAX_REQUESTS_PER_MONTH.
+        description: Insira sua chave de API do Chimnie para avaliar imóveis residenciais no Reino Unido pelo UPRN. Crie uma chave gratuita em dashboard.chimnie.com (o cadastro exige um endereço de e-mail corporativo ou de domínio próprio; endereços do Gmail, Outlook e similares não são aceitos). As avaliações por UPRN são gratuitas e atualizadas mensalmente; o Milo as limita a 1.000 requisições por mês, o que você pode alterar com a variável de ambiente CHIMNIE_MAX_REQUESTS_PER_MONTH.
         env_configured_message: Configurado com sucesso através da variável de ambiente CHIMNIE_API_KEY.
         label: Chave de API
         placeholder: Insira sua chave de API do Chimnie aqui

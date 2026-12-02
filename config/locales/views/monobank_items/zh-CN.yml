@@ -100,7 +100,7 @@ zh-CN:
       no_account_selected: 请选择要关联的 Monobank 账户。
     setup_accounts:
       title: 关联 Monobank 账户
-      subtitle: 选择每个 Monobank 卡片或储钱罐在 Sure 中的显示方式。
+      subtitle: 选择每个 Monobank 卡片或储钱罐在 Milo 中的显示方式。
       no_credentials: 请先配置 Monobank 凭据。
       api_error: 无法从 Monobank 刷新账户，因此改用上次同步保存的账户。
       no_accounts_to_setup: 没有需要设置的账户

@@ -12,14 +12,14 @@ pt-BR:
       not_authorized: A introdução está disponível apenas para usuários convidados.
       welcome: Boas-vindas!
       coming_soon: Experiência de introdução em breve
-      description: Estamos criando uma jornada de boas-vindas mais completa para conhecer seus objetivos, marcos e necessidades do dia a dia. Por enquanto, vá até a barra lateral do chat para começar uma conversa com o Sure e conte em que ponto você está na sua jornada financeira.
+      description: Estamos criando uma jornada de boas-vindas mais completa para conhecer seus objetivos, marcos e necessidades do dia a dia. Por enquanto, vá até a barra lateral do chat para começar uma conversa com o Milo e conte em que ponto você está na sua jornada financeira.
       start_chatting: Começar a conversar
     redis_configuration_error:
-      page_title: Configuração do Redis necessária - Sure
+      page_title: Configuração do Redis necessária - Milo
       heading: Configuração do Redis necessária
-      subheading: Sua instalação auto-hospedada do Sure precisa que o Redis esteja configurado corretamente.
+      subheading: Sua instalação auto-hospedada do Milo precisa que o Redis esteja configurado corretamente.
       why_required_title: Por que o Redis é necessário?
-      why_required_body: O Sure usa o Redis para executar os jobs em segundo plano do Sidekiq, em tarefas como sincronizar dados das contas, processar importações e outras operações em segundo plano que mantêm seus dados financeiros atualizados.
+      why_required_body: O Milo usa o Redis para executar os jobs em segundo plano do Sidekiq, em tarefas como sincronizar dados das contas, processar importações e outras operações em segundo plano que mantêm seus dados financeiros atualizados.
       view_setup_guide: Ver guia de configuração
       setup_guide_hint: Siga nosso guia completo de configuração do Docker para configurar o Redis
       refresh_hint: Depois de configurar o Redis, atualize esta página para continuar.

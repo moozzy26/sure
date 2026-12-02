@@ -1,0 +1,13 @@
+<% content_for :title, t("milo.open_source.title") %>
+<div class="space-y-4 text-primary">
+  <h1 class="text-xl font-medium"><%= t("milo.open_source.title") %></h1>
+  <p><%= t("milo.open_source.attribution") %></p>
+  <p><%= t("milo.open_source.license") %></p>
+  <ul class="space-y-2">
+    <li><%= link_to t("milo.open_source.source"), "https://github.com/moozzy26/sure/tree/feat/milo-companion", class: "underline", target: "_blank", rel: "noopener noreferrer" %></li>
+    <li><%= link_to t("milo.open_source.license_link"), "/milo-license.txt", class: "underline" %></li>
+    <li><%= link_to "Sure", "https://github.com/we-promise/sure", class: "underline", target: "_blank", rel: "noopener noreferrer" %></li>
+    <li><%= link_to "Maybe Finance", "https://github.com/maybe-finance/maybe", class: "underline", target: "_blank", rel: "noopener noreferrer" %></li>
+  </ul>
+  <%= render DS::Link.new(text: t("milo.back"), href: root_path) %>
+</div>

@@ -80,7 +80,7 @@ zh-CN:
       no_account_selected: 请选择要关联的 Up 账户。
     setup_accounts:
       title: 关联 Up 账户
-      subtitle: 选择每个 Up 账户在 Sure 中的显示方式。
+      subtitle: 选择每个 Up 账户在 Milo 中的显示方式。
       no_credentials: 请先配置 Up 凭据。
       api_error: 无法获取 Up 账户。
       fetch_failed: 获取账户失败

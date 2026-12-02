@@ -25,7 +25,7 @@ nl:
       setup_accounts: "Accounts instellen"
       delete: "Verwijderen"
       accounts_need_setup: "Account moet worden ingesteld"
-      accounts_need_setup_description: "Uw Trade Republic-account moet aan een Sure-account worden gekoppeld."
+      accounts_need_setup_description: "Uw Trade Republic-account moet aan een Milo-account worden gekoppeld."
       no_accounts_discovered: "Nog geen Trade Republic-account gevonden."
       no_accounts_discovered_description: "Voltooi de aanmelding en voer een synchronisatie uit om uw account te vinden."
       data_quality:
@@ -70,7 +70,7 @@ nl:
       status:
         fetching_accounts: "Account ophalen bij Trade Republic..."
         no_accounts_found_title: "Geen account gevonden."
-        no_accounts_found_description: "Sure kon geen Trade Republic-account vinden. Controleer of uw sessie nog geldig is."
+        no_accounts_found_description: "Milo kon geen Trade Republic-account vinden. Controleer of uw sessie nog geldig is."
       available_accounts:
         title: "Beschikbaar account"
         account_type_investment: "Beleggingsportefeuille"

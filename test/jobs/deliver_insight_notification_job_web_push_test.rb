@@ -41,7 +41,7 @@ class DeliverInsightNotificationJobWebPushTest < ActiveJob::TestCase
     delivery = enqueue_delivery
     @client.expects(:deliver).with do |subscription:, payload:|
       subscription.id == @subscription.id &&
-        payload[:title] == "Sure" &&
+        payload[:title] == "Milo" &&
         payload[:body] == I18n.t("web_push.notification.body") &&
         payload[:data][:path] == "/insights#insight_#{@insight.id}" &&
         !payload.to_json.include?(@insight.title) && !payload.to_json.include?(@insight.body)

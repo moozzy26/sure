@@ -31,7 +31,7 @@ class MiloTest < ApplicationSystemTestCase
     assert_equal "Buy milk", @user.reload.preferences.dig("milo", "data", "tasks", 0, "title")
 
     click_button "More", exact: true
-    select "#{accounts(:depository).name} · #{accounts(:depository).currency}", from: "Sure account"
+    select "#{accounts(:depository).name} · #{accounts(:depository).currency}", from: "Finance account"
     click_button "Copy saved money entries", exact: true
     assert_text "Copied 1 entries. 0 were already copied to this account."
     click_button "Copy saved money entries", exact: true

@@ -26,11 +26,11 @@ zh-CN:
         different_login: 若要连接不同的 %{institution} 登录凭据，请再次选择“新增账户”，并通过 Plaid 使用该凭据登录。
         more_accounts: 若要向此连接添加更多账户，请关闭此窗口并在 %{institution} 连接上选择“添加账户”。
         others_connected:
-          one: Sure 已通过 %{name} 的连接关联了此账户，因此添加您的账户只会产生重复项。
-          other: Sure 已通过 %{name} 的连接关联了您尝试添加的账户，因此添加您的账户只会产生重复项。
+          one: Milo 已通过 %{name} 的连接关联了此账户，因此添加您的账户只会产生重复项。
+          other: Milo 已通过 %{name} 的连接关联了您尝试添加的账户，因此添加您的账户只会产生重复项。
         others_connected_several:
-          one: Sure 已通过其他成员的连接关联了此账户，因此添加您的账户只会产生重复项。
-          other: Sure 已通过其他成员的连接关联了您尝试添加的账户，因此添加您的账户只会产生重复项。
+          one: Milo 已通过其他成员的连接关联了此账户，因此添加您的账户只会产生重复项。
+          other: Milo 已通过其他成员的连接关联了您尝试添加的账户，因此添加您的账户只会产生重复项。
         none_connected: 您尝试添加的账户均未连接，因此这可能是另一个登录凭据。添加它仅会计为另一个 Plaid 连接。
         some_connected:
           connected:

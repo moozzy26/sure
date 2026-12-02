@@ -8,7 +8,7 @@ zh-CN:
       not_authorized: 未获授权
       bank_sync:
         page_title: 银行同步
-        lede: 连接外部账户，让交易、余额和持仓自动流入 Sure。
+        lede: 连接外部账户，让交易、余额和持仓自动流入 Milo。
       status:
         ok: 已连接
         warn: 需要处理
@@ -17,8 +17,8 @@ zh-CN:
       maturity:
         beta: Beta
         alpha: Alpha
-      drawer_trust_statement: 只读访问。Sure 绝不会移动您的资金，且您的凭证会被加密存储。
-      drawer_trust_statement_encryption_unconfigured: 只读访问。Sure 绝不会转移资金。在生产环境中存储提供商凭据之前，请配置明确的加密密钥。
+      drawer_trust_statement: 只读访问。Milo 绝不会移动您的资金，且您的凭证会被加密存储。
+      drawer_trust_statement_encryption_unconfigured: 只读访问。Milo 绝不会转移资金。在生产环境中存储提供商凭据之前，请配置明确的加密密钥。
       provider_setup_encryption_warning:
         title: 缺少加密密钥
         message: 此自托管实例未配置明确的 Active Record 加密密钥。在生产环境中保存提供商凭据之前，请配置 primary_key、deterministic_key 和 key_derivation_salt。
@@ -38,7 +38,7 @@ zh-CN:
         status:
           active: 同步正常
           repair_required: 需要修复 — 请打开 Sure iOS 应用程序
-        last_accepted_at: Sure 最近接收时间
+        last_accepted_at: Milo 最近接收时间
         last_imported_at: 最近导入家庭时间
         not_yet: 尚未导入
       groups:
@@ -131,7 +131,7 @@ zh-CN:
         step2: 创建一个仅启用读取权限的新 API key
         step3: 将您的 API Key 和 Secret 粘贴到下方
         no_withdraw_title: 仅限只读密钥
-        no_withdraw_body: 创建 Binance API key 时不要启用提币权限。Sure 只需要读取权限。
+        no_withdraw_body: 创建 Binance API key 时不要启用提币权限。Milo 只需要读取权限。
         ip_hint_title: 需要 IP 白名单
         ip_hint_body: 将应用服务器的出口 IP 添加到 Binance API Key 白名单：
         ip_hint_contact_admin: 请联系您的管理员获取应用服务器的出口 IP 地址。
@@ -152,7 +152,7 @@ zh-CN:
         step2: 仅创建一个具备 Query Funds 和 Query Closed Orders & Trades 权限的 API key。
         step3: 将 API key 和私钥粘贴到下方。
         read_only_title: 仅限只读交易所同步
-        read_only_body: 不要授予交易、撤单、提币、导出、账本、Earn、质押或转账权限。Sure 只导入余额、持仓和现货成交。
+        read_only_body: 不要授予交易、撤单、提币、导出、账本、Earn、质押或转账权限。Milo 只导入余额、持仓和现货成交。
         default_connection_name: Kraken
         add_connection: 添加 Kraken 连接
         update_connection: 更新连接
@@ -202,7 +202,7 @@ zh-CN:
         country_label: 国家/地区
       coinspot_panel:
         read_only_title: 仅限只读交易所同步
-        read_only_body: 请勿授予发送、提现、交易或转账权限。Sure 仅导入余额、澳元估值、转账、充值、提现以及已完成的订单历史记录。
+        read_only_body: 请勿授予发送、提现、交易或转账权限。Milo 仅导入余额、澳元估值、转账、充值、提现以及已完成的订单历史记录。
         add_connection: 添加 CoinSpot 连接
         update_connection: 更新连接
         connection_name_label: 连接名称
@@ -224,7 +224,7 @@ zh-CN:
         syncing: 同步中...
       onchain_wallet_panel:
         keyless_title: 只读访问，无需私钥
-        keyless_body: Sure 仅读取链上公开数据。绝不涉及私钥、助记词或签名，也无法进行任何资金转出。
+        keyless_body: Milo 仅读取链上公开数据。绝不涉及私钥、助记词或签名，也无法进行任何资金转出。
         add_wallet: 添加钱包
         manage_wallets: 管理钱包
         disconnect_all: 断开所有钱包连接
@@ -269,10 +269,10 @@ zh-CN:
         complete_login: 继续
         authenticator_code_label: 身份验证器代码（如提示）
         authenticator_code_placeholder: 6 位代码
-        push_login_notice: 请立即在 Trade Republic 应用程序中批准登录。Sure 会在后台自动检查。您也可以手动检查状态。
+        push_login_notice: 请立即在 Trade Republic 应用程序中批准登录。Milo 会在后台自动检查。您也可以手动检查状态。
         check_login_status: 立即检查状态
         authenticator_code_notice: 请输入来自身份验证器应用程序的代码。
-        approval_pending: 登录已发起。请在 Trade Republic 应用程序中批准；Sure 正在自动检查。
+        approval_pending: 登录已发起。请在 Trade Republic 应用程序中批准；Milo 正在自动检查。
         awaiting_confirmation: 正在等待在 Trade Republic 应用程序中批准。
         awaiting_authenticator_code: 需要输入身份验证器代码。
         login_expired: 批准请求已过期。
@@ -280,14 +280,14 @@ zh-CN:
         connection_success:
           title: Trade Republic 连接成功
           message: 您的 Trade Republic 连接已就绪。
-          description: Sure 正在后台同步您的 Trade Republic 数据。
+          description: Milo 正在后台同步您的 Trade Republic 数据。
           close: 完成
         qr_login: 二维码登录
         qr_cancel: 取消二维码登录
         qr_back_to_credentials: 返回手机号和 PIN 或密码
         qr_loading: 正在准备二维码…
         qr_instruction: 使用手机相机扫描二维码，然后在 Trade Republic 应用程序中批准登录。
-        qr_success: 登录已批准。Sure 正在刷新提供商页面。
+        qr_success: 登录已批准。Milo 正在刷新提供商页面。
         qr_error: 无法启动二维码登录。请重试。
         requires_update: 重新登录以恢复同步。
         session_expires_in: "登录将于 %{time}（%{at}）后过期。"
@@ -313,7 +313,7 @@ zh-CN:
         steps:
           step_1: 联系 Sharesight 客服启用 API 访问权限。该功能适用于付费方案。
           step_2: 在您的 Sharesight 账户设置中，打开 API 页面并复制 Client ID 和 Client Secret。
-          step_3: 将两者粘贴在下方并保存。Sure 随后会查找您的投资组合以便您进行关联。
+          step_3: 将两者粘贴在下方并保存。Milo 随后会查找您的投资组合以便您进行关联。
         client_id_label: Client ID
         client_id_placeholder_new: 粘贴您的 Sharesight Client ID
         client_id_placeholder_existing: 留空以保留当前 Client ID
@@ -390,7 +390,7 @@ zh-CN:
         steps:
           step_1: 在您的 IBKR Client Portal 中，前往“Performance & Reports” > “Flex Queries”。
           step_2: 在“Activity Flex Query”区域点击“+”图标创建一个新查询。
-          step_3: 为查询命名（例如“Sure Sync”），然后查看下方的 Flex Query 详情并启用列出的部分、字段和配置选项。
+          step_3: 为查询命名（例如“Milo Sync”），然后查看下方的 Flex Query 详情并启用列出的部分、字段和配置选项。
           step_4: 保存查询，记下您的“Query ID”，然后使用“Flex Web Service Configuration”区域中的齿轮图标生成访问 Token。
           step_5: 将您的 Query ID 和 Token 粘贴到下方，保存配置，然后前往账户以链接发现的 IBKR 账户。
         flex_query_details:
@@ -426,7 +426,7 @@ zh-CN:
           date_time_separator: Date/Time Separator：；（分号）
           profit_and_loss: Profit and Loss：默认
           all_other_options: 其他所有配置选项：“No”
-        report_window_note: IBKR Flex reports 受您在 IBKR 中配置的查询窗口限制。Sure 将从此报告导入完整的当前持仓，以及最多最近 365 天的活动。
+        report_window_note: IBKR Flex reports 受您在 IBKR 中配置的查询窗口限制。Milo 将从此报告导入完整的当前持仓，以及最多最近 365 天的活动。
         sync: 同步
         query_id_label: Query ID
         query_id_placeholder_new: 输入您的 IBKR Flex Query ID

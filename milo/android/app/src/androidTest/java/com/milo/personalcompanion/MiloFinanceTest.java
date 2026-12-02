@@ -61,19 +61,36 @@ public class MiloFinanceTest extends MiloMockupTest {
       SystemClock.sleep(50);
     }
   }
+  @Test public void bakedServerOpensOnFirstLaunch() throws Exception {
+    org.junit.Assume.assumeFalse(BuildConfig.FINANCE_SERVER.isEmpty());
+    String key="milo-sure-server-v1", previous=preferences.getString(key,null);
+    Instrumentation.ActivityMonitor monitor=instrumentation.addMonitor(SureActivity.class.getName(),null,false);
+    try {
+      preferences.edit().remove(key).commit();
+      scenario=androidx.test.core.app.ActivityScenario.launch(MainActivity.class);
+      finance=(SureActivity)instrumentation.waitForMonitorWithTimeout(monitor,10000);
+      assertNotNull("A fresh install must open the baked server without setup",finance);
+      assertEquals(BuildConfig.FINANCE_SERVER+"/",finance.getIntent().getStringExtra("destination"));
+    } finally {
+      instrumentation.removeMonitor(monitor);
+      if(finance!=null)instrumentation.runOnMainSync(()->finance.finish());
+      if(previous==null)preferences.edit().remove(key).commit();else preferences.edit().putString(key,previous).commit();
+    }
+  }
   @Test public void sureIsThePrimaryAppAndNativeBridgeIsOriginScoped() throws Exception {
     String key="milo-sure-server-v1", previous=preferences.getString(key,null);
     Instrumentation.ActivityMonitor monitor=instrumentation.addMonitor(SureActivity.class.getName(), null, false);
     try {
-      preferences.edit().remove(key).putString(KEY,fixture(3600).toString()).commit();
+      // An explicit empty value disables a baked production origin for setup QA.
+      preferences.edit().putString(key, "").putString(KEY,fixture(3600).toString()).commit();
       String before=stored().toString();
       scenario=androidx.test.core.app.ActivityScenario.launch(MainActivity.class);
-      waitText("Milo, built on Sure.",10000);
+      waitText("Welcome to Milo.",10000);
       long setupUntil=SystemClock.elapsedRealtime()+10000;
       while(!"false".equals(js("document.querySelector('#milo-server').disabled")) && SystemClock.elapsedRealtime()<setupUntil)SystemClock.sleep(100);
       assertEquals("false",js("document.querySelector('#milo-server').disabled"));
       input("#milo-server","https://finance.example.com?token=private");click("Open Milo");
-      waitText("without passwords, query parameters",10000);assertNull(preferences.getString(key,null));
+      waitText("without passwords, query parameters",10000);assertEquals("",preferences.getString(key,null));
       input("#milo-server","https://finance.example.com");click("Open Milo");
       finance=(SureActivity)instrumentation.waitForMonitorWithTimeout(monitor,10000);assertNotNull("Sure should be the main app screen",finance);
       assertEquals("com.milo.personalcompanion",finance.getPackageName());

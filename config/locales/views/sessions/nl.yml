@@ -25,7 +25,7 @@ nl:
       forgot_password: "Wachtwoord vergeten?"
       password: "Wachtwoord"
       submit: "Inloggen"
-      title: "Sure"
+      title: "Milo"
       password_placeholder: "Voer uw wachtwoord in"
       openid_connect: "Inloggen met OpenID Connect"
       oidc: "Inloggen met OpenID Connect"

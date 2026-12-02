@@ -2,7 +2,7 @@
 pt-BR:
   concerns:
     self_hostable:
-      redis_configured: O Redis agora está configurado corretamente! Você já pode configurar sua aplicação Sure.
+      redis_configured: O Redis agora está configurado corretamente! Você já pode configurar sua aplicação Milo.
   shared:
     preview: Prévia
     exchange_rate_notes:

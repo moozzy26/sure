@@ -83,7 +83,7 @@ pt-BR:
         sign_in_html: Acesse %{link} e entre na sua conta
         open_tokens: Acesse Settings → Connect and manage apps → Developer tools → API tokens
         create_token: Crie um novo token de API pessoal com acesso somente leitura
-        copy_token_html: Copie o token e cole-o abaixo. O Sure o usa apenas para sincronizar seus saldos e transações.
+        copy_token_html: Copie o token e cole-o abaixo. O Milo o usa apenas para sincronizar seus saldos e transações.
       sca:
         title: Autenticação forte do cliente (SCA)
         description: O Wise exige um desafio de token de uso único assinado para ler os extratos completos de transações, incluindo pagamentos recebidos. Gere um par de chaves aqui e registre a chave pública no Wise para ativar isso.
@@ -93,7 +93,7 @@ pt-BR:
         copied: Copiado!
         generate: Gerar par de chaves
         regenerate: Gerar novo par de chaves
-        regenerate_confirm: Isso gera um novo par de chaves. O Wise continuará aceitando a chave pública anterior até que você mesmo a remova na sua conta Wise — o Sure não tem como revogá-la remotamente. Você precisará registrar a nova chave pública no Wise antes que os extratos possam ser sincronizados novamente. Continuar?
+        regenerate_confirm: Isso gera um novo par de chaves. O Wise continuará aceitando a chave pública anterior até que você mesmo a remova na sua conta Wise — o Milo não tem como revogá-la remotamente. Você precisará registrar a nova chave pública no Wise antes que os extratos possam ser sincronizados novamente. Continuar?
     provider_connection:
       default_name: Wise
       default_description: Conecte sua conta multimoedas do Wise
@@ -110,7 +110,7 @@ pt-BR:
       session_expired: Sessão expirada. Tente conectar novamente.
       title: Selecionar perfis do Wise
       subtitle: Escolha quais perfis conectar
-      description: Sua conta Wise tem vários perfis. Selecione os que deseja sincronizar com o Sure.
+      description: Sua conta Wise tem vários perfis. Selecione os que deseja sincronizar com o Milo.
       unnamed_profile: (Perfil sem nome)
       already_connected_label: Já conectado
       connect: Conectar perfis selecionados
@@ -124,22 +124,22 @@ pt-BR:
       status_with_summary: Última sincronização há %{timestamp} — %{summary}
       delete: Desconectar
       setup_needed: Novas contas prontas para configurar
-      setup_description: "%{linked} de %{total} contas vinculadas. Crie contas no Sure para seus saldos em moeda do Wise."
+      setup_description: "%{linked} de %{total} contas vinculadas. Crie contas no Milo para seus saldos em moeda do Wise."
       setup_action: Configurar contas
       no_accounts_title: Nenhuma conta vinculada ainda
-      no_accounts_description: Sincronize para encontrar seus saldos do Wise e depois vincule-os a contas do Sure.
+      no_accounts_description: Sincronize para encontrar seus saldos do Wise e depois vincule-os a contas do Milo.
     setup_accounts:
       title: Configurar contas Wise
       subtitle: Vincule seus saldos em moeda do Wise
-      description: Crie uma conta no Sure para cada saldo em moeda do Wise que você quer acompanhar. Cada moeda se torna uma conta própria.
+      description: Crie uma conta no Milo para cada saldo em moeda do Wise que você quer acompanhar. Cada moeda se torna uma conta própria.
       no_accounts_to_setup: Todas as contas estão configuradas
-      all_accounts_linked: Todos os seus saldos em moeda do Wise foram vinculados a contas do Sure.
+      all_accounts_linked: Todos os seus saldos em moeda do Wise foram vinculados a contas do Milo.
       create_account: Criar conta
       done: Concluir
     select_accounts:
       title: Selecionar saldo do Wise
       description: Selecione o saldo em moeda do Wise que deseja vincular à sua conta do %{product_name}.
-      no_accounts_found: Todos os saldos do Wise já estão vinculados a contas do Sure.
+      no_accounts_found: Todos os saldos do Wise já estão vinculados a contas do Milo.
       no_connection: Nenhuma conexão Wise encontrada. Conecte o Wise nas configurações de provedores primeiro.
       link_account: Vincular saldo
       cancel: Cancelar

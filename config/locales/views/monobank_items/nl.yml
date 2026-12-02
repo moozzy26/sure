@@ -100,7 +100,7 @@ nl:
       no_account_selected: "Selecteer een Monobank-account om te koppelen."
     setup_accounts:
       title: "Monobank-accounts koppelen"
-      subtitle: "Kies hoe elke Monobank-kaart of -spaarpot in Sure moet verschijnen."
+      subtitle: "Kies hoe elke Monobank-kaart of -spaarpot in Milo moet verschijnen."
       no_credentials: "Configureer eerst de Monobank-inloggegevens."
       api_error: "Kan accounts niet vernieuwen vanuit Monobank. Daarom worden de accounts van de laatste synchronisatie getoond."
       no_accounts_to_setup: "Geen accounts om in te stellen"

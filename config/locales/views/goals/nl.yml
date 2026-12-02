@@ -18,7 +18,7 @@ nl:
       subtitle: "Spaar voor wat belangrijk is."
       new_goal: "Nieuw doel"
       empty_filtered: "Geen doelen gevonden."
-      pending_pledges_callout: "U heeft toezeggingen in behandeling. Sure bevestigt ze bij de volgende synchronisatie."
+      pending_pledges_callout: "U heeft toezeggingen in behandeling. Milo bevestigt ze bij de volgende synchronisatie."
       kpi:
         contributed_label: "Ingelegd · laatste 30 d"
         velocity_delta_up: "↑ %{percent}%% t.o.v. vorige 30 d"
@@ -166,7 +166,7 @@ nl:
           zero: "In behandeling: %{amount} naar %{account} · verloopt vandaag"
           one: "In behandeling: %{amount} naar %{account} · nog 1 dag"
           other: "In behandeling: %{amount} naar %{account} · nog %{count} dagen"
-        body_transfer: "Wordt automatisch bevestigd zodra Sure bij de volgende synchronisatie een overeenkomende storting ziet."
+        body_transfer: "Wordt automatisch bevestigd zodra Milo bij de volgende synchronisatie een overeenkomende storting ziet."
         body_manual: "Wordt bevestigd bij uw volgende handmatige saldowijziging."
         pledged_at: "%{time_ago} geleden toegezegd"
         extend: "7 dagen verlengen"
@@ -245,7 +245,7 @@ nl:
         cta: "Streefdatum instellen"
       empty:
         heading: "Nog geen stortingen"
-        body: "Maak geld over naar uw gekoppelde account. Sure ziet het bij de volgende synchronisatie. Of werk het saldo van uw handmatige account bij."
+        body: "Maak geld over naar uw gekoppelde account. Milo ziet het bij de volgende synchronisatie. Of werk het saldo van uw handmatige account bij."
     errors:
       not_found: "Dit doel kon niet worden gevonden. Mogelijk is het verwijderd."
     states:

@@ -25,7 +25,7 @@ id:
       forgot_password: Lupa kata sandi?
       password: Kata sandi
       submit: Masuk
-      title: Sure
+      title: Milo
       password_placeholder: Masukkan kata sandi Anda
       openid_connect: Masuk dengan OpenID Connect
       oidc: Masuk dengan OpenID Connect

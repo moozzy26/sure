@@ -106,8 +106,8 @@ fr:
         save_credentials: Enregistrer les identifiants
         step_1_html: Créez une application sur %{link} et copiez son ID client et son secret.
         step_2_html: Ajoutez %{callback_url} aux URI de redirection autorisées (Allowed redirect URIs) de l'application.
-        step_3: Enregistrez les identifiants ci-dessous, puis connectez une banque. Sure importe l'historique complet dans les minutes qui suivent votre autorisation d'accès.
-        step_4: Les banques britanniques vous demandent de vous reconnecter tous les 90 jours ; Sure affiche un bouton Reconnecter avant l'expiration de l'accès.
+        step_3: Enregistrez les identifiants ci-dessous, puis connectez une banque. Milo importe l'historique complet dans les minutes qui suivent votre autorisation d'accès.
+        step_4: Les banques britanniques vous demandent de vous reconnecter tous les 90 jours ; Milo affiche un bouton Reconnecter avant l'expiration de l'accès.
         sync: Synchroniser
         syncing: Synchronisation...
         update_credentials: Mettre à jour les identifiants

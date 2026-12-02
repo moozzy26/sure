@@ -32,7 +32,7 @@ pt-BR:
       failed: Não foi possível concluir a autorização da SnapTrade. Tente novamente.
     oauth_device_flow:
       title: Conectar SnapTrade
-      subtitle: Autorize o Sure na SnapTrade com um código de dispositivo.
+      subtitle: Autorize o Milo na SnapTrade com um código de dispositivo.
       instructions: Abra a SnapTrade, confirme este código de dispositivo e depois volte aqui para concluir.
       code_label: Código de dispositivo
       open_snaptrade: Abrir SnapTrade
@@ -130,7 +130,7 @@ pt-BR:
       add_another_brokerage: Conectar outra corretora
       delete: Excluir
       setup_needed: As contas precisam ser configuradas
-      setup_description: Algumas contas da SnapTrade precisam ser vinculadas a contas do Sure.
+      setup_description: Algumas contas da SnapTrade precisam ser vinculadas a contas do Milo.
       setup_action: Configurar contas
       setup_accounts_menu: Configurar contas
       manage_connections: Gerenciar conexões
@@ -153,10 +153,10 @@ pt-BR:
       personal_key_client_id_label: Client ID
       personal_key_consumer_key_label: Consumer key
       personal_key_save_button: Salvar chave
-      oauth_alternative: "Hospeda o Sure para outras pessoas? Em vez disso, registre um app OAuth da SnapTrade:"
+      oauth_alternative: "Hospeda o Milo para outras pessoas? Em vez disso, registre um app OAuth da SnapTrade:"
       oauth_title: SnapTrade OAuth
-      oauth_status_ready: Autorize o Sure a ler os dados da sua conta SnapTrade.
-      oauth_status_ready_device: Autorize o Sure com um código de dispositivo para ler os dados da sua conta SnapTrade.
+      oauth_status_ready: Autorize o Milo a ler os dados da sua conta SnapTrade.
+      oauth_status_ready_device: Autorize o Milo com um código de dispositivo para ler os dados da sua conta SnapTrade.
       oauth_status_authorized: Autorizado na SnapTrade.
       oauth_status_personal_key: Sincronizando com sua chave de API pessoal da SnapTrade. Ao autorizar com OAuth, esta conexão passa a usar OAuth.
       oauth_connect_button: Conectar com SnapTrade

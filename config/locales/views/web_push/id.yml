@@ -6,11 +6,11 @@ id:
     disable: Nonaktifkan perangkat ini
     test: Uji perangkat ini
     preview: Pratinjau
-    session_notice: Notifikasi berhenti saat Anda keluar atau sesi Anda berakhir setelah 30 hari tidak aktif. Buka Sure secara berkala agar sesi Anda tetap aktif.
-    ios_guidance: Di iPhone atau iPad, buka Sure di Safari, pilih Bagikan → Tambahkan ke Layar Utama, lalu aktifkan notifikasi dari aplikasi yang terinstal. Memerlukan iOS atau iPadOS 16.4 atau lebih baru.
+    session_notice: Notifikasi berhenti saat Anda keluar atau sesi Anda berakhir setelah 30 hari tidak aktif. Buka Milo secara berkala agar sesi Anda tetap aktif.
+    ios_guidance: Di iPhone atau iPad, buka Milo di Safari, pilih Bagikan → Tambahkan ke Layar Utama, lalu aktifkan notifikasi dari aplikasi yang terinstal. Memerlukan iOS atau iPadOS 16.4 atau lebih baru.
     notification:
-      body: Peringatan keuangan baru tersedia. Buka Sure untuk meninjaunya.
-      test_body: Notifikasi uji Anda telah tiba. Buka Sure untuk melanjutkan.
+      body: Peringatan keuangan baru tersedia. Buka Milo untuk meninjaunya.
+      test_body: Notifikasi uji Anda telah tiba. Buka Milo untuk melanjutkan.
     status:
       checking: Memeriksa perangkat ini…
       enabled: Notifikasi diaktifkan untuk perangkat dan sesi ini.

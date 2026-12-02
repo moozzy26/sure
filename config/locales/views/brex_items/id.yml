@@ -103,9 +103,9 @@ id:
       disconnect_confirm: "Putuskan koneksi %{name}?"
       encryption_warning:
         title: Enkripsi database belum dikonfigurasi
-        message: Konfigurasikan kunci enkripsi Active Record sebelum menambahkan token Brex di produksi. Tanpa kunci enkripsi, Sure menyimpan kredensial dan snapshot penyedia Brex sebagai teks biasa seperti catatan penyedia lainnya.
+        message: Konfigurasikan kunci enkripsi Active Record sebelum menambahkan token Brex di produksi. Tanpa kunci enkripsi, Milo menyimpan kredensial dan snapshot penyedia Brex sebagai teks biasa seperti catatan penyedia lainnya.
       instructions:
-        copy_token_html: "Salin token dan tambahkan sebagai koneksi bernama di bawah ini. Sure menyimpan token hanya untuk menyinkronkan keluarga ini."
+        copy_token_html: "Salin token dan tambahkan sebagai koneksi bernama di bawah ini. Milo menyimpan token hanya untuk menyinkronkan keluarga ini."
         create_token: "Buat token API dengan cakupan hanya-baca berikut: accounts.cash.readonly, accounts.card.readonly, transactions.cash.readonly, transactions.card.readonly"
         open_tokens: Buka pengaturan pengembang/token API Brex untuk perusahaan yang ingin Anda hubungkan
         sign_in_html: "Kunjungi %{link} dan masuk ke akun yang ingin Anda hubungkan"

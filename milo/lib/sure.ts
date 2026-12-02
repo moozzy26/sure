@@ -13,7 +13,7 @@ export async function sureRequest(path: string, method = "GET", body?: unknown) 
     signal: AbortSignal.timeout(20000),
   });
   if (response.status === 409) throw new Error("Milo changed in another tab or your sign-in changed. Reload before making more changes.");
-  if (!response.ok) throw new Error("Sure could not save or load these records. Check your connection and sign-in, then try again.");
+  if (!response.ok) throw new Error("Milo could not save or load these records. Check your connection and sign-in, then try again.");
   return response.json();
 }
 
@@ -38,7 +38,7 @@ export async function saveSureData(data: Data) {
 
 export async function sureRecovery(): Promise<Data> {
   const result = await sureRequest("recovery");
-  if (!result.data) throw new Error("No previous import backup is stored in Sure yet.");
+  if (!result.data) throw new Error("No previous import backup is stored in Milo yet.");
   return validateData(result.data);
 }
 

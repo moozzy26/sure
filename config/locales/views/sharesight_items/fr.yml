@@ -8,7 +8,7 @@ fr:
   sharesight_accounts:
     settings_fields:
       title: Liquidités et dividendes Sharesight
-      description: Choisissez où se trouvent les liquidités et les dividendes de ce portefeuille, pour que Sure ne les compte pas deux fois.
+      description: Choisissez où se trouvent les liquidités et les dividendes de ce portefeuille, pour que Milo ne les compte pas deux fois.
       cash_mode: Liquidités
       cash_modes:
         broker: Détenues par le courtier
@@ -65,7 +65,7 @@ fr:
       setup_accounts: Configurer les portefeuilles
       delete: Supprimer
       accounts_need_setup: Des portefeuilles sont à configurer
-      accounts_need_setup_description: Vos portefeuilles Sharesight doivent être liés à des comptes Sure.
+      accounts_need_setup_description: Vos portefeuilles Sharesight doivent être liés à des comptes Milo.
       no_accounts_discovered: Aucun portefeuille Sharesight découvert pour l'instant.
       no_accounts_discovered_description: Lancez une synchronisation après avoir enregistré votre client API pour découvrir vos portefeuilles.
     setup_accounts:
@@ -81,7 +81,7 @@ fr:
       status:
         fetching_accounts: Récupération des portefeuilles depuis Sharesight...
         no_accounts_found_title: Aucun portefeuille trouvé.
-        no_accounts_found_description: Sure n'a trouvé aucun portefeuille Sharesight. Vérifiez que votre client API est valide.
+        no_accounts_found_description: Milo n'a trouvé aucun portefeuille Sharesight. Vérifiez que votre client API est valide.
       available_accounts:
         title: Portefeuilles disponibles
         account_type_investment: Investissement

@@ -66,14 +66,14 @@ es:
       covered_title: Esta transacción ya pertenece a un recibo
       covered_body: "%{name} ya registra este pago, así que un recibo nuevo lo contaría dos veces."
       covered_open: Abrir recibo
-      covered_suggested_title: Sure ya ha sugerido un recibo para este pago
+      covered_suggested_title: Milo ya ha sugerido un recibo para este pago
       covered_suggested_body: "%{name} está pendiente en tus sugerencias. Confírmalo para empezar a seguirlo y evitar que un recibo nuevo cuente este pago dos veces. Los pagos que coinciden se vinculan automáticamente y puedes vincular este desde el recibo."
       covered_confirm: Confirmar recibo
       covered_create_anyway: Crear un recibo aparte de todos modos
       covered_income_title: Este ingreso ya pertenece a una fuente de ingresos
       covered_income_body: "%{name} ya registra este ingreso, así que añadirlo otra vez lo contaría dos veces."
       covered_income_open: Abrir ingreso
-      covered_income_suggested_title: Sure ya ha sugerido este ingreso
+      covered_income_suggested_title: Milo ya ha sugerido este ingreso
       covered_income_suggested_body: "%{name} está pendiente en tus sugerencias. Añádelo para empezar a seguirlo y que este ingreso no se cuente dos veces. Los ingresos que coinciden se vinculan automáticamente y puedes vincular este desde el ingreso."
       covered_income_confirm: Añadir ingreso
       covered_income_create_anyway: Añadir un ingreso aparte de todos modos

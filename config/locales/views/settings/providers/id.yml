@@ -8,7 +8,7 @@ id:
       not_authorized: Tidak berwenang
       bank_sync:
         page_title: Sinkronisasi bank
-        lede: Hubungkan rekening eksternal agar transaksi, saldo, dan kepemilikan masuk ke Sure secara otomatis.
+        lede: Hubungkan rekening eksternal agar transaksi, saldo, dan kepemilikan masuk ke Milo secara otomatis.
       status:
         ok: Terhubung
         warn: Perlu tindakan
@@ -17,8 +17,8 @@ id:
       maturity:
         beta: Beta
         alpha: Alfa
-      drawer_trust_statement: "Akses baca-saja. Sure tidak akan pernah dapat memindahkan uang, dan kredensial Anda disimpan dalam bentuk terenkripsi."
-      drawer_trust_statement_encryption_unconfigured: "Akses baca-saja. Sure tidak akan pernah dapat memindahkan uang. Konfigurasikan kunci enkripsi secara eksplisit sebelum menyimpan kredensial penyedia di produksi."
+      drawer_trust_statement: "Akses baca-saja. Milo tidak akan pernah dapat memindahkan uang, dan kredensial Anda disimpan dalam bentuk terenkripsi."
+      drawer_trust_statement_encryption_unconfigured: "Akses baca-saja. Milo tidak akan pernah dapat memindahkan uang. Konfigurasikan kunci enkripsi secara eksplisit sebelum menyimpan kredensial penyedia di produksi."
       provider_setup_encryption_warning:
         title: Kunci enkripsi belum diatur
         message: "Instalasi self-hosted ini belum mengonfigurasi kunci enkripsi Active Record secara eksplisit. Konfigurasikan primary_key, deterministic_key, dan key_derivation_salt sebelum menyimpan kredensial penyedia di produksi."
@@ -38,7 +38,7 @@ id:
         status:
           active: Sinkronisasi aktif
           repair_required: Perlu perbaikan — buka aplikasi Sure iOS
-        last_accepted_at: Terakhir diterima oleh Sure
+        last_accepted_at: Terakhir diterima oleh Milo
         last_imported_at: Terakhir diimpor ke keluarga Anda
         not_yet: Belum pernah
       groups:
@@ -131,7 +131,7 @@ id:
         step2: "Buat kunci API baru hanya dengan izin Enable Reading"
         step3: "Tempel Kunci API dan Rahasia Anda di bawah ini"
         no_withdraw_title: "Hanya kunci baca-saja"
-        no_withdraw_body: "Jangan aktifkan izin penarikan saat membuat kunci API Binance Anda. Sure hanya memerlukan akses baca."
+        no_withdraw_body: "Jangan aktifkan izin penarikan saat membuat kunci API Binance Anda. Milo hanya memerlukan akses baca."
         ip_hint_title: "Daftar putih IP diperlukan"
         ip_hint_body: "Tambahkan IP keluar server aplikasi ke daftar putih Kunci API Binance:"
         ip_hint_contact_admin: "Hubungi administrator Anda untuk mendapatkan alamat IP keluar server aplikasi."
@@ -152,7 +152,7 @@ id:
         step2: "Buat kunci API hanya dengan izin Query Funds dan Query Closed Orders & Trades."
         step3: "Tempel kunci API dan kunci privat di bawah ini."
         read_only_title: "Hanya sinkronisasi bursa baca-saja"
-        read_only_body: "Jangan berikan izin perdagangan, pembatalan, penarikan, ekspor, buku besar, Earn, staking, atau transfer. Sure hanya mengimpor saldo, kepemilikan, dan eksekusi perdagangan spot."
+        read_only_body: "Jangan berikan izin perdagangan, pembatalan, penarikan, ekspor, buku besar, Earn, staking, atau transfer. Milo hanya mengimpor saldo, kepemilikan, dan eksekusi perdagangan spot."
         default_connection_name: Kraken
         add_connection: Tambah koneksi Kraken
         update_connection: Perbarui koneksi
@@ -174,7 +174,7 @@ id:
         step2: "Buat kunci API dengan akses baca-saja ke saldo dan riwayat."
         step3: "Tempel kunci API dan rahasia di bawah ini."
         read_only_title: "Hanya sinkronisasi bursa baca-saja"
-        read_only_body: "Jangan berikan izin kirim, penarikan, perdagangan, atau transfer. Sure hanya mengimpor saldo, nilai AUD, transfer, setoran, penarikan, dan riwayat pesanan yang selesai."
+        read_only_body: "Jangan berikan izin kirim, penarikan, perdagangan, atau transfer. Milo hanya mengimpor saldo, nilai AUD, transfer, setoran, penarikan, dan riwayat pesanan yang selesai."
         default_connection_name: CoinSpot
         add_connection: Tambah koneksi CoinSpot
         update_connection: Perbarui koneksi
@@ -201,7 +201,7 @@ id:
         etherscan_hint: Pembacaan Ethereum berfungsi tanpa kunci. Menambahkan kunci Etherscan hanya menaikkan batas laju untuk Ethereum.
         keep_etherscan_api_key: Biarkan kosong untuk mempertahankan kunci yang ada
         manage_wallets: Kelola dompet
-        keyless_body: Sure hanya pernah membaca data rantai publik. Tidak ada kunci, seed phrase, atau tanda tangan yang terlibat, dan tidak ada yang dapat dibelanjakan.
+        keyless_body: Milo hanya pernah membaca data rantai publik. Tidak ada kunci, seed phrase, atau tanda tangan yang terlibat, dan tidak ada yang dapat dibelanjakan.
         keyless_title: Baca-saja, tidak memerlukan kunci
         save: Simpan
         sync_start_date_hint: Transfer sebelum tanggal ini diabaikan. Biarkan kosong untuk mengimpor semua yang dilaporkan explorer.
@@ -291,7 +291,7 @@ id:
         steps:
           step_1: 'Di Portal Klien IBKR Anda, buka "Performance & Reports" > "Flex Queries".'
           step_2: 'Klik ikon "+" di bagian "Activity Flex Query" untuk membuat kueri baru.'
-          step_3: 'Beri nama kueri Anda (mis. "Sure Sync"), lalu tinjau detail Flex Query di bawah ini dan aktifkan bagian, kolom, dan opsi konfigurasi yang tercantum.'
+          step_3: 'Beri nama kueri Anda (mis. "Milo Sync"), lalu tinjau detail Flex Query di bawah ini dan aktifkan bagian, kolom, dan opsi konfigurasi yang tercantum.'
           step_4: 'Simpan kueri, catat "Query ID" Anda, lalu gunakan ikon roda gigi di bagian "Flex Web Service Configuration" untuk membuat Token akses.'
           step_5: "Tempel Query ID dan Token Anda di bawah ini, simpan konfigurasi, lalu buka Rekening untuk menautkan rekening IBKR yang ditemukan."
         flex_query_details:
@@ -327,7 +327,7 @@ id:
           date_time_separator: "Date/Time Separator: ; (titik koma)"
           profit_and_loss: "Profit and Loss: Default"
           all_other_options: 'Semua opsi konfigurasi lainnya: "No"'
-        report_window_note: "Laporan Flex IBKR terbatas pada rentang kueri yang Anda konfigurasikan di IBKR. Sure akan mengimpor seluruh kepemilikan saat ini ditambah aktivitas hingga 365 hari terakhir dari laporan ini."
+        report_window_note: "Laporan Flex IBKR terbatas pada rentang kueri yang Anda konfigurasikan di IBKR. Milo akan mengimpor seluruh kepemilikan saat ini ditambah aktivitas hingga 365 hari terakhir dari laporan ini."
         sync: Sinkronkan
         query_id_label: Query ID
         query_id_placeholder_new: Masukkan IBKR Flex Query ID Anda
@@ -357,10 +357,10 @@ id:
         complete_login: Lanjutkan
         authenticator_code_label: Kode autentikator (jika diminta)
         authenticator_code_placeholder: "Kode 6 digit"
-        push_login_notice: Setujui login di aplikasi Trade Republic Anda sekarang. Sure memeriksa secara otomatis di latar belakang. Anda juga dapat memeriksa statusnya sendiri.
+        push_login_notice: Setujui login di aplikasi Trade Republic Anda sekarang. Milo memeriksa secara otomatis di latar belakang. Anda juga dapat memeriksa statusnya sendiri.
         check_login_status: Periksa status sekarang
         authenticator_code_notice: Masukkan kode dari aplikasi autentikator Anda.
-        approval_pending: Login dimulai. Setujui di aplikasi Trade Republic; Sure sedang memeriksa secara otomatis.
+        approval_pending: Login dimulai. Setujui di aplikasi Trade Republic; Milo sedang memeriksa secara otomatis.
         awaiting_confirmation: Persetujuan di aplikasi Trade Republic sedang menunggu.
         awaiting_authenticator_code: Kode autentikator diperlukan.
         login_expired: Permintaan persetujuan telah kedaluwarsa.
@@ -368,14 +368,14 @@ id:
         connection_success:
           title: Trade Republic berhasil terhubung
           message: Koneksi Trade Republic Anda sudah siap.
-          description: Sure kini menyinkronkan data Trade Republic Anda di latar belakang.
+          description: Milo kini menyinkronkan data Trade Republic Anda di latar belakang.
           close: Selesai
         qr_login: Masuk dengan kode QR
         qr_cancel: Batalkan login QR
         qr_back_to_credentials: Kembali ke nomor telepon dan PIN atau kata sandi
         qr_loading: Menyiapkan kode QR …
         qr_instruction: Pindai kode QR dengan kamera ponsel Anda, lalu setujui login di aplikasi Trade Republic.
-        qr_success: Login disetujui. Sure sedang memuat ulang halaman penyedia.
+        qr_success: Login disetujui. Milo sedang memuat ulang halaman penyedia.
         qr_error: Login QR tidak dapat dimulai. Silakan coba lagi.
         requires_update: Masuk lagi untuk melanjutkan sinkronisasi.
         session_expires_in: "Login berakhir dalam %{time} (%{at})."
@@ -401,7 +401,7 @@ id:
         steps:
           step_1: Minta dukungan Sharesight untuk mengaktifkan akses API. Fitur ini tersedia pada paket berbayar.
           step_2: Di pengaturan akun Sharesight Anda, buka halaman API lalu salin client ID dan client secret.
-          step_3: Tempel keduanya di bawah ini dan simpan. Sure kemudian akan menemukan portofolio Anda sehingga Anda dapat menautkannya.
+          step_3: Tempel keduanya di bawah ini dan simpan. Milo kemudian akan menemukan portofolio Anda sehingga Anda dapat menautkannya.
         client_id_label: Client ID
         client_id_placeholder_new: Tempel client ID Sharesight Anda
         client_id_placeholder_existing: Biarkan kosong untuk mempertahankan client ID saat ini

@@ -57,7 +57,7 @@ nb:
         account_label: Konto
         name_label: Navn
         note_label: Notat
-        no_security_provider_warning: Leverandøren av verdipapirkurser er ikke konfigurert. Handelsimporten din vil fungere, men Sure vil ikke hente inn historiske kurser. Gå til innstillingene for å konfigurere dette.
+        no_security_provider_warning: Leverandøren av verdipapirkurser er ikke konfigurert. Handelsimporten din vil fungere, men Milo vil ikke hente inn historiske kurser. Gå til innstillingene for å konfigurere dette.
         apply_configuration: Bruk konfigurasjonen
       transaction_import:
         date_format_label: Datoformat
@@ -162,7 +162,7 @@ nb:
         balance_column: "Saldo i dag"
         import_label: "Importer %{name}"
         destination_label: "Hvor %{name} skal importeres"
-        name_label: "Navn i Sure for %{name}"
+        name_label: "Navn i Milo for %{name}"
         monarch_name: "I Monarch: %{name}"
         type_label: "Type for %{name}"
         status_label: "%{name} er åpen"
@@ -347,7 +347,7 @@ nb:
           merchant_import: Forhandler
           pdf_import: PDF
           document_import: Dokument
-          sure_import: Sure
+          sure_import: Milo
       empty: Ingen importer ennå.
     new:
       description: Du kan manuelt importere ulike typer data via CSV eller bruke en av
@@ -367,7 +367,7 @@ nb:
       import_actual: Importer fra Actual Budget
       import_rules: Importer regler
       import_qif: Importer fra Quicken (QIF)
-      import_sure: Importer fra Sure
+      import_sure: Importer fra Milo
       import_sure_description: Fullstendig eksportfil (.ndjson)
       import_file: Importer dokument
       import_file_description: AI-drevet analyse av PDF-er og opplasting av søkbare filer
@@ -392,7 +392,7 @@ nb:
       monarch_overlap_description:
         one: "%{count} eksisterende transaksjon faller innenfor Monarch-historikken til en konto du importerer til, og samsvarer ikke med noen Monarch-transaksjon. Den beholdes og regnes med i saldoen."
         other: "%{count} eksisterende transaksjoner faller innenfor Monarch-historikken til kontoer du importerer til, og samsvarer ikke med noen Monarch-transaksjon. De beholdes og regnes med i saldoen."
-      monarch_duplicates_title: "Transaksjoner som allerede finnes i Sure, hoppes over"
+      monarch_duplicates_title: "Transaksjoner som allerede finnes i Milo, hoppes over"
       monarch_duplicates_description:
         one: "%{count} Monarch-transaksjon finnes allerede på kontoen den skal til, fra en tidligere import eller med samme dato og beløp, så den hoppes over."
         other: "%{count} Monarch-transaksjoner finnes allerede på kontoene de skal til, fra en tidligere import eller med samme dato og beløp, så de hoppes over."
@@ -404,8 +404,8 @@ nb:
         other: "Den inngående saldoen for %{count} eksisterende kontoer flyttes til starten av Monarch-historikken deres. Tilbakefører du importen, settes de tilbake."
       missing_merchant_warning_title: "Noen forhandlere mangler i denne eksporten"
       missing_merchant_warning_description:
-        one: "%{count} forhandlerreferanse i denne filen peker til en forhandler som ikke er med. Dette kan skje med en eksport tatt før forhandlere tildelt av leverandøren ble tatt med i Sure-eksporter. Du kan likevel publisere importen. Oppføringen det gjelder, importeres bare uten forhandler, og du kan legge den til etterpå."
-        other: "%{count} forhandlerreferanser i denne filen peker til forhandlere som ikke er med. Dette kan skje med en eksport tatt før forhandlere tildelt av leverandøren ble tatt med i Sure-eksporter. Du kan likevel publisere importen. Oppføringene det gjelder, importeres bare uten forhandler, og du kan legge dem til etterpå."
+        one: "%{count} forhandlerreferanse i denne filen peker til en forhandler som ikke er med. Dette kan skje med en eksport tatt før forhandlere tildelt av leverandøren ble tatt med i Milo-eksporter. Du kan likevel publisere importen. Oppføringen det gjelder, importeres bare uten forhandler, og du kan legge den til etterpå."
+        other: "%{count} forhandlerreferanser i denne filen peker til forhandlere som ikke er med. Dette kan skje med en eksport tatt før forhandlere tildelt av leverandøren ble tatt med i Milo-eksporter. Du kan likevel publisere importen. Oppføringene det gjelder, importeres bare uten forhandler, og du kan legge dem til etterpå."
       skipped_recurring_description:
         one: "%{count} fast transaksjon mangler navn og forhandler, så den hoppes over. Automatisk oppdagede faste transaksjoner bygges opp igjen etter importen."
         other: "%{count} faste transaksjoner mangler navn og forhandler, så de hoppes over. Automatisk oppdagede faste transaksjoner bygges opp igjen etter importen."
@@ -542,7 +542,7 @@ nb:
       merchant_import: Forhandlerimport
       pdf_import: PDF-import
       document_import: Dokumentimport
-      sure_import: Sure-import
+      sure_import: Milo-import
       monarch_import: "Monarch-import"
     steps:
       upload: Last opp
@@ -636,4 +636,4 @@ nb:
         other: Alle transaksjonene på denne kontoutskriften fantes allerede på kontoen din. Alle %{count} ble koblet og merket som avstemt – ingenting måtte importeres.
       select_account_to_continue: Velg en konto ovenfor for å fortsette.
       unknown_document_type: Ukjent
-    configuration_locked: "Dataene fra denne importen er allerede i Sure, så filene og valgene kan ikke endres. Prøv igjen for å fullføre den, eller slett den for å starte på nytt."
+    configuration_locked: "Dataene fra denne importen er allerede i Milo, så filene og valgene kan ikke endres. Prøv igjen for å fullføre den, eller slett den for å starte på nytt."

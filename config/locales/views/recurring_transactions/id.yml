@@ -66,14 +66,14 @@ id:
       covered_title: Transaksi ini sudah termasuk dalam tagihan
       covered_body: "%{name} sudah melacak pembayaran ini, sehingga tagihan baru akan menghitungnya dua kali."
       covered_open: Buka tagihan
-      covered_suggested_title: Sure sudah menyarankan tagihan untuk pembayaran ini
+      covered_suggested_title: Milo sudah menyarankan tagihan untuk pembayaran ini
       covered_suggested_body: "%{name} sedang menunggu di saran Anda. Konfirmasikan untuk mulai melacaknya, agar tagihan baru tidak menghitung pembayaran ini dua kali. Pembayaran yang cocok akan ditautkan secara otomatis, dan Anda dapat menautkan yang satu ini dari tagihan."
       covered_confirm: Konfirmasi tagihan
       covered_create_anyway: Tetap buat tagihan terpisah
       covered_income_title: Setoran ini sudah termasuk dalam pemasukan
       covered_income_body: "%{name} sudah melacak setoran ini, sehingga menambahkannya lagi akan menghitungnya dua kali."
       covered_income_open: Buka pemasukan
-      covered_income_suggested_title: Sure sudah menyarankan pemasukan ini
+      covered_income_suggested_title: Milo sudah menyarankan pemasukan ini
       covered_income_suggested_body: "%{name} sedang menunggu di saran Anda. Tambahkan untuk mulai melacaknya, agar setoran ini tidak dihitung dua kali. Setoran yang cocok akan ditautkan secara otomatis, dan Anda dapat menautkan yang satu ini dari pemasukan."
       covered_income_confirm: Tambah pemasukan
       covered_income_create_anyway: Tetap tambah pemasukan terpisah

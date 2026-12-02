@@ -75,7 +75,7 @@ zh-CN:
       creating_accounts: 正在创建账户...
       cancel: 取消
       psd2_savings_notice: 根据 PSD2 规则，部分储蓄账户可能需要额外授权。
-      skip_notice: 系统会记住已跳过的账户：在您将它们关联到账户之前，Sure 将停止导入这些账户。
+      skip_notice: 系统会记住已跳过的账户：在您将它们关联到账户之前，Milo 将停止导入这些账户。
       account_types:
         skip: 跳过此账户
         depository: 支票或储蓄账户

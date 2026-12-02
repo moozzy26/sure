@@ -57,7 +57,7 @@ vi:
           moex_public: MOEX
       assistant_settings:
         title: Trợ lý AI
-        description: Chọn cách trợ lý trò chuyện phản hồi. Tích hợp sẵn sử dụng nhà cung cấp LLM đã cấu hình trực tiếp. Bên ngoài ủy thác cho tác nhân AI từ xa có thể gọi lại các công cụ tài chính của Sure qua MCP.
+        description: Chọn cách trợ lý trò chuyện phản hồi. Tích hợp sẵn sử dụng nhà cung cấp LLM đã cấu hình trực tiếp. Bên ngoài ủy thác cho tác nhân AI từ xa có thể gọi lại các công cụ tài chính của Milo qua MCP.
         type_label: Loại trợ lý
         type_builtin: Tích hợp sẵn (LLM trực tiếp)
         type_external: Bên ngoài (tác nhân từ xa)
@@ -103,7 +103,7 @@ vi:
         access_token_placeholder: Nhập token truy cập của bạn vào đây
         uri_base_label: URL cơ sở API (Tùy chọn)
         uri_base_placeholder: "https://api.openai.com/v1 (mặc định)"
-        uri_base_local_help: "Với mô hình chạy trên máy của bạn, hãy nhập endpoint tương thích OpenAI của nó, ví dụ Ollama tại http://localhost:11434/v1, hoặc http://ollama:11434/v1 khi Sure và Ollama chạy dưới dạng dịch vụ Docker Compose."
+        uri_base_local_help: "Với mô hình chạy trên máy của bạn, hãy nhập endpoint tương thích OpenAI của nó, ví dụ Ollama tại http://localhost:11434/v1, hoặc http://ollama:11434/v1 khi Milo và Ollama chạy dưới dạng dịch vụ Docker Compose."
         model_label: Mô hình (Tùy chọn)
         model_placeholder: "gpt-4.1 (mặc định)"
         model_required_help: "Bắt buộc khi bạn đặt URL cơ sở của API: nhập tên mô hình máy chủ của bạn dùng, chẳng hạn llama3.1 cho Ollama."

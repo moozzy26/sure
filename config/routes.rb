@@ -1102,6 +1102,7 @@ Rails.application.routes.draw do
 
   privacy_url = ENV["LEGAL_PRIVACY_URL"].presence
   terms_url = ENV["LEGAL_TERMS_URL"].presence
+  get "open-source", to: "pages#open_source", as: :open_source
   get "privacy", to: privacy_url ? redirect(privacy_url) : "pages#privacy"
   get "terms", to: terms_url ? redirect(terms_url) : "pages#terms"
   get "intro", to: "pages#intro"

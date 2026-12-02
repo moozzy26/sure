@@ -66,7 +66,7 @@ en:
       title: Set Up Your Enable Banking Accounts
       header_subtitle: Choose the correct account types for your imported accounts
       choose_account_type: "Choose the correct account type for each Enable Banking account:"
-      skip_notice: "Skipped accounts are remembered: Sure stops importing them until you link them to an account."
+      skip_notice: "Skipped accounts are remembered: Milo stops importing them until you link them to an account."
       historical_data_range: "Historical Data Range:"
       sync_start_date_label: "Start syncing transactions from:"
       sync_start_date_help: Optional. Leave it blank to import as much history as your bank provides; how far back that goes depends on the bank. If you pick a date, transactions before it are not imported.

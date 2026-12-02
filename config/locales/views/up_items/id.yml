@@ -80,7 +80,7 @@ id:
       no_account_selected: Pilih rekening Up untuk ditautkan.
     setup_accounts:
       title: Tautkan Rekening Up
-      subtitle: Pilih bagaimana setiap rekening Up harus tampil di Sure.
+      subtitle: Pilih bagaimana setiap rekening Up harus tampil di Milo.
       no_credentials: Konfigurasikan kredensial Up terlebih dahulu.
       api_error: Tidak dapat mengambil rekening Up.
       fetch_failed: Tidak dapat mengambil rekening

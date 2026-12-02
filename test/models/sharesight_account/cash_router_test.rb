@@ -200,7 +200,7 @@ class SharesightAccount::CashRouterTest < ActiveSupport::TestCase
 
     notices = process[:notices].map { |notice| notice[:message] }
 
-    assert_equal "Settled outside Sure", offset("payout_50").name
+    assert_equal "Settled outside Milo", offset("payout_50").name
     assert notices.none? { |message| message.include?("Dividend from VAS") }
   end
 
@@ -210,7 +210,7 @@ class SharesightAccount::CashRouterTest < ActiveSupport::TestCase
     process
 
     assert_nil @bank.entries.find_by(external_id: "sharesight_counterpart_#{@sharesight_account.id}_payout_50")
-    assert_equal "Settled outside Sure", offset("payout_50").name
+    assert_equal "Settled outside Milo", offset("payout_50").name
   end
 
   test "switching manual settlement accounts moves the counterparts" do
@@ -242,7 +242,7 @@ class SharesightAccount::CashRouterTest < ActiveSupport::TestCase
     process
 
     leg = offset("trade_1")
-    assert_equal [ BigDecimal("-1000"), "Settled outside Sure" ], [ leg.amount, leg.name ]
+    assert_equal [ BigDecimal("-1000"), "Settled outside Milo" ], [ leg.amount, leg.name ]
     assert_nil leg.entryable.transfer
     assert_empty @bank.entries
   end

@@ -50,7 +50,7 @@ pt-BR:
       one_account_notice: Cada token dá acesso a uma única conta do Fio, então adicione uma conexão para cada conta que você quer acompanhar. Um token pode ser usado uma vez a cada 30 segundos; uma sincronização solicitada antes disso é incorporada à seguinte.
       connected_account: Conta conectada
       no_account_yet: Nenhuma conta ainda — a primeira sincronização identifica a conta a que este token dá acesso.
-      account_needs_setup: Ainda não vinculada a uma conta do Sure.
+      account_needs_setup: Ainda não vinculada a uma conta do Milo.
       requires_update: Novo token necessário
       requires_update_notice: O Fio rejeitou este token. Os tokens são válidos por até 180 dias, a menos que sejam prorrogados automaticamente a cada acesso ao banco. Crie um novo token somente leitura em Settings → API e cole-o abaixo.
       last_synced: Sincronizado há %{timestamp}
@@ -70,10 +70,10 @@ pt-BR:
       unlink_failed: Não foi possível desconectar a conexão Fio banka
     select_accounts:
       title: Vincular sua conta do Fio
-      description: Este token dá acesso a uma única conta. Escolha como ela deve ser acompanhada no Sure.
+      description: Este token dá acesso a uma única conta. Escolha como ela deve ser acompanhada no Milo.
       account_type_label: Tipo de conta
       awaiting_first_sync: O Fio ainda não informou a conta deste token. Execute uma sincronização e volte depois.
-      already_linked: A conta desta conexão já está vinculada a uma conta do Sure.
+      already_linked: A conta desta conexão já está vinculada a uma conta do Milo.
       sync_now: Sincronizar agora
       no_credentials_configured: Configure o Fio banka nas configurações de provedores primeiro.
       cancel: Cancelar
@@ -88,7 +88,7 @@ pt-BR:
       title: Vincular conta do Fio a %{account_name}
       description: Conecte a conta a que este token dá acesso à conta que você escolheu.
       awaiting_first_sync: O Fio ainda não informou a conta deste token. Execute uma sincronização e volte depois.
-      already_linked: A conta desta conexão já está vinculada a uma conta do Sure.
+      already_linked: A conta desta conexão já está vinculada a uma conta do Milo.
       sync_now: Sincronizar agora
       no_credentials_configured: Configure o Fio banka nas configurações de provedores primeiro.
       account_already_linked: Esta conta já está vinculada a um provedor.
@@ -102,7 +102,7 @@ pt-BR:
       unsupported_account_type: O Fio só pode sincronizar contas de depósito e de empréstimo.
     setup_accounts:
       title: Vincular sua conta do Fio
-      subtitle: Escolha como a conta a que este token dá acesso deve aparecer no Sure.
+      subtitle: Escolha como a conta a que este token dá acesso deve aparecer no Milo.
       choose_account_type: Escolha um tipo de conta
       choose_account_type_description: Ignore se não quiser acompanhar esta conta.
       account_type_label: Tipo de conta
@@ -121,7 +121,7 @@ pt-BR:
       skipped: A conta do Fio foi ignorada.
       no_account: Nenhuma conta do Fio precisava ser configurada.
       unsupported_account_type: O Fio não oferece suporte a esse tipo de conta.
-      creation_failed: Não foi possível criar a conta do Sure.
+      creation_failed: Não foi possível criar a conta do Milo.
     fio_item:
       deletion_in_progress: Exclusão em andamento
       syncing: Sincronizando
@@ -134,7 +134,7 @@ pt-BR:
       requires_update_description: O Fio rejeitou o token desta conexão. Crie um novo token somente leitura em Settings → API no internet banking.
       update_token: Atualizar token
       setup_needed: Configuração da conta necessária
-      setup_description: A conta a que este token dá acesso ainda não está vinculada a uma conta do Sure.
+      setup_description: A conta a que este token dá acesso ainda não está vinculada a uma conta do Milo.
       setup_action: Configurar conta
       no_accounts_title: Nenhuma conta importada ainda
       no_accounts_description: O Fio só informa a conta em um extrato, então ela aparece após a primeira sincronização bem-sucedida.

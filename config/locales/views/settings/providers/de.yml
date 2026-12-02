@@ -57,7 +57,7 @@ de:
         step_2: Kopier deinen App-Token und deinen User-Token.
         step_3: Füg die Tokens unten ein, speichere und verknüpf dann deine synchronisierten Konten.
       bank_sync:
-        lede: Verbinde externe Konten, damit Transaktionen, Salden und Bestände automatisch in Sure landen.
+        lede: Verbinde externe Konten, damit Transaktionen, Salden und Bestände automatisch in Milo landen.
         page_title: Bank-Sync
       binance_panel:
         api_key_label: API-Key
@@ -71,7 +71,7 @@ de:
         ip_hint_body: 'Trag die ausgehende IP-Adresse des App-Servers in die Whitelist des Binance-API-Keys ein:'
         ip_hint_contact_admin: Frag deine Administration nach der ausgehenden IP-Adresse des App-Servers.
         ip_hint_title: IP-Freigabe erforderlich
-        no_withdraw_body: Erlaube beim Anlegen des Binance-API-Keys keine Auszahlungen. Sure braucht nur Lesezugriff.
+        no_withdraw_body: Erlaube beim Anlegen des Binance-API-Keys keine Auszahlungen. Milo braucht nur Lesezugriff.
         no_withdraw_title: Nur Lesezugriff
         setup_instructions: 'Erstelle einen API-Key mit Lesezugriff, um Binance zu verbinden:'
         step1_html: Öffne die <a href="https://www.binance.com/en/my/settings/api-management" target="_blank" rel="noopener noreferrer" class="underline">Binance-API-Verwaltung</a>
@@ -83,8 +83,8 @@ de:
         syncing: Sync läuft…
       clear_filter: Filter löschen
       connect: Verbinden
-      drawer_trust_statement: Nur Lesezugriff. Sure kann kein Geld bewegen, und deine Zugangsdaten liegen verschlüsselt.
-      drawer_trust_statement_encryption_unconfigured: Nur Lesezugriff. Sure kann kein Geld bewegen. Konfiguriere explizite Verschlüsselungsschlüssel, bevor du Provider-Zugangsdaten in Produktion speicherst.
+      drawer_trust_statement: Nur Lesezugriff. Milo kann kein Geld bewegen, und deine Zugangsdaten liegen verschlüsselt.
+      drawer_trust_statement_encryption_unconfigured: Nur Lesezugriff. Milo kann kein Geld bewegen. Konfiguriere explizite Verschlüsselungsschlüssel, bevor du Provider-Zugangsdaten in Produktion speicherst.
       empty_filter: Kein Anbieter passt zu deinem Filter.
       provider_setup_encryption_warning:
         title: Verschlüsselungsschlüssel fehlen
@@ -124,7 +124,7 @@ de:
         query_id_label: Query ID
         query_id_placeholder_existing: Leer lassen, um die bisherige Query ID zu behalten
         query_id_placeholder_new: IBKR-Flex-Query-ID eintragen
-        report_window_note: IBKR-Flex-Berichte sind auf den Zeitraum begrenzt, den du in IBKR eingestellt hast. Sure importiert die vollständigen aktuellen Bestände und bis zu 365 Tage Aktivität aus diesem Bericht.
+        report_window_note: IBKR-Flex-Berichte sind auf den Zeitraum begrenzt, den du in IBKR eingestellt hast. Milo importiert die vollständigen aktuellen Bestände und bis zu 365 Tage Aktivität aus diesem Bericht.
         sections:
           account_information: 'Account Information: Account ID, Currency'
           cash_report: 'Cash Report:'
@@ -146,7 +146,7 @@ de:
         steps:
           step_1: Öffne im IBKR Client Portal „Performance & Reports“ > „Flex Queries“.
           step_2: Klick im Bereich „Activity Flex Query“ auf das Plus-Symbol, um eine neue Abfrage anzulegen.
-          step_3: Gib deiner Abfrage einen Namen (etwa „Sure Sync“), sieh dir dann unten die Details zur Flex Query an und aktivier die aufgeführten Abschnitte, Felder und Optionen.
+          step_3: Gib deiner Abfrage einen Namen (etwa „Milo Sync“), sieh dir dann unten die Details zur Flex Query an und aktivier die aufgeführten Abschnitte, Felder und Optionen.
           step_4: Speichere die Abfrage, notier dir die „Query ID“ und erzeug über das Zahnrad im Bereich „Flex Web Service Configuration“ einen Zugriffstoken.
           step_5: Füg Query ID und Token unten ein, speichere die Konfiguration und geh dann zu den Konten, um die gefundenen IBKR-Konten zu verknüpfen.
         sync: Sync
@@ -167,7 +167,7 @@ de:
         disconnect_confirm: "%{name} wirklich trennen?"
         keep_api_key_placeholder: Leer lassen, um den bisherigen API-Key zu behalten
         keep_api_secret_placeholder: Leer lassen, um den bisherigen Private Key zu behalten
-        read_only_body: Erteile keine Rechte für Handel, Stornierung, Auszahlung, Export, Ledger, Earn, Staking oder Überträge. Sure importiert ausschließlich Guthaben, Bestände und ausgeführte Spot-Trades.
+        read_only_body: Erteile keine Rechte für Handel, Stornierung, Auszahlung, Export, Ledger, Earn, Staking oder Überträge. Milo importiert ausschließlich Guthaben, Bestände und ausgeführte Spot-Trades.
         read_only_title: Nur lesender Börsen-Sync
         setup_accounts: Konto einrichten
         step1_html: Öffne die <a href="https://pro.kraken.com/app/settings/api" target="_blank" rel="noopener noreferrer" class="underline">Kraken-API-Einstellungen</a>
@@ -191,11 +191,11 @@ de:
         update_connection: Verbindung aktualisieren
       financekit:
         summary: Wallet-Synchronisierung
-        description: Verwalte Apple-Wallet-Verbindungen in der Sure-App für iOS. Wallet-Daten werden synchronisiert, solange die App geöffnet ist; eine Synchronisierung im Hintergrund gibt es noch nicht.
+        description: Verwalte Apple-Wallet-Verbindungen in der Milo-App für iOS. Wallet-Daten werden synchronisiert, solange die App geöffnet ist; eine Synchronisierung im Hintergrund gibt es noch nicht.
         status:
           active: Synchronisierung aktiv
-          repair_required: Reparatur nötig – öffne die Sure-App für iOS
-        last_accepted_at: Zuletzt von Sure angenommen
+          repair_required: Reparatur nötig – öffne die Milo-App für iOS
+        last_accepted_at: Zuletzt von Milo angenommen
         last_imported_at: Zuletzt in deine Familie importiert
         not_yet: Noch nicht
         accounts: Verknüpfte Konten
@@ -265,7 +265,7 @@ de:
         coinspot: Synchronisiert Guthaben, AUD-Werte, Überweisungen, Ein- und Auszahlungen sowie die Orderhistorie bei CoinSpot über einen API-Key mit Lesezugriff.
         coinstats: Verfolgt dein gesamtes Krypto-Portfolio über Wallets und Börsen hinweg.
         enable_banking: Synchronisiert europäische Bankkonten über PSD2-Open-Banking.
-        financekit: Synchronisiert (einige) FinanceKit-Konten über die Sure-App für iOS.
+        financekit: Synchronisiert (einige) FinanceKit-Konten über die Milo-App für iOS.
         fio: Synchronisiert ein Konto bei der Fio banka über einen API-Token mit Lesezugriff.
         ibkr: Synchronisiert Depots bei Interactive Brokers über Flex-Query-Importe.
         indexa_capital: Verfolgt dein automatisiertes Portfolio bei Indexa Capital.
@@ -333,10 +333,10 @@ de:
         complete_login: Fortfahren
         authenticator_code_label: Authenticator-Code (falls angefordert)
         authenticator_code_placeholder: 6-stelliger Code
-        push_login_notice: Bestätige jetzt den Login in deiner Trade-Republic-App. Sure prüft automatisch im Hintergrund. Du kannst den Status auch direkt selbst prüfen.
+        push_login_notice: Bestätige jetzt den Login in deiner Trade-Republic-App. Milo prüft automatisch im Hintergrund. Du kannst den Status auch direkt selbst prüfen.
         check_login_status: Status jetzt prüfen
         authenticator_code_notice: Gib den Code deiner Authenticator-App ein.
-        approval_pending: Login gestartet. Bestätige ihn in der Trade-Republic-App; Sure prüft automatisch.
+        approval_pending: Login gestartet. Bestätige ihn in der Trade-Republic-App; Milo prüft automatisch.
         awaiting_confirmation: Bestätigung in der Trade-Republic-App ausstehend.
         awaiting_authenticator_code: Authenticator-Code erforderlich.
         login_expired: Die Bestätigung ist abgelaufen.
@@ -344,14 +344,14 @@ de:
         connection_success:
           title: Trade Republic erfolgreich verbunden
           message: Deine Trade-Republic-Verbindung ist eingerichtet.
-          description: Sure synchronisiert deine Trade-Republic-Daten jetzt im Hintergrund.
+          description: Milo synchronisiert deine Trade-Republic-Daten jetzt im Hintergrund.
           close: Fertig
         qr_login: Mit QR-Code einloggen
         qr_cancel: QR-Login abbrechen
         qr_back_to_credentials: Zurück zu Telefonnummer und PIN oder Passwort
         qr_loading: QR-Code wird vorbereitet …
         qr_instruction: Scanne den QR-Code mit der Kamera deines Smartphones und bestätige die Anmeldung anschließend in der Trade-Republic-App.
-        qr_success: Anmeldung bestätigt. Sure lädt die Provider-Übersicht neu.
+        qr_success: Anmeldung bestätigt. Milo lädt die Provider-Übersicht neu.
         qr_error: Der QR-Login konnte nicht gestartet werden. Bitte versuche es erneut.
         requires_update: "Melde dich erneut an, um die Synchronisierung fortzusetzen."
         session_expires_in: "Anmeldung läuft in %{time} ab (%{at})."

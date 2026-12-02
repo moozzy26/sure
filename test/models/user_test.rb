@@ -635,7 +635,7 @@ class UserTest < ActiveSupport::TestCase
 
     assert_match %r{otpauth://totp/}, user.provisioning_uri
     assert_match %r{secret=#{user.otp_secret}}, user.provisioning_uri
-    assert_match %r{issuer=Sure}, user.provisioning_uri
+    assert_match %r{issuer=Milo}, user.provisioning_uri
   end
 
   test "ai_available? returns true when openai access token set in settings" do

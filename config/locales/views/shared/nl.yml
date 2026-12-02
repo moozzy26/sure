@@ -2,7 +2,7 @@
 nl:
   concerns:
     self_hostable:
-      redis_configured: "Redis is nu correct geconfigureerd! U kunt nu uw Sure-applicatie instellen."
+      redis_configured: "Redis is nu correct geconfigureerd! U kunt nu uw Milo-applicatie instellen."
   shared:
     preview: "Preview"
     dot_separator: "·"

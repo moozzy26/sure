@@ -50,7 +50,7 @@ nb:
       one_account_notice: Ett token gir tilgang til én Fio-konto, så legg til en tilkobling for hver konto du vil følge. Et token kan brukes én gang hvert 30. sekund; en synkronisering som kommer tidligere, blir tatt med i den neste.
       connected_account: Tilkoblet konto
       no_account_yet: Ingen konto ennå – den første synkroniseringen finner kontoen dette tokenet gir tilgang til.
-      account_needs_setup: Ikke koblet til en Sure-konto ennå.
+      account_needs_setup: Ikke koblet til en Milo-konto ennå.
       requires_update: Nytt token kreves
       requires_update_notice: Fio avviste dette tokenet. Tokener er gyldige i opptil 180 dager med mindre de forlenges automatisk ved hver innlogging i nettbanken, så opprett et nytt skrivebeskyttet token under Innstillinger → API og lim det inn nedenfor.
       last_synced: Synkronisert for %{timestamp} siden
@@ -70,10 +70,10 @@ nb:
       unlink_failed: Kunne ikke koble fra Fio banka-tilkoblingen
     select_accounts:
       title: Koble Fio-kontoen din
-      description: Dette tokenet gir tilgang til én konto. Velg hvordan den skal følges i Sure.
+      description: Dette tokenet gir tilgang til én konto. Velg hvordan den skal følges i Milo.
       account_type_label: Kontotype
       awaiting_first_sync: Fio har ikke rapportert kontoen for dette tokenet ennå. Kjør en synkronisering og kom tilbake.
-      already_linked: Kontoen til denne tilkoblingen er allerede koblet til en Sure-konto.
+      already_linked: Kontoen til denne tilkoblingen er allerede koblet til en Milo-konto.
       sync_now: Synkroniser nå
       no_credentials_configured: Konfigurer Fio banka i leverandørinnstillingene først.
       cancel: Avbryt
@@ -88,7 +88,7 @@ nb:
       title: Koble Fio-konto til %{account_name}
       description: Koble kontoen dette tokenet gir tilgang til, med kontoen du valgte.
       awaiting_first_sync: Fio har ikke rapportert kontoen for dette tokenet ennå. Kjør en synkronisering og kom tilbake.
-      already_linked: Kontoen til denne tilkoblingen er allerede koblet til en Sure-konto.
+      already_linked: Kontoen til denne tilkoblingen er allerede koblet til en Milo-konto.
       sync_now: Synkroniser nå
       no_credentials_configured: Konfigurer Fio banka i leverandørinnstillingene først.
       account_already_linked: Denne kontoen er allerede koblet til en leverandør.
@@ -102,7 +102,7 @@ nb:
       unsupported_account_type: Fio kan bare synkronisere bankkontoer og lånekontoer.
     setup_accounts:
       title: Koble Fio-kontoen din
-      subtitle: Velg hvordan kontoen dette tokenet gir tilgang til, skal vises i Sure.
+      subtitle: Velg hvordan kontoen dette tokenet gir tilgang til, skal vises i Milo.
       choose_account_type: Velg en kontotype
       choose_account_type_description: Hopp over den hvis du ikke vil følge denne kontoen.
       account_type_label: Kontotype
@@ -121,7 +121,7 @@ nb:
       skipped: Fio-kontoen ble hoppet over.
       no_account: Ingen Fio-konto trengte konfigurering.
       unsupported_account_type: Fio støtter ikke den kontotypen.
-      creation_failed: Kunne ikke opprette Sure-kontoen.
+      creation_failed: Kunne ikke opprette Milo-kontoen.
     fio_item:
       deletion_in_progress: Sletting pågår
       syncing: Synkroniserer
@@ -134,7 +134,7 @@ nb:
       requires_update_description: Fio avviste tokenet for denne tilkoblingen. Opprett et nytt skrivebeskyttet token under Innstillinger → API i nettbanken.
       update_token: Oppdater token
       setup_needed: Kontoen må konfigureres
-      setup_description: Kontoen dette tokenet gir tilgang til, er ikke koblet til en Sure-konto ennå.
+      setup_description: Kontoen dette tokenet gir tilgang til, er ikke koblet til en Milo-konto ennå.
       setup_action: Konfigurer konto
       no_accounts_title: Ingen konto importert ennå
       no_accounts_description: Fio rapporterer kontoen bare i en kontoutskrift, så den vises etter den første vellykkede synkroniseringen.

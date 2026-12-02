@@ -63,7 +63,7 @@ id:
         balance_column: Saldo hari ini
         import_label: "Impor %{name}"
         destination_label: "Tujuan impor %{name}"
-        name_label: "Nama di Sure untuk %{name}"
+        name_label: "Nama di Milo untuk %{name}"
         monarch_name: "Di Monarch: %{name}"
         type_label: "Jenis %{name}"
         status_label: "%{name} terbuka"
@@ -134,7 +134,7 @@ id:
         account_label: Rekening
         name_label: Nama
         note_label: Catatan
-        no_security_provider_warning: Penyedia harga sekuritas belum dikonfigurasi. Impor perdagangan Anda tetap berfungsi, tetapi Sure tidak akan mengisi riwayat harga secara otomatis. Buka pengaturan untuk mengonfigurasinya.
+        no_security_provider_warning: Penyedia harga sekuritas belum dikonfigurasi. Impor perdagangan Anda tetap berfungsi, tetapi Milo tidak akan mengisi riwayat harga secara otomatis. Buka pengaturan untuk mengonfigurasinya.
         date_format_label: Format tanggal
         apply_configuration: Terapkan konfigurasi
       category_import:
@@ -285,7 +285,7 @@ id:
         hint_html: Unggah file <strong>all.ndjson</strong> dari ZIP ekspor data Anda
         ndjson_invalid: Harus berupa NDJSON yang valid dengan setidaknya satu catatan
   imports:
-    configuration_locked: "Data impor ini sudah berada di Sure, sehingga file dan pilihannya tidak dapat diubah. Coba lagi untuk menyelesaikannya, atau hapus untuk memulai ulang."
+    configuration_locked: "Data impor ini sudah berada di Milo, sehingga file dan pilihannya tidak dapat diubah. Coba lagi untuk menyelesaikannya, atau hapus untuk memulai ulang."
     mapping_labels:
       account_type: "Jenis Rekening"
       account: "Rekening"
@@ -405,7 +405,7 @@ id:
       merchant_import: "Impor merchant"
       pdf_import: "Impor PDF"
       document_import: "Impor dokumen"
-      sure_import: "Impor Sure"
+      sure_import: "Impor Milo"
     steps:
       upload: Unggah
       accounts: Rekening
@@ -442,7 +442,7 @@ id:
           merchant_import: "Merchant"
           pdf_import: "PDF"
           document_import: "Dokumen"
-          sure_import: "Sure"
+          sure_import: "Milo"
         status:
           in_progress: Sedang berlangsung
           uploading: Memproses baris
@@ -473,7 +473,7 @@ id:
       import_rules: Impor aturan
       import_transactions: Impor transaksi
       import_qif: Impor dari Quicken (QIF)
-      import_sure: Impor dari Sure
+      import_sure: Impor dari Milo
       import_sure_description: File ekspor lengkap .ndjson
       import_file: Impor dokumen
       import_file_description: Analisis berbasis AI untuk PDF dan unggahan file yang dapat dicari
@@ -512,7 +512,7 @@ id:
       monarch_overlap_description:
         one: "1 transaksi yang ada berada dalam rentang riwayat Monarch dari rekening tujuan impor dan tidak cocok dengan transaksi Monarch. Transaksi tersebut dipertahankan dan dihitung ke dalam saldo."
         other: "%{count} transaksi yang ada berada dalam rentang riwayat Monarch dari rekening tujuan impor dan tidak cocok dengan transaksi Monarch. Transaksi tersebut dipertahankan dan dihitung ke dalam saldo."
-      monarch_duplicates_title: Transaksi yang sudah ada di Sure dilewati
+      monarch_duplicates_title: Transaksi yang sudah ada di Milo dilewati
       monarch_duplicates_description:
         one: "1 transaksi Monarch sudah ada di rekening tujuannya, dari impor sebelumnya atau dengan tanggal dan jumlah yang sama, sehingga dilewati."
         other: "%{count} transaksi Monarch sudah ada di rekening tujuannya, dari impor sebelumnya atau dengan tanggal dan jumlah yang sama, sehingga dilewati."
@@ -532,12 +532,12 @@ id:
       missing_merchant_warning_description:
         one: >-
           1 referensi merchant dalam file ini mengarah ke merchant yang tidak disertakan. Ini dapat terjadi
-          pada ekspor yang dibuat sebelum merchant yang ditetapkan penyedia ditambahkan ke ekspor Sure. Anda tetap dapat
+          pada ekspor yang dibuat sebelum merchant yang ditetapkan penyedia ditambahkan ke ekspor Milo. Anda tetap dapat
           menerbitkan impor ini -- catatan terkait hanya akan diimpor tanpa merchant, dan Anda dapat menandainya
           nanti.
         other: >-
           %{count} referensi merchant dalam file ini mengarah ke merchant yang tidak disertakan. Ini dapat terjadi
-          pada ekspor yang dibuat sebelum merchant yang ditetapkan penyedia ditambahkan ke ekspor Sure. Anda tetap dapat
+          pada ekspor yang dibuat sebelum merchant yang ditetapkan penyedia ditambahkan ke ekspor Milo. Anda tetap dapat
           menerbitkan impor ini -- catatan terkait hanya akan diimpor tanpa merchant, dan Anda dapat menandainya
           nanti.
       skipped_recurring_description:

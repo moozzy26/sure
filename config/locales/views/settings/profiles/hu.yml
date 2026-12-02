@@ -15,7 +15,7 @@ hu:
           body: Biztosan vissza szeretnéd állítani a fiókodat? Ez törli az összes számládat, kategóriádat, kereskedődet, címkédet és egyéb adatodat. Ez a művelet nem vonható vissza.
           title: Fiók visszaállítása?
         confirm_reset_with_sample_data:
-          body: Biztosan vissza szeretnéd állítani a fiókodat és betölteni a mintaadatokat? Ez törli a meglévő adataidat, és demo adatokkal helyettesíti azokat, hogy biztonságosan felfedezhessed a Sure-t.
+          body: Biztosan vissza szeretnéd állítani a fiókodat és betölteni a mintaadatokat? Ez törli a meglévő adataidat, és demo adatokkal helyettesíti azokat, hogy biztonságosan felfedezhessed a Milo-t.
           title: Fiók visszaállítása és mintaadatok betöltése?
         confirm_remove_invitation:
           body: Biztosan el szeretnéd távolítani a %{email} részére szóló meghívót?

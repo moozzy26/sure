@@ -32,7 +32,7 @@ nb:
       failed: Kunne ikke fullføre SnapTrade-autoriseringen. Prøv igjen.
     oauth_device_flow:
       title: Koble til SnapTrade
-      subtitle: Autoriser Sure for SnapTrade med en enhetskode.
+      subtitle: Autoriser Milo for SnapTrade med en enhetskode.
       instructions: Åpne SnapTrade, bekreft denne enhetskoden, og kom deretter tilbake hit for å fullføre.
       code_label: Enhetskode
       open_snaptrade: Åpne SnapTrade
@@ -127,7 +127,7 @@ nb:
       add_another_brokerage: Koble til en annen megler
       delete: Slett
       setup_needed: Kontoene må settes opp
-      setup_description: Noen kontoer fra SnapTrade må kobles til kontoer i Sure.
+      setup_description: Noen kontoer fra SnapTrade må kobles til kontoer i Milo.
       setup_action: Sett opp kontoer
       setup_accounts_menu: Sett opp kontoer
       manage_connections: Administrer tilkoblinger
@@ -149,8 +149,8 @@ nb:
       oauth_setup_step_3: Sett SNAPTRADE_OAUTH_CLIENT_ID i miljøet ditt og start på nytt. Det alene aktiverer enhetskodeflyten; legg også til SNAPTRADE_OAUTH_CLIENT_SECRET for nettleserflyten
       free_tier_warning: Gratisnivået til SnapTrade dekker 20 meglertilkoblinger.
       oauth_title: SnapTrade OAuth
-      oauth_status_ready: Autoriser Sure til å lese kontodataene dine i SnapTrade.
-      oauth_status_ready_device: Autoriser Sure med en enhetskode til å lese kontodataene dine i SnapTrade.
+      oauth_status_ready: Autoriser Milo til å lese kontodataene dine i SnapTrade.
+      oauth_status_ready_device: Autoriser Milo med en enhetskode til å lese kontodataene dine i SnapTrade.
       oauth_status_authorized: Autorisert hos SnapTrade.
       oauth_connect_button: Koble til med SnapTrade
       oauth_device_button: Bruk en enhetskode
@@ -184,7 +184,7 @@ nb:
       personal_key_client_id_label: "Klient-ID"
       personal_key_consumer_key_label: "Consumer key"
       personal_key_save_button: "Lagre nøkkel"
-      oauth_alternative: "Kjører du Sure for andre? Registrer heller en SnapTrade OAuth-app:"
+      oauth_alternative: "Kjører du Milo for andre? Registrer heller en SnapTrade OAuth-app:"
       oauth_status_personal_key: "Synkroniserer med SnapTrade Personal API-nøkkelen din. Hvis du autoriserer med OAuth, bytter denne tilkoblingen til OAuth."
   snaptrade_item:
     sync_status:

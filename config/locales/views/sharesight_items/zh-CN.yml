@@ -8,7 +8,7 @@ zh-CN:
   sharesight_accounts:
     settings_fields:
       title: Sharesight 现金与分红
-      description: 选择此投资组合的现金和分红存放在何处，以避免 Sure 重复计算。
+      description: 选择此投资组合的现金和分红存放在何处，以避免 Milo 重复计算。
       cash_mode: 现金
       cash_modes:
         broker: 由券商代持
@@ -70,7 +70,7 @@ zh-CN:
       setup_accounts: 设置投资组合
       delete: 删除
       accounts_need_setup: 投资组合需要设置
-      accounts_need_setup_description: 您的 Sharesight 投资组合需要关联到 Sure 账户。
+      accounts_need_setup_description: 您的 Sharesight 投资组合需要关联到 Milo 账户。
       no_accounts_discovered: 尚未发现任何 Sharesight 投资组合。
       no_accounts_discovered_description: 保存 API 客户端后运行同步以发现您的投资组合。
     setup_accounts:
@@ -86,7 +86,7 @@ zh-CN:
       status:
         fetching_accounts: 正在从 Sharesight 获取投资组合...
         no_accounts_found_title: 未找到投资组合。
-        no_accounts_found_description: Sure 找不到任何 Sharesight 投资组合。请检查您的 API 客户端是否有效。
+        no_accounts_found_description: Milo 找不到任何 Sharesight 投资组合。请检查您的 API 客户端是否有效。
       available_accounts:
         title: 可用投资组合
         account_type_investment: 投资

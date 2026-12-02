@@ -10,7 +10,7 @@ es:
       day_count_convention: Base de cálculo de intereses
       day_count_convention_actual_365: Real/365
       day_count_convention_actual_actual: Real/real
-      day_count_convention_hint: Cómo mide tu prestamista cada periodo respecto a un año. Real/365 cobra según la duración del mes y es lo habitual en hipotecas del Reino Unido y Australia. 30/360 cobra una doceava parte fija, la base que Sure ha usado siempre.
+      day_count_convention_hint: Cómo mide tu prestamista cada periodo respecto a un año. Real/365 cobra según la duración del mes y es lo habitual en hipotecas del Reino Unido y Australia. 30/360 cobra una doceava parte fija, la base que Milo ha usado siempre.
       day_count_convention_thirty_360: 30/360 (una doceava parte fija)
       rate_type: Tipo de interés
       term_months: Plazo (meses)

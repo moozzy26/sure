@@ -7,11 +7,11 @@ zh-CN:
     disable: 禁用此设备
     test: 测试此设备
     preview: 预览
-    session_notice: 当您退出登录或会话在 30 天无活动后过期时，通知将停止。请定期打开 Sure 以保持会话活跃。
-    ios_guidance: 在 iPhone 或 iPad 上，请使用 Safari 打开 Sure，选择“共享 → 添加到主屏幕”，然后在已安装的应用中启用通知。需要 iOS 或 iPadOS 16.4 及更高版本。
+    session_notice: 当您退出登录或会话在 30 天无活动后过期时，通知将停止。请定期打开 Milo 以保持会话活跃。
+    ios_guidance: 在 iPhone 或 iPad 上，请使用 Safari 打开 Milo，选择“共享 → 添加到主屏幕”，然后在已安装的应用中启用通知。需要 iOS 或 iPadOS 16.4 及更高版本。
     notification:
-      body: 您有一条新的财务提醒。打开 Sure 查看。
-      test_body: 您的测试通知已送达。打开 Sure 继续。
+      body: 您有一条新的财务提醒。打开 Milo 查看。
+      test_body: 您的测试通知已送达。打开 Milo 继续。
     status:
       checking: 正在检查此设备…
       enabled: 此设备和会话的通知已启用。

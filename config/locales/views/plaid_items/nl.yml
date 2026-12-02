@@ -26,11 +26,11 @@ nl:
         different_login: "Om een andere login voor %{institution} te koppelen, kiest u opnieuw Nieuw account en logt u via Plaid in met die login."
         more_accounts: "Om meer accounts aan deze koppeling toe te voegen, sluit u dit venster en kiest u Accounts toevoegen bij de koppeling met %{institution}."
         others_connected:
-          one: "Sure heeft dit account al via de koppeling van %{name}, dus het toevoegen van uw koppeling zou alleen een duplicaat opleveren."
-          other: "Sure heeft deze accounts al via de koppeling van %{name}, dus het toevoegen van uw koppeling zou alleen duplicaten opleveren."
+          one: "Milo heeft dit account al via de koppeling van %{name}, dus het toevoegen van uw koppeling zou alleen een duplicaat opleveren."
+          other: "Milo heeft deze accounts al via de koppeling van %{name}, dus het toevoegen van uw koppeling zou alleen duplicaten opleveren."
         others_connected_several:
-          one: "Sure heeft dit account al via koppelingen van andere leden, dus het toevoegen van uw koppeling zou alleen een duplicaat opleveren."
-          other: "Sure heeft deze accounts al via koppelingen van andere leden, dus het toevoegen van uw koppeling zou alleen duplicaten opleveren."
+          one: "Milo heeft dit account al via koppelingen van andere leden, dus het toevoegen van uw koppeling zou alleen een duplicaat opleveren."
+          other: "Milo heeft deze accounts al via koppelingen van andere leden, dus het toevoegen van uw koppeling zou alleen duplicaten opleveren."
         none_connected: "Geen van de accounts die u probeerde toe te voegen is al gekoppeld, dus dit is waarschijnlijk een andere login. Toevoegen telt alleen als een extra Plaid-koppeling."
         some_connected:
           connected:

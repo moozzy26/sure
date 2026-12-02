@@ -102,9 +102,9 @@ nb:
       disconnect_confirm: Koble fra %{name}?
       encryption_warning:
         title: Databasekryptering er ikke konfigurert
-        message: Konfigurer krypteringsnøkler for Active Record før du legger til Brex-tokens i produksjon. Uten krypteringsnøkler lagrer Sure legitimasjon og øyeblikksbilder fra Brex i klartekst, slik som for andre leverandørposter.
+        message: Konfigurer krypteringsnøkler for Active Record før du legger til Brex-tokens i produksjon. Uten krypteringsnøkler lagrer Milo legitimasjon og øyeblikksbilder fra Brex i klartekst, slik som for andre leverandørposter.
       instructions:
-        copy_token_html: Kopier tokenet og legg det til som en navngitt tilkobling nedenfor. Sure lagrer tokenet kun for å synkronisere denne familien.
+        copy_token_html: Kopier tokenet og legg det til som en navngitt tilkobling nedenfor. Milo lagrer tokenet kun for å synkronisere denne familien.
         create_token: 'Opprett et API-token med disse skrivebeskyttede tilgangene (scopes): accounts.cash.readonly, accounts.card.readonly, transactions.cash.readonly, transactions.card.readonly'
         open_tokens: Gå til innstillingene for utvikler-/API-tokens i Brex for selskapet du vil koble til
         sign_in_html: Gå til %{link} og logg inn på kontoen du vil koble til

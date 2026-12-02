@@ -27,7 +27,7 @@ tr:
           title: Hesap sıfırlansın mı?
         confirm_reset_with_sample_data:
           body: Hesabınızı sıfırlamak ve örnek veri yüklemek istediğinizden emin misiniz?
-            Bu işlem mevcut verilerinizi silecek ve Sure'u güvenle keşfedebilmeniz
+            Bu işlem mevcut verilerinizi silecek ve Milo'u güvenle keşfedebilmeniz
             için demo verilerle değiştirecektir.
           title: Hesap sıfırlansın ve örnek veri yüklensin mi?
         danger_zone_title: Tehlikeli Alan
@@ -60,7 +60,7 @@ tr:
           hesabınızı koruyacaktır.
         reset_account_with_sample_data: Hesabı sıfırla ve örnek veri yükle
         reset_account_with_sample_data_warning: Hesabınızı sıfırlamak mevcut tüm verilerinizi
-          silecek ve önceden doldurulmuş bir ortamda Sure'u keşfedebilmeniz için yeni
+          silecek ve önceden doldurulmuş bir ortamda Milo'u keşfedebilmeniz için yeni
           örnek veriler yükleyecektir.
         save: Kaydet
         unconfirmed_email_notice_html: E-postanızı %{email} olarak değiştirmeyi talep

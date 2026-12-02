@@ -180,7 +180,7 @@ id:
       fetch_failed: "Gagal Mengambil Rekening"
       import_selected: "Impor rekening yang dipilih"
       instructions: "Pilih rekening yang ingin Anda impor dari IndexaCapital. Anda dapat memilih beberapa rekening."
-      skip_notice: "Rekening yang tidak dicentang akan dilewati: Sure berhenti mengambil datanya sampai Anda menautkannya ke sebuah rekening."
+      skip_notice: "Rekening yang tidak dicentang akan dilewati: Milo berhenti mengambil datanya sampai Anda menautkannya ke sebuah rekening."
       no_accounts: "Tidak ada rekening yang belum tertaut ditemukan dari koneksi IndexaCapital ini."
       no_accounts_to_setup: "Tidak Ada Rekening untuk Diatur"
       no_api_key: "Kredensial IndexaCapital belum dikonfigurasi. Silakan periksa pengaturan koneksi Anda."

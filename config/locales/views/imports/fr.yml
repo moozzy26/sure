@@ -83,7 +83,7 @@ fr:
         balance_column: Solde du jour
         import_label: Importer %{name}
         destination_label: Où importer %{name}
-        name_label: Nom dans Sure pour %{name}
+        name_label: Nom dans Milo pour %{name}
         monarch_name: 'Dans Monarch : %{name}'
         type_label: Type de %{name}
         status_label: "%{name} est ouvert"
@@ -119,7 +119,7 @@ fr:
         format_label: Formater
         leave_empty: Laisser vide
         name_label: Nom
-        no_security_provider_warning: Le fournisseur de prix des titres n'est pas configuré. Vos importations de transactions boursières fonctionneront, mais Sure ne remplira pas l'historique des prix. Veuillez accéder à vos paramètres pour configurer cela.
+        no_security_provider_warning: Le fournisseur de prix des titres n'est pas configuré. Vos importations de transactions boursières fonctionneront, mais Milo ne remplira pas l'historique des prix. Veuillez accéder à vos paramètres pour configurer cela.
         note_label: Remarque
         price_label: Prix
         quantity_label: Quantité
@@ -312,7 +312,7 @@ fr:
       qty: Quantité
       tags: Balises
       ticker: Ticker
-    configuration_locked: 'Les données de cet import sont déjà dans Sure : ses fichiers et ses choix ne peuvent donc plus changer. Réessayez pour le terminer, ou supprimez-le pour recommencer.'
+    configuration_locked: 'Les données de cet import sont déjà dans Milo : ses fichiers et ses choix ne peuvent donc plus changer. Réessayez pour le terminer, ou supprimez-le pour recommencer.'
     create:
       csv_uploaded: CSV téléversé avec succès.
       document_provider_not_configured: Aucun magasin de vecteurs n'est configuré pour les téléversements de documents.
@@ -397,7 +397,7 @@ fr:
       import_portfolio: Importer les investissements
       import_qif: Importer depuis Quicken (QIF)
       import_rules: Importer les règles
-      import_sure: Importer depuis Sure
+      import_sure: Importer depuis Milo
       import_sure_description: Fichier .ndjson d'export complet
       import_transactions: Importer les transactions
       import_ynab: Importer depuis YNAB
@@ -465,8 +465,8 @@ fr:
       description: Voici un résumé des nouveaux éléments qui seront ajoutés à votre compte une fois que vous aurez publié cette importation.
       empty_summary: Aucun enregistrement importable n'a été trouvé dans ce fichier. Il est peut-être vide, ou les lignes ne correspondent pas au format d'export attendu (chaque ligne doit être un objet JSON avec les clés « type » et « data », pour des types pris en charge par cet import).
       missing_merchant_warning_description:
-        one: '1 référence de marchand dans ce fichier renvoie à un marchand qui n''y figure pas. Cela peut arriver avec un export réalisé avant que les marchands attribués par les fournisseurs soient inclus dans les exports Sure. Vous pouvez tout de même publier cet import : l''enregistrement concerné sera simplement importé sans marchand, et vous pourrez l''ajouter ensuite.'
-        other: "%{count} références de marchand dans ce fichier renvoient à des marchands qui n'y figurent pas. Cela peut arriver avec un export réalisé avant que les marchands attribués par les fournisseurs soient inclus dans les exports Sure. Vous pouvez tout de même publier cet import : les enregistrements concernés seront simplement importés sans marchand, et vous pourrez les ajouter ensuite."
+        one: '1 référence de marchand dans ce fichier renvoie à un marchand qui n''y figure pas. Cela peut arriver avec un export réalisé avant que les marchands attribués par les fournisseurs soient inclus dans les exports Milo. Vous pouvez tout de même publier cet import : l''enregistrement concerné sera simplement importé sans marchand, et vous pourrez l''ajouter ensuite.'
+        other: "%{count} références de marchand dans ce fichier renvoient à des marchands qui n'y figurent pas. Cela peut arriver avec un export réalisé avant que les marchands attribués par les fournisseurs soient inclus dans les exports Milo. Vous pouvez tout de même publier cet import : les enregistrements concernés seront simplement importés sans marchand, et vous pourrez les ajouter ensuite."
       missing_merchant_warning_title: Certains marchands sont absents de cet export
       monarch_conflicts_description:
         one: Sur %{count} jour, un compte dans lequel vous importez a déjà une mise à jour de solde différente de celle de Monarch. Votre valeur existante est conservée.
@@ -475,7 +475,7 @@ fr:
       monarch_duplicates_description:
         one: "%{count} transaction Monarch figure déjà dans le compte de destination, issue d'un import précédent ou avec la même date et le même montant : elle est donc ignorée."
         other: "%{count} transactions Monarch figurent déjà dans les comptes de destination, issues d'un import précédent ou avec la même date et le même montant : elles sont donc ignorées."
-      monarch_duplicates_title: Les transactions déjà présentes dans Sure sont ignorées
+      monarch_duplicates_title: Les transactions déjà présentes dans Milo sont ignorées
       monarch_existing_names_description: Vous avez déjà des comptes nommés %{names}. La publication crée de nouveaux comptes à côté d'eux. Pour importer plutôt dans l'un d'eux, choisissez-le à l'étape Comptes.
       monarch_existing_names_title: Des comptes portant ces noms existent déjà
       monarch_kept_description: L'annulation de l'import n'a pas restauré le solde d'ouverture de %{names}, car il a été modifié après l'import. Vérifiez-le avant d'importer à nouveau.
@@ -589,7 +589,7 @@ fr:
           pdf_import: PDF
           qif_import: QIF
           rule_import: Règle
-          sure_import: Sure
+          sure_import: Milo
           trade_import: Transaction boursière
           transaction_import: Transaction
           ynab_import: YNAB
@@ -605,7 +605,7 @@ fr:
       pdf_import: Import PDF
       qif_import: Import QIF
       rule_import: Import de règles
-      sure_import: Import Sure
+      sure_import: Import Milo
       trade_import: Import de transactions boursières
       transaction_import: Import de transactions
       ynab_import: Importation YNAB

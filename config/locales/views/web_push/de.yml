@@ -1,16 +1,16 @@
 de:
   web_push:
     notification:
-      body: Eine neue Finanzmeldung ist verfügbar. Öffne Sure, um sie anzusehen.
-      test_body: Deine Testbenachrichtigung ist angekommen. Öffne Sure, um fortzufahren.
+      body: Eine neue Finanzmeldung ist verfügbar. Öffne Milo, um sie anzusehen.
+      test_body: Deine Testbenachrichtigung ist angekommen. Öffne Milo, um fortzufahren.
     title: "Browser-Benachrichtigungen"
     description: "Erhalte neue Insights mit hoher Priorität in diesem Browser oder in der installierten App. Auf dem Sperrbildschirm zeigen die Benachrichtigungen keine Finanzdetails."
     enable: "Dieses Gerät aktivieren"
     disable: "Dieses Gerät deaktivieren"
     test: "Dieses Gerät testen"
     preview: "Vorschau"
-    session_notice: "Die Benachrichtigungen enden, wenn du dich abmeldest oder deine Sitzung nach 30 Tagen ohne Aktivität abläuft. Öffne Sure regelmäßig, damit deine Sitzung aktiv bleibt."
-    ios_guidance: "Öffne Sure auf dem iPhone oder iPad in Safari, wähle Teilen → Zum Home-Bildschirm und aktiviere die Benachrichtigungen dann in der installierten App. Erfordert iOS oder iPadOS 16.4 oder neuer."
+    session_notice: "Die Benachrichtigungen enden, wenn du dich abmeldest oder deine Sitzung nach 30 Tagen ohne Aktivität abläuft. Öffne Milo regelmäßig, damit deine Sitzung aktiv bleibt."
+    ios_guidance: "Öffne Milo auf dem iPhone oder iPad in Safari, wähle Teilen → Zum Home-Bildschirm und aktiviere die Benachrichtigungen dann in der installierten App. Erfordert iOS oder iPadOS 16.4 oder neuer."
     status:
       checking: "Dieses Gerät wird geprüft …"
       enabled: "Benachrichtigungen sind für dieses Gerät und diese Sitzung aktiviert."

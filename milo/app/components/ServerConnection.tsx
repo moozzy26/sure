@@ -20,13 +20,13 @@ export default function ServerConnection({ embedded = false }: { embedded?: bool
     finally { setBusy(false); }
   }
   return <section className="panel" aria-label="Milo setup">
-    <div className="panelHead"><h1>Milo, built on Sure.</h1></div>
+    <div className="panelHead"><h1>Welcome to Milo.</h1></div>
     <form className="form" onSubmit={event => { event.preventDefault(); void connect(); }}>
       <p>Your complete financial workspace, with reminders, lists, places and voice built in.</p>
-      <p>Open to your Sure dashboard. Manage accounts, transactions, budgets, bills, goals, investments, reports and connections from the same app.</p>
+      <p>Open to your Milo dashboard. Manage accounts, transactions, budgets, bills, goals, investments, reports and connections from the same app.</p>
       <label htmlFor="milo-server">Your Milo server</label>
       <Input id="milo-server" type="url" required value={address} placeholder="https://milo.example.com" autoCapitalize="none" autoCorrect="off" spellCheck={false} disabled={!ready || busy} onChange={event => setAddress(event.target.value)} />
-      <p className="hint">Use a server you trust running this Milo-enabled Sure build. It can use Milo’s phone features with Android permissions. Your finance and companion records are stored in your signed-in server account.</p>
+      <p className="hint">Use a server you trust running this Milo build. It can use Milo’s phone features with Android permissions. Your finance and companion records are stored in your signed-in server account.</p>
       <Button type="submit" disabled={!ready || busy || !address.trim()}>{busy ? "Opening…" : "Open Milo"}</Button>
       {embedded && address && <Button variant="secondary" disabled={busy} onClick={() => { setBusy(true); void disconnectFinance().then(() => { setAddress(""); setMessage("Server sign-in and saved address cleared. Your offline records remain."); }).catch(() => setMessage("Could not disconnect. Please try again.")).finally(() => setBusy(false)); }}>Disconnect server</Button>}
       {message && <p role="status">{message}</p>}

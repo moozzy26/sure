@@ -84,7 +84,7 @@ id:
         sign_in_html: "Kunjungi %{link} dan masuk ke akun Anda"
         open_tokens: "Buka Settings → Connect and manage apps → Developer tools → API tokens"
         create_token: "Buat token API pribadi baru dengan akses hanya-baca"
-        copy_token_html: "Salin token dan tempelkan di bawah ini. Sure hanya menggunakannya untuk menyinkronkan saldo dan transaksi Anda."
+        copy_token_html: "Salin token dan tempelkan di bawah ini. Milo hanya menggunakannya untuk menyinkronkan saldo dan transaksi Anda."
       sca:
         title: Strong Customer Authentication (SCA)
         description: Wise memerlukan tantangan token sekali pakai yang ditandatangani untuk membaca laporan transaksi lengkap, termasuk pembayaran masuk. Buat pasangan kunci di sini dan daftarkan kunci publik ke Wise untuk mengaktifkan ini.
@@ -94,7 +94,7 @@ id:
         copied: Disalin!
         generate: Buat pasangan kunci
         regenerate: Buat ulang pasangan kunci
-        regenerate_confirm: "Ini akan membuat pasangan kunci baru. Wise akan tetap menerima kunci publik sebelumnya sampai Anda menghapusnya sendiri di akun Wise Anda — Sure tidak dapat mencabutnya dari jarak jauh. Anda harus mendaftarkan kunci publik baru ke Wise sebelum laporan dapat disinkronkan kembali. Lanjutkan?"
+        regenerate_confirm: "Ini akan membuat pasangan kunci baru. Wise akan tetap menerima kunci publik sebelumnya sampai Anda menghapusnya sendiri di akun Wise Anda — Milo tidak dapat mencabutnya dari jarak jauh. Anda harus mendaftarkan kunci publik baru ke Wise sebelum laporan dapat disinkronkan kembali. Lanjutkan?"
     provider_connection:
       default_name: Wise
       default_description: Hubungkan akun multi-mata uang Wise Anda
@@ -111,7 +111,7 @@ id:
       session_expired: Sesi berakhir. Silakan coba hubungkan kembali.
       title: Pilih Profil Wise
       subtitle: Pilih profil yang ingin dihubungkan
-      description: Akun Wise Anda memiliki beberapa profil. Pilih profil yang ingin Anda sinkronkan dengan Sure.
+      description: Akun Wise Anda memiliki beberapa profil. Pilih profil yang ingin Anda sinkronkan dengan Milo.
       unnamed_profile: "(Profil tanpa nama)"
       already_connected_label: Sudah terhubung
       connect: Hubungkan profil yang dipilih
@@ -125,22 +125,22 @@ id:
       status_with_summary: "Terakhir disinkronkan %{timestamp} lalu — %{summary}"
       delete: Putuskan koneksi
       setup_needed: Rekening baru siap diatur
-      setup_description: "%{linked} dari %{total} rekening tertaut. Buat rekening Sure untuk saldo mata uang Wise Anda."
+      setup_description: "%{linked} dari %{total} rekening tertaut. Buat rekening Milo untuk saldo mata uang Wise Anda."
       setup_action: Atur Rekening
       no_accounts_title: Belum ada rekening yang tertaut
-      no_accounts_description: Jalankan sinkronisasi untuk menemukan saldo Wise Anda, lalu tautkan ke rekening Sure.
+      no_accounts_description: Jalankan sinkronisasi untuk menemukan saldo Wise Anda, lalu tautkan ke rekening Milo.
     setup_accounts:
       title: Atur Rekening Wise
       subtitle: Tautkan saldo mata uang Wise Anda
-      description: Buat rekening Sure untuk setiap saldo mata uang Wise yang ingin Anda lacak. Setiap mata uang menjadi rekeningnya sendiri.
+      description: Buat rekening Milo untuk setiap saldo mata uang Wise yang ingin Anda lacak. Setiap mata uang menjadi rekeningnya sendiri.
       no_accounts_to_setup: Semua rekening sudah diatur
-      all_accounts_linked: Semua saldo mata uang Wise Anda telah ditautkan ke rekening Sure.
+      all_accounts_linked: Semua saldo mata uang Wise Anda telah ditautkan ke rekening Milo.
       create_account: Buat Rekening
       done: Selesai
     select_accounts:
       title: Pilih Saldo Wise
       description: Pilih saldo mata uang Wise yang ingin Anda tautkan ke akun %{product_name} Anda.
-      no_accounts_found: Semua saldo Wise sudah ditautkan ke rekening Sure.
+      no_accounts_found: Semua saldo Wise sudah ditautkan ke rekening Milo.
       no_connection: Tidak ada koneksi Wise ditemukan. Silakan hubungkan Wise di Pengaturan Penyedia terlebih dahulu.
       link_account: Tautkan saldo
       cancel: Batal

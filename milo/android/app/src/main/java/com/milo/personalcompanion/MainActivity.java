@@ -14,10 +14,15 @@ public class MainActivity extends BridgeActivity {
     registerPlugin(MiloMapsPlugin.class);
     registerPlugin(MiloFinancePlugin.class);
     super.onCreate(savedInstanceState);
+    openConfiguredServer(getIntent());
   }
 
   @Override protected void onNewIntent(Intent intent) {
     super.onNewIntent(intent);
+    openConfiguredServer(intent);
+  }
+
+  private void openConfiguredServer(Intent intent) {
     if (intent.getBooleanExtra("offline", false)) return;
     String server = getSharedPreferences("CapacitorStorage", MODE_PRIVATE).getString("milo-sure-server-v1", BuildConfig.FINANCE_SERVER);
     if (server == null || server.isEmpty()) return;

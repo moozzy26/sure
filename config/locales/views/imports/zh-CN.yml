@@ -72,7 +72,7 @@ zh-CN:
         balance_column: 今日余额
         import_label: 导入 %{name}
         destination_label: 将 %{name} 导入到何处
-        name_label: "%{name} 在 Sure 中的名称"
+        name_label: "%{name} 在 Milo 中的名称"
         monarch_name: 在 Monarch 中：%{name}
         type_label: "%{name} 的类型"
         status_label: "%{name} 处于正常状态"
@@ -143,7 +143,7 @@ zh-CN:
         account_label: 账户
         name_label: 名称
         note_label: 备注
-        no_security_provider_warning: 证券价格提供方尚未配置。您的交易导入仍可进行，但 Sure 不会回填价格历史。请前往设置进行配置。
+        no_security_provider_warning: 证券价格提供方尚未配置。您的交易导入仍可进行，但 Milo 不会回填价格历史。请前往设置进行配置。
         date_format_label: 日期格式
         apply_configuration: 应用配置
       category_import:
@@ -296,7 +296,7 @@ zh-CN:
         hint_html: 上传您数据导出 ZIP 中的 <strong>all.ndjson</strong> 文件
         ndjson_invalid: 必须是有效的 NDJSON，且至少包含一条记录
   imports:
-    configuration_locked: "此导入的数据已在 Sure 中，因此无法更改其文件和选择。请重试以完成导入，或将其删除以重新开始。"
+    configuration_locked: "此导入的数据已在 Milo 中，因此无法更改其文件和选择。请重试以完成导入，或将其删除以重新开始。"
     mapping_labels:
       account_type: 账户类型
       account: 账户
@@ -402,7 +402,7 @@ zh-CN:
           merchant_import: 商户
           pdf_import: PDF
           document_import: 文档
-          sure_import: Sure
+          sure_import: Milo
       empty: 暂无导入记录。
     new:
       description: 您可以通过 CSV 手动导入多种类型数据，或使用我们的导入模板（如 Mint 格式）。
@@ -422,8 +422,8 @@ zh-CN:
       import_merchants: 导入商户
       import_actual: 从 Actual Budget 导入
       import_qif: 从 Quicken（QIF）导入
-      import_sure: 从 Sure 导入
-      import_sure_description: 导入 Sure 导出的数据文件。
+      import_sure: 从 Milo 导入
+      import_sure_description: 导入 Milo 导出的数据文件。
       import_file: 导入文档
       import_file_description: 上传账单、CSV 或其他财务文档。
       requires_account: 导入前需要先创建账户。
@@ -439,7 +439,7 @@ zh-CN:
       monarch_overlap_description:
         one: "1 笔现有交易位于您要导入的目标账户的 Monarch 历史记录时间段内，且不匹配任何 Monarch 交易。它将被保留并计入余额。"
         other: "%{count} 笔现有交易位于您要导入的目标账户的 Monarch 历史记录时间段内，且不匹配任何 Monarch 交易。它们将被保留并计入余额。"
-      monarch_duplicates_title: 已在 Sure 中的交易将被跳过
+      monarch_duplicates_title: 已在 Milo 中的交易将被跳过
       monarch_duplicates_description:
         one: "1 笔 Monarch 交易已存在于目标账户中（来自先前的导入，或具有相同的日期和金额），因此将被跳过。"
         other: "%{count} 笔 Monarch 交易已存在于目标账户中（来自先前的导入，或具有相同的日期和金额），因此将被跳过。"
@@ -457,8 +457,8 @@ zh-CN:
       back_to_imports: 返回导入列表
       missing_merchant_warning_title: 此导出文件中缺少部分商户
       missing_merchant_warning_description:
-        one: 此文件中有 1 处商户引用指向了未包含的商户。在将提供商分配的商户添加到 Sure 导出之前进行的导出可能会出现这种情况。您仍然可以发布此导入 — 受影响的记录将不带商户直接导入，之后您可以为其添加标签。
-        other: 此文件中有 %{count} 处商户引用指向了未包含的商户。在将提供商分配的商户添加到 Sure 导出之前进行的导出可能会出现这种情况。您仍然可以发布此导入 — 受影响的记录将不带商户直接导入，之后您可以为其添加标签。
+        one: 此文件中有 1 处商户引用指向了未包含的商户。在将提供商分配的商户添加到 Milo 导出之前进行的导出可能会出现这种情况。您仍然可以发布此导入 — 受影响的记录将不带商户直接导入，之后您可以为其添加标签。
+        other: 此文件中有 %{count} 处商户引用指向了未包含的商户。在将提供商分配的商户添加到 Milo 导出之前进行的导出可能会出现这种情况。您仍然可以发布此导入 — 受影响的记录将不带商户直接导入，之后您可以为其添加标签。
       skipped_recurring_description:
         one: 1 笔循环交易没有名称且缺少商户，因此将被跳过。自动检测到的循环交易将在导入后重新构建。
         other: "%{count} 笔循环交易没有名称且缺少商户，因此将被跳过。自动检测到的循环交易将在导入后重新构建。"
@@ -529,7 +529,7 @@ zh-CN:
       merchant_import: 商户导入
       pdf_import: PDF 导入
       document_import: 文档导入
-      sure_import: Sure 导入
+      sure_import: Milo 导入
     steps:
       upload: 上传
       accounts: 账户

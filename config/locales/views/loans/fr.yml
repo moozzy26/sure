@@ -28,7 +28,7 @@ fr:
       day_count_convention: Base de calcul des intérêts
       day_count_convention_actual_365: Exact/365
       day_count_convention_actual_actual: Exact/exact
-      day_count_convention_hint: La façon dont votre prêteur rapporte chaque période à une année. Exact/365 facture selon la durée réelle du mois et constitue la norme pour les crédits immobiliers au Royaume-Uni et en Australie. 30/360 facture un douzième fixe, la base que Sure a toujours utilisée.
+      day_count_convention_hint: La façon dont votre prêteur rapporte chaque période à une année. Exact/365 facture selon la durée réelle du mois et constitue la norme pour les crédits immobiliers au Royaume-Uni et en Australie. 30/360 facture un douzième fixe, la base que Milo a toujours utilisée.
       day_count_convention_thirty_360: 30/360 (un douzième fixe)
       rate_changes: Changements de taux
       rate_changes_hint: Chaque ligne définit le taux applicable de sa date d'effet jusqu'à la suivante. Saisir à nouveau une date remplace cette ligne au lieu d'en ajouter une seconde.

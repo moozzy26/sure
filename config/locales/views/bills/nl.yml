@@ -10,7 +10,7 @@ nl:
       none_found: "Geen nieuwe terugkerende patronen gevonden. U kunt vaste lasten handmatig toevoegen."
       already_running: "Detectie is al bezig. Kom zo nog eens kijken."
     feed:
-      calendar_name: "Sure vaste lasten"
+      calendar_name: "Milo vaste lasten"
     ai_prompts:
       due_before_paycheck: "Wat moet ik betalen vóór mijn volgende salaris?"
       subscriptions_up: "Welke abonnementen zijn dit jaar duurder geworden?"
@@ -312,6 +312,6 @@ nl:
         other: "%{count} vragen uw aandacht"
       empty:
         title: "Nog geen vaste lasten"
-        description: "Vaste lasten zijn uw terugkerende uitgaven. Sure vindt ze automatisch in uw transactiegeschiedenis, en u kunt bij elke vaste last een betaallink toevoegen, zodat u direct vanaf hier kunt betalen."
+        description: "Vaste lasten zijn uw terugkerende uitgaven. Milo vindt ze automatisch in uw transactiegeschiedenis, en u kunt bij elke vaste last een betaallink toevoegen, zodat u direct vanaf hier kunt betalen."
         action: "Terugkerende transacties zoeken"
-        no_history_description: "Nog geen transacties. Koppel een account of importeer uw geschiedenis en Sure vindt uw vaste lasten automatisch, of voeg er handmatig een toe."
+        no_history_description: "Nog geen transacties. Koppel een account of importeer uw geschiedenis en Milo vindt uw vaste lasten automatisch, of voeg er handmatig een toe."

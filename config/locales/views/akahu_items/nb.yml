@@ -89,7 +89,7 @@ nb:
       akahu_account_already_linked: Denne Akahu-kontoen er allerede koblet til.
     setup_accounts:
       title: Sett opp Akahu-kontoer
-      subtitle: Velg hvordan hver Akahu-konto skal vises i Sure.
+      subtitle: Velg hvordan hver Akahu-konto skal vises i Milo.
       no_credentials: Konfigurer Akahu-legitimasjonen først.
       api_error: Kunne ikke hente Akahu-kontoer.
       fetch_failed: Kunne ikke hente kontoer

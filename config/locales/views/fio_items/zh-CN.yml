@@ -50,7 +50,7 @@ zh-CN:
       one_account_notice: 每个令牌对应一个 Fio 账户，因此请为您想要追踪的每个账户添加一个连接。令牌每 30 秒最多可使用一次；更早发起的同步将在下一次同步时合并处理。
       connected_account: 已连接账户
       no_account_yet: 尚无账户 — 首次同步将发现此令牌对应的账户。
-      account_needs_setup: 尚未关联到 Sure 账户。
+      account_needs_setup: 尚未关联到 Milo 账户。
       requires_update: 需要新令牌
       requires_update_notice: Fio 拒绝了此令牌。除非在每次网银登录时自动延长，否则令牌有效期最长为 180 天。请在“设置 → API”中创建新的只读令牌并粘贴到下方。
       last_synced: 上次同步于 %{timestamp} 前
@@ -70,10 +70,10 @@ zh-CN:
       unlink_failed: 无法断开 Fio banka 连接
     select_accounts:
       title: 关联您的 Fio 账户
-      description: 此令牌对应一个账户。选择它在 Sure 中的追踪方式。
+      description: 此令牌对应一个账户。选择它在 Milo 中的追踪方式。
       account_type_label: 账户类型
       awaiting_first_sync: Fio 尚未报告此令牌对应的账户。请先执行一次同步后再回来查看。
-      already_linked: 此连接的账户已关联到一个 Sure 账户。
+      already_linked: 此连接的账户已关联到一个 Milo 账户。
       sync_now: 立即同步
       no_credentials_configured: 请先在提供商设置中配置 Fio banka。
       cancel: 取消
@@ -88,7 +88,7 @@ zh-CN:
       title: 将 Fio 账户关联到 %{account_name}
       description: 将此令牌对应的账户关联到您选择的账户。
       awaiting_first_sync: Fio 尚未报告此令牌对应的账户。请先执行一次同步后再回来查看。
-      already_linked: 此连接的账户已关联到一个 Sure 账户。
+      already_linked: 此连接的账户已关联到一个 Milo 账户。
       sync_now: 立即同步
       no_credentials_configured: 请先在提供商设置中配置 Fio banka。
       account_already_linked: 此账户已关联到其他提供商。
@@ -102,7 +102,7 @@ zh-CN:
       unsupported_account_type: Fio 仅能同步现金和贷款账户。
     setup_accounts:
       title: 关联您的 Fio 账户
-      subtitle: 选择此令牌对应的账户在 Sure 中的显示方式。
+      subtitle: 选择此令牌对应的账户在 Milo 中的显示方式。
       choose_account_type: 选择账户类型
       choose_account_type_description: 如果您不想追踪此账户，可以选择跳过。
       account_type_label: 账户类型
@@ -121,7 +121,7 @@ zh-CN:
       skipped: 已跳过此 Fio 账户。
       no_account: 没有需要设置的 Fio 账户。
       unsupported_account_type: Fio 不支持该账户类型。
-      creation_failed: 无法创建 Sure 账户。
+      creation_failed: 无法创建 Milo 账户。
     fio_item:
       deletion_in_progress: 正在删除中
       syncing: 同步中
@@ -134,7 +134,7 @@ zh-CN:
       requires_update_description: Fio 拒绝了此连接的令牌。请在网银的“设置 → API”中创建新的只读令牌。
       update_token: 更新令牌
       setup_needed: 账户需要设置
-      setup_description: 此令牌对应的账户尚未关联到 Sure 账户。
+      setup_description: 此令牌对应的账户尚未关联到 Milo 账户。
       setup_action: 设置账户
       no_accounts_title: 尚未导入账户
       no_accounts_description: Fio 仅在对账单中返回账户信息，因此账户将在首次成功同步后显示。

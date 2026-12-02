@@ -21,7 +21,7 @@ id:
       setup_accounts: Atur rekening
       delete: Hapus
       accounts_need_setup: Rekening perlu pengaturan
-      accounts_need_setup_description: Beberapa rekening dari IBKR perlu ditautkan ke rekening Sure.
+      accounts_need_setup_description: Beberapa rekening dari IBKR perlu ditautkan ke rekening Milo.
       no_accounts_discovered: Belum ada rekening IBKR yang ditemukan.
       no_accounts_discovered_description: Jalankan sinkronisasi setelah mengonfigurasi Flex query Anda untuk menemukan rekening.
     setup_accounts:
@@ -38,7 +38,7 @@ id:
       status:
         fetching_accounts: Mengambil rekening dari Interactive Brokers...
         no_accounts_found_title: Tidak ada rekening ditemukan.
-        no_accounts_found_description: Sure tidak dapat menemukan rekening IBKR apa pun dalam laporan Flex terbaru.
+        no_accounts_found_description: Milo tidak dapat menemukan rekening IBKR apa pun dalam laporan Flex terbaru.
       available_accounts:
         title: Rekening tersedia
         account_type_investment: Investasi

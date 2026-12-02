@@ -100,7 +100,7 @@ es:
       no_account_selected: Selecciona una cuenta de Monobank para vincular.
     setup_accounts:
       title: Vincular cuentas de Monobank
-      subtitle: Elige cómo debe aparecer en Sure cada tarjeta o hucha de Monobank.
+      subtitle: Elige cómo debe aparecer en Milo cada tarjeta o hucha de Monobank.
       no_credentials: Configura primero las credenciales de Monobank.
       api_error: No se han podido actualizar las cuentas desde Monobank, así que se muestran las guardadas en la última sincronización.
       no_accounts_to_setup: No hay cuentas que configurar

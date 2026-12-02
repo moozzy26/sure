@@ -36,7 +36,7 @@ id:
       files_hint: PDF, CSV, atau XLSX. Maks %{max_size}MB per berkas.
       files_label: Berkas rekening koran
       inbox_upload: Unggah
-      period_hint: "Sure membaca periode dari PDF jika tercantum, atau dari tanggal pada nama berkas (misalnya 2026-04). Anda juga dapat mengaturnya langsung pada rekening koran."
+      period_hint: "Milo membaca periode dari PDF jika tercantum, atau dari tanggal pada nama berkas (misalnya 2026-04). Anda juga dapat mengaturnya langsung pada rekening koran."
     index:
       account_label: Rekening
       confidence: "%{confidence} cocok"
@@ -76,7 +76,7 @@ id:
       difference: Selisih
       download: Unduh
       institution_name_hint: Petunjuk institusi
-      ledger_amount: Buku besar Sure
+      ledger_amount: Buku besar Milo
       linked_to: Ditautkan ke %{account}.
       linking_title: Tautan rekening
       link_suggestion: Saran tautan
@@ -86,7 +86,7 @@ id:
       period_end_on: Akhir periode
       period_start_on: Awal periode
       reconciliation_title: Rekonsiliasi
-      reconciliation_unavailable: Tambahkan periode rekening koran serta saldo awal atau saldo akhir, lalu pastikan Sure memiliki riwayat saldo untuk tanggal-tanggal tersebut.
+      reconciliation_unavailable: Tambahkan periode rekening koran serta saldo awal atau saldo akhir, lalu pastikan Milo memiliki riwayat saldo untuk tanggal-tanggal tersebut.
       reject: Tolak
       save: Simpan rekening koran
       statement_amount: Rekening koran

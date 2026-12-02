@@ -78,7 +78,7 @@ nb:
         create_key: "Opprett API-nøkkel"
         cancel: "Avbryt"
         create_new_api_key: Opprett ny API-nøkkel
-        subtitle: Generer en ny API-nøkkel for programmatisk tilgang til Sure-dataene dine.
+        subtitle: Generer en ny API-nøkkel for programmatisk tilgang til Milo-dataene dine.
         name_help_text: Velg et beskrivende navn, slik at du kjenner igjen nøkkelen senere.
         scope_read_only: Kun lesing
         scope_read_only_description: Se kontoer, transaksjoner og saldoer

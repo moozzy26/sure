@@ -2,7 +2,7 @@
 id:
   concerns:
     self_hostable:
-      redis_configured: "Redis sekarang telah dikonfigurasi dengan benar! Anda kini dapat menyiapkan aplikasi Sure Anda."
+      redis_configured: "Redis sekarang telah dikonfigurasi dengan benar! Anda kini dapat menyiapkan aplikasi Milo Anda."
   shared:
     preview: Pratinjau
     dot_separator: "·"

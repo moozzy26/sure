@@ -66,7 +66,7 @@ pt-BR:
       title: Configure suas contas do Enable Banking
       header_subtitle: Escolha os tipos de conta corretos para as contas importadas
       choose_account_type: "Escolha o tipo de conta correto para cada conta do Enable Banking:"
-      skip_notice: "As contas ignoradas ficam registradas: o Sure deixa de importá-las até que você as vincule a uma conta."
+      skip_notice: "As contas ignoradas ficam registradas: o Milo deixa de importá-las até que você as vincule a uma conta."
       historical_data_range: "Período do histórico:"
       sync_start_date_label: "Sincronizar transações a partir de:"
       sync_start_date_help: Opcional. Deixe em branco para importar todo o histórico que o seu banco disponibiliza; até onde ele vai depende do banco. Se você escolher uma data, as transações anteriores a ela não serão importadas.

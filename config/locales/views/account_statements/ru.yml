@@ -42,7 +42,7 @@ ru:
       files_hint: PDF, CSV или XLSX. Максимум %{max_size}МБ на файл.
       files_label: Файлы выписок
       inbox_upload: Загрузить
-      period_hint: "Sure берёт период из PDF-выписки, если он там указан, или из даты в имени файла (например, 2026-04). Его также можно указать в выписке вручную."
+      period_hint: "Milo берёт период из PDF-выписки, если он там указан, или из даты в имени файла (например, 2026-04). Его также можно указать в выписке вручную."
     index:
       account_label: Счёт
       confidence: "%{confidence} совпадение"
@@ -83,7 +83,7 @@ ru:
       difference: Разница
       download: Скачать
       institution_name_hint: Подсказка учреждения
-      ledger_amount: Книга Sure
+      ledger_amount: Книга Milo
       link_suggestion: Предложение привязки
       linked_to: Привязано к %{account}.
       linking_title: Привязка счёта
@@ -94,7 +94,7 @@ ru:
       period_start_on: Начало периода
       reconciliation_title: Сверка
       reconciliation_unavailable: Добавьте период выписки и начальный или закрывающий
-        баланс, затем убедитесь, что Sure имеет историю баланса за эти даты.
+        баланс, затем убедитесь, что Milo имеет историю баланса за эти даты.
       reject: Отклонить
       save: Сохранить выписку
       statement_amount: Выписка

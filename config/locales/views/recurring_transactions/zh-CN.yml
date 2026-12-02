@@ -69,14 +69,14 @@ zh-CN:
       covered_title: 此交易已归属于某笔账单
       covered_body: "%{name} 已跟踪此付款，因此新建账单会导致重复计算。"
       covered_open: 打开账单
-      covered_suggested_title: Sure 已为此付款推荐了账单
+      covered_suggested_title: Milo 已为此付款推荐了账单
       covered_suggested_body: "%{name} 正在您的建议列表中。确认它以开始跟踪，避免新建账单重复计算该付款。匹配的付款会自动关联，您也可以从账单中关联此付款。"
       covered_confirm: 确认账单
       covered_create_anyway: 仍创建独立账单
       covered_income_title: 此笔存入已归属于某项收入
       covered_income_body: "%{name} 已跟踪此笔存入，再次添加会导致重复计算。"
       covered_income_open: 打开收入
-      covered_income_suggested_title: Sure 已推荐了此项收入
+      covered_income_suggested_title: Milo 已推荐了此项收入
       covered_income_suggested_body: "%{name} 正在您的建议列表中。添加它以开始跟踪，避免重复计算此存入。匹配的存入会自动关联，您也可以从收入中关联此存入。"
       covered_income_confirm: 添加收入
       covered_income_create_anyway: 仍添加独立收入

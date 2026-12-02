@@ -946,7 +946,7 @@ function Home() {
             )}
             {tab === "money" && (
               <>
-                {inSure() && <p className="hint">Money notebook · These companion records are separate from your Sure accounts. Manage your finances from the main dashboard; copy received income and expenses from More when needed.</p>}
+                {inSure() && <p className="hint">Money notebook · These companion records are separate from your finance accounts. Manage your finances from the main dashboard; copy received income and expenses from More when needed.</p>}
                 <div className="moneyHeading"><h1>{moneySection==="overview"?"My money":moneySection==="activity"?"Daily activity":moneySection==="incoming"?"Future earnings":"My goals"}</h1><label><span className="srOnly">Viewing month</span><input aria-label="Viewing month" type="month" required value={month} onChange={e=>{if(e.target.value)setMonth(e.target.value);}}/></label></div>
                 {moneySection!=="overview"&&<button className="moneyBack" onClick={()=>setMoneySection("overview")}><Icon name="arrow" size={18}/>My money</button>}
                 <nav className="moneyTabs" aria-label="Money sections" hidden={moneySection==="overview"}>{(["overview","activity","incoming","goals"] as const).map(section=><button key={section} aria-current={moneySection===section?"page":undefined} onClick={()=>setMoneySection(section)}>{section[0].toUpperCase()+section.slice(1)}</button>)}</nav>
@@ -1302,7 +1302,7 @@ function Home() {
             {tab === "settings" && (
               <div className="contentGrid">
                 {inSure() ? <SureAccount data={data} /> : <ServerConnection embedded />}
-                <section className="panel moreMenu"><h2>More from Milo</h2><p>Milo 2.0.0 · Built on Sure</p><button onClick={()=>setTab("tasks")}>Lists</button><button onClick={()=>setTab("places")}>Places</button><button onClick={()=>{setTab("money");setMoneySection("incoming");}}>Future earnings</button><h3>Settings</h3></section>
+                <section className="panel moreMenu"><h2>More from Milo</h2><p>Milo 2.1.0</p><button onClick={()=>setTab("tasks")}>Lists</button><button onClick={()=>setTab("places")}>Places</button><button onClick={()=>{setTab("money");setMoneySection("incoming");}}>Future earnings</button><h3>Settings</h3></section>
                 <section className="panel">
                   <div className="panelHead">
                     <h2>Milo on your phone</h2>
@@ -1382,7 +1382,7 @@ function Home() {
                   <div className="form">
                     <p>
                       Installing Milo from the same link does not transfer your records.
-                      {inSure() ? "In Sure, records are saved to your account. Sign in to this Sure server on another phone and open Milo. Use the backup steps below to bring records from the standalone Android app." : "The standalone app and each browser store data separately; there is no automatic cloud sync."}
+                      {inSure() ? "In Milo, records are saved to your account. Sign in to your Milo server on another phone and open Milo. Use the backup steps below to bring records from the standalone Android app." : "The standalone app and each browser store data separately; there is no automatic cloud sync."}
                     </p>
                     <ol>
                       <li>On your old phone, open the Milo app or browser where your records appear. Choose More → Export backup.</li>
@@ -1482,7 +1482,7 @@ function Home() {
         )}
         <footer hidden={tab==="money"||voiceOpen}>
           <span>✦</span>
-          <p>{inSure() ? "Saved privately in your Sure account." : "Private by design. Saved on this device."}</p>
+          <p>{inSure() ? "Saved privately in your Milo account." : "Private by design. Saved on this device."}</p>
           <button className="textButton" onClick={() => setTab("settings")}>
             Backup & settings
           </button>

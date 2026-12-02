@@ -79,7 +79,7 @@ pt-BR:
       new:
         title: "Criar Chave de API"
         create_new_api_key: Criar nova chave de API
-        subtitle: Gere uma nova chave de API para acessar seus dados do Sure de forma programática.
+        subtitle: Gere uma nova chave de API para acessar seus dados do Milo de forma programática.
         create_new_key: "Criar Nova Chave de API"
         description: "Configure sua nova chave de API com um nome descritivo e permissões apropriadas."
         name_label: "Nome da Chave de API"

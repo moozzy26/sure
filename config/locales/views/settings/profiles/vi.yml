@@ -16,7 +16,7 @@ vi:
           body: Bạn có chắc muốn đặt lại tài khoản? Thao tác này sẽ xóa tất cả tài khoản, danh mục, nhà cung cấp, nhãn và dữ liệu khác. Không thể hoàn tác.
           title: Đặt lại tài khoản?
         confirm_reset_with_sample_data:
-          body: Bạn có chắc muốn đặt lại tài khoản và tải dữ liệu mẫu? Thao tác này sẽ xóa dữ liệu hiện tại và thay thế bằng dữ liệu demo để bạn khám phá Sure an toàn.
+          body: Bạn có chắc muốn đặt lại tài khoản và tải dữ liệu mẫu? Thao tác này sẽ xóa dữ liệu hiện tại và thay thế bằng dữ liệu demo để bạn khám phá Milo an toàn.
           title: Đặt lại tài khoản và tải dữ liệu mẫu?
         confirm_remove_invitation:
           body: Bạn có chắc muốn xóa lời mời cho %{email}?

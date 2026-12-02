@@ -100,7 +100,7 @@ nb:
       no_account_selected: Velg en Monobank-konto som skal kobles til.
     setup_accounts:
       title: Koble til Monobank-kontoer
-      subtitle: Velg hvordan hvert Monobank-kort eller hver sparebøsse skal vises i Sure.
+      subtitle: Velg hvordan hvert Monobank-kort eller hver sparebøsse skal vises i Milo.
       no_credentials: Konfigurer Monobank-legitimasjonen først.
       api_error: Kunne ikke oppdatere kontoene fra Monobank, så kontoene som ble lagret ved forrige synkronisering, vises i stedet.
       no_accounts_to_setup: Ingen kontoer å sette opp

@@ -53,7 +53,7 @@ zh-CN:
       new:
         title: 创建 API 密钥
         create_new_api_key: 创建新 API 密钥
-        subtitle: 生成新的 API 密钥以通过程序访问您的 Sure 数据。
+        subtitle: 生成新的 API 密钥以通过程序访问您的 Milo 数据。
         description: 为您的新 API 密钥配置描述性名称和相应权限。
         name_label: API 密钥名称
         name_placeholder: "例如：My Budget App, Portfolio Tracker"

@@ -80,7 +80,7 @@ nl:
       no_account_selected: "Selecteer een Up-account om te koppelen."
     setup_accounts:
       title: "Up-accounts koppelen"
-      subtitle: "Kies hoe elk Up-account in Sure moet verschijnen."
+      subtitle: "Kies hoe elk Up-account in Milo moet verschijnen."
       no_credentials: "Configureer eerst de Up-inloggegevens."
       api_error: "Kon Up-accounts niet ophalen."
       fetch_failed: "Kon accounts niet ophalen"

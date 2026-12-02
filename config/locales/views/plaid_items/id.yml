@@ -26,11 +26,11 @@ id:
         different_login: Untuk menghubungkan login %{institution} yang berbeda, pilih Rekening baru lagi, lalu masuk dengan login tersebut melalui Plaid.
         more_accounts: Untuk menambahkan lebih banyak rekening ke koneksi ini, tutup dialog ini dan pilih Tambah rekening pada koneksi %{institution}.
         others_connected:
-          one: Sure sudah memiliki rekening ini melalui koneksi %{name}, sehingga menambahkan milik Anda hanya akan membuat duplikat.
-          other: Sure sudah memiliki rekening-rekening ini melalui koneksi %{name}, sehingga menambahkan milik Anda hanya akan membuat duplikat.
+          one: Milo sudah memiliki rekening ini melalui koneksi %{name}, sehingga menambahkan milik Anda hanya akan membuat duplikat.
+          other: Milo sudah memiliki rekening-rekening ini melalui koneksi %{name}, sehingga menambahkan milik Anda hanya akan membuat duplikat.
         others_connected_several:
-          one: Sure sudah memiliki rekening ini melalui koneksi anggota lain, sehingga menambahkan milik Anda hanya akan membuat duplikat.
-          other: Sure sudah memiliki rekening-rekening ini melalui koneksi anggota lain, sehingga menambahkan milik Anda hanya akan membuat duplikat.
+          one: Milo sudah memiliki rekening ini melalui koneksi anggota lain, sehingga menambahkan milik Anda hanya akan membuat duplikat.
+          other: Milo sudah memiliki rekening-rekening ini melalui koneksi anggota lain, sehingga menambahkan milik Anda hanya akan membuat duplikat.
         none_connected: Belum ada satu pun rekening yang Anda coba tambahkan yang terhubung, sehingga ini kemungkinan adalah login yang berbeda. Menambahkannya hanya dihitung sebagai koneksi Plaid lainnya.
         some_connected:
           connected:

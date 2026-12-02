@@ -26,11 +26,11 @@ es:
         different_login: Para conectar otro acceso de %{institution}, vuelve a elegir Nueva cuenta e inicia sesión con ese acceso a través de Plaid.
         more_accounts: Para añadir más cuentas a esta conexión, cierra esto y elige Añadir cuentas en la conexión de %{institution}.
         others_connected:
-          one: Sure ya tiene esta cuenta a través de la conexión de %{name}, así que añadir la tuya solo crearía un duplicado.
-          other: Sure ya tiene estas cuentas a través de la conexión de %{name}, así que añadir la tuya solo crearía duplicados.
+          one: Milo ya tiene esta cuenta a través de la conexión de %{name}, así que añadir la tuya solo crearía un duplicado.
+          other: Milo ya tiene estas cuentas a través de la conexión de %{name}, así que añadir la tuya solo crearía duplicados.
         others_connected_several:
-          one: Sure ya tiene esta cuenta a través de las conexiones de otros miembros, así que añadir la tuya solo crearía un duplicado.
-          other: Sure ya tiene estas cuentas a través de las conexiones de otros miembros, así que añadir la tuya solo crearía duplicados.
+          one: Milo ya tiene esta cuenta a través de las conexiones de otros miembros, así que añadir la tuya solo crearía un duplicado.
+          other: Milo ya tiene estas cuentas a través de las conexiones de otros miembros, así que añadir la tuya solo crearía duplicados.
         none_connected: Ninguna de las cuentas que intentabas añadir está conectada aún, así que probablemente sea otro acceso. Añadirlo solo cuenta como otra conexión de Plaid.
         some_connected:
           connected:

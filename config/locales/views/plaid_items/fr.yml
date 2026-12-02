@@ -27,11 +27,11 @@ fr:
         more_accounts: Pour ajouter d'autres comptes à cette connexion, fermez cette fenêtre et choisissez Ajouter des comptes sur la connexion %{institution}.
         none_connected: 'Aucun des comptes que vous avez essayé d''ajouter n''est encore connecté : il s''agit probablement d''un autre identifiant. L''ajouter compte simplement comme une connexion Plaid supplémentaire.'
         others_connected:
-          one: 'Sure dispose déjà de ce compte via la connexion de %{name} : ajouter la vôtre ne ferait que créer un doublon.'
-          other: 'Sure dispose déjà de ces comptes via la connexion de %{name} : ajouter la vôtre ne ferait que créer des doublons.'
+          one: 'Milo dispose déjà de ce compte via la connexion de %{name} : ajouter la vôtre ne ferait que créer un doublon.'
+          other: 'Milo dispose déjà de ces comptes via la connexion de %{name} : ajouter la vôtre ne ferait que créer des doublons.'
         others_connected_several:
-          one: 'Sure dispose déjà de ce compte via les connexions d''autres membres : ajouter la vôtre ne ferait que créer un doublon.'
-          other: 'Sure dispose déjà de ces comptes via les connexions d''autres membres : ajouter la vôtre ne ferait que créer des doublons.'
+          one: 'Milo dispose déjà de ce compte via les connexions d''autres membres : ajouter la vôtre ne ferait que créer un doublon.'
+          other: 'Milo dispose déjà de ces comptes via les connexions d''autres membres : ajouter la vôtre ne ferait que créer des doublons.'
         some_connected:
           connected:
             one: 'L''autre est déjà connecté : ajouter cette connexion le dupliquerait et compterait comme une connexion Plaid supplémentaire.'

@@ -8,7 +8,7 @@ pt-BR:
   sharesight_accounts:
     settings_fields:
       title: Dinheiro e dividendos da Sharesight
-      description: Escolha onde ficam o dinheiro e os dividendos desta carteira, para que o Sure não os conte duas vezes.
+      description: Escolha onde ficam o dinheiro e os dividendos desta carteira, para que o Milo não os conte duas vezes.
       cash_mode: Dinheiro
       cash_modes:
         broker: Fica na corretora
@@ -18,7 +18,7 @@ pt-BR:
       settlement_account: Conta de liquidação
       settlement_starts_on: Liquida nessa conta a partir de
       settlement_window_days: Dias que o banco pode levar para exibir a transação
-      settlement_help: Cada compra e venda, e cada dividendo pago nessa conta, é associado pelo valor a uma transação dessa conta e vinculado como transferência. Em uma conta manual, o Sure lança a transação. Antes da data de início, o dinheiro ficava na corretora.
+      settlement_help: Cada compra e venda, e cada dividendo pago nessa conta, é associado pelo valor a uma transação dessa conta e vinculado como transferência. Em uma conta manual, o Milo lança a transação. Antes da data de início, o dinheiro ficava na corretora.
       choose_account: Escolha uma conta
       no_account: Nenhuma
       funding_account: Conta de aportes
@@ -65,7 +65,7 @@ pt-BR:
       setup_accounts: Configurar carteiras
       delete: Excluir
       accounts_need_setup: As carteiras precisam de configuração
-      accounts_need_setup_description: Suas carteiras da Sharesight precisam ser vinculadas a contas do Sure.
+      accounts_need_setup_description: Suas carteiras da Sharesight precisam ser vinculadas a contas do Milo.
       no_accounts_discovered: Nenhuma carteira da Sharesight encontrada ainda.
       no_accounts_discovered_description: Sincronize depois de salvar o cliente de API para encontrar suas carteiras.
     setup_accounts:
@@ -81,7 +81,7 @@ pt-BR:
       status:
         fetching_accounts: Buscando carteiras na Sharesight...
         no_accounts_found_title: Nenhuma carteira encontrada.
-        no_accounts_found_description: O Sure não encontrou nenhuma carteira da Sharesight. Verifique se o seu cliente de API é válido.
+        no_accounts_found_description: O Milo não encontrou nenhuma carteira da Sharesight. Verifique se o seu cliente de API é válido.
       available_accounts:
         title: Carteiras disponíveis
         account_type_investment: Investimento

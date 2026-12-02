@@ -89,7 +89,7 @@ id:
       akahu_account_already_linked: Rekening Akahu ini sudah tertaut.
     setup_accounts:
       title: Atur Rekening Akahu
-      subtitle: Pilih bagaimana setiap rekening Akahu harus tampil di Sure.
+      subtitle: Pilih bagaimana setiap rekening Akahu harus tampil di Milo.
       no_credentials: Konfigurasikan kredensial Akahu terlebih dahulu.
       api_error: Tidak dapat mengambil rekening Akahu.
       fetch_failed: Tidak dapat mengambil rekening

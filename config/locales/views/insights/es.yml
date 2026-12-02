@@ -3,7 +3,7 @@ es:
   insights:
     notification:
       title: Nuevo insight
-      body: Abre Sure para ver tu último insight.
+      body: Abre Milo para ver tu último insight.
     index:
       title: Insights
       subtitle: Qué está pasando en tus finanzas, actualizado cada noche.
@@ -25,7 +25,7 @@ es:
         Ayúdame a profundizar en este insight.
 
         Insight: %{title}
-        Qué ha encontrado Sure: %{body}
+        Qué ha encontrado Milo: %{body}
         Periodo: %{period}
         Cifras:
         %{facts}

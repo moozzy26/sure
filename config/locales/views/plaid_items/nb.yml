@@ -60,11 +60,11 @@ nb:
         different_login: "Hvis du vil koble til en annen pålogging hos %{institution}, velger du Ny konto igjen og logger inn med den påloggingen via Plaid."
         more_accounts: "Hvis du vil legge til flere kontoer i denne tilkoblingen, lukker du dette og velger Legg til kontoer på tilkoblingen til %{institution}."
         others_connected:
-          one: "Sure har allerede denne kontoen via tilkoblingen til %{name}, så å legge til din ville bare lage et duplikat."
-          other: "Sure har allerede disse kontoene via tilkoblingen til %{name}, så å legge til din ville bare lage duplikater."
+          one: "Milo har allerede denne kontoen via tilkoblingen til %{name}, så å legge til din ville bare lage et duplikat."
+          other: "Milo har allerede disse kontoene via tilkoblingen til %{name}, så å legge til din ville bare lage duplikater."
         others_connected_several:
-          one: "Sure har allerede denne kontoen via andre medlemmers tilkoblinger, så å legge til din ville bare lage et duplikat."
-          other: "Sure har allerede disse kontoene via andre medlemmers tilkoblinger, så å legge til din ville bare lage duplikater."
+          one: "Milo har allerede denne kontoen via andre medlemmers tilkoblinger, så å legge til din ville bare lage et duplikat."
+          other: "Milo har allerede disse kontoene via andre medlemmers tilkoblinger, så å legge til din ville bare lage duplikater."
         none_connected: "Ingen av kontoene du prøvde å legge til, er tilkoblet ennå, så dette er sannsynligvis en annen pålogging. Å legge den til teller bare som enda en Plaid-tilkobling."
         some_connected:
           connected:

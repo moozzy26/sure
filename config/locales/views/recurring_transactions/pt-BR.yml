@@ -70,14 +70,14 @@ pt-BR:
       covered_title: Esta transação já pertence a uma conta a pagar
       covered_body: "%{name} já acompanha este pagamento, então uma nova conta a pagar o contaria duas vezes."
       covered_open: Abrir conta a pagar
-      covered_suggested_title: O Sure já sugeriu uma conta a pagar para este pagamento
+      covered_suggested_title: O Milo já sugeriu uma conta a pagar para este pagamento
       covered_suggested_body: "%{name} está aguardando nas suas sugestões. Confirme-a para começar a acompanhá-la, assim uma nova conta a pagar não conta este pagamento duas vezes. Os pagamentos correspondentes são vinculados automaticamente, e você pode vincular este pela conta a pagar."
       covered_confirm: Confirmar conta a pagar
       covered_create_anyway: Criar uma conta a pagar separada mesmo assim
       covered_income_title: Este depósito já pertence a uma receita
       covered_income_body: "%{name} já acompanha este depósito, então adicioná-lo novamente o contaria duas vezes."
       covered_income_open: Abrir receita
-      covered_income_suggested_title: O Sure já sugeriu esta receita
+      covered_income_suggested_title: O Milo já sugeriu esta receita
       covered_income_suggested_body: "%{name} está aguardando nas suas sugestões. Adicione-a para começar a acompanhá-la, assim este depósito não é contado duas vezes. Os depósitos correspondentes são vinculados automaticamente, e você pode vincular este pela receita."
       covered_income_confirm: Adicionar receita
       covered_income_create_anyway: Adicionar uma receita separada mesmo assim

@@ -58,7 +58,7 @@ hu:
           moex_public: MOEX
       assistant_settings:
         title: AI-asszisztens
-        description: Válaszd ki, hogyan válaszoljon a csevegési asszisztens. A beépített mód közvetlenül a beállított LLM-szolgáltatót használja. A külső mód egy távoli AI-ügynökhöz továbbítja a kérést, amely MCP-n keresztül hozzáférhet a Sure pénzügyi eszközeihez.
+        description: Válaszd ki, hogyan válaszoljon a csevegési asszisztens. A beépített mód közvetlenül a beállított LLM-szolgáltatót használja. A külső mód egy távoli AI-ügynökhöz továbbítja a kérést, amely MCP-n keresztül hozzáférhet a Milo pénzügyi eszközeihez.
         type_label: Asszisztens típusa
         type_builtin: Beépített (Built-in LLM)
         type_external: Külső (távoli ügynök)
@@ -104,7 +104,7 @@ hu:
         access_token_placeholder: Add meg ide a hozzáférési tokenedet
         uri_base_label: API alap URL (nem kötelező)
         uri_base_placeholder: "https://api.openai.com/v1 (alapértelmezett)"
-        uri_base_local_help: "Saját gépen futó modellhez add meg az OpenAI-kompatibilis végpontját, például az Ollamát a http://localhost:11434/v1 címen, vagy a http://ollama:11434/v1 címen, ha a Sure és az Ollama Docker Compose szolgáltatásként fut."
+        uri_base_local_help: "Saját gépen futó modellhez add meg az OpenAI-kompatibilis végpontját, például az Ollamát a http://localhost:11434/v1 címen, vagy a http://ollama:11434/v1 címen, ha a Milo és az Ollama Docker Compose szolgáltatásként fut."
         model_label: Modell (nem kötelező)
         model_placeholder: "gpt-4.1 (alapértelmezett)"
         model_required_help: "Kötelező, ha API alap-URL-t adsz meg: írd be a szervered által használt modell nevét, például llama3.1 az Ollamához."

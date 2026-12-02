@@ -12,7 +12,7 @@ nb:
       subtitle: Spar til det som betyr noe.
       new_goal: Nytt mål
       empty_filtered: Ingen mål samsvarer.
-      pending_pledges_callout: Du har ventende spareløfter. Sure bekrefter dem ved neste synkronisering.
+      pending_pledges_callout: Du har ventende spareløfter. Milo bekrefter dem ved neste synkronisering.
       kpi:
         contributed_label: Innskutt · siste 30 d
         velocity_delta_up: ↑ %{percent}%% mot forrige 30 d
@@ -164,7 +164,7 @@ nb:
           zero: 'Venter: %{amount} til %{account} · utløper i dag'
           one: 'Venter: %{amount} til %{account} · %{count} dag igjen'
           other: 'Venter: %{amount} til %{account} · %{count} dager igjen'
-        body_transfer: Bekreftes automatisk når Sure finner et samsvarende innskudd ved neste synkronisering.
+        body_transfer: Bekreftes automatisk når Milo finner et samsvarende innskudd ved neste synkronisering.
         body_manual: Bekreftes neste gang du oppdaterer saldoen manuelt.
         pledged_at: Registrert for %{time_ago} siden
         extend: Forleng med 7 dager
@@ -250,7 +250,7 @@ nb:
         cta: Angi måldato
       empty:
         heading: Ingen innskudd ennå
-        body: Overfør penger til den tilknyttede kontoen din. Sure fanger det opp ved neste synkronisering. Eller oppdater saldoen på den manuelle kontoen din.
+        body: Overfør penger til den tilknyttede kontoen din. Milo fanger det opp ved neste synkronisering. Eller oppdater saldoen på den manuelle kontoen din.
     errors:
       not_found: Fant ikke dette målet. Det kan ha blitt slettet.
     states:

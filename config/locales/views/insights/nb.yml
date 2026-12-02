@@ -3,7 +3,7 @@ nb:
   insights:
     notification:
       title: Ny økonomisk innsikt
-      body: "Åpne Sure for å se den nyeste innsikten din."
+      body: "Åpne Milo for å se den nyeste innsikten din."
     index:
       title: Innsikt
       subtitle: Hva som skjer i økonomien din, oppdatert hver natt.
@@ -131,7 +131,7 @@ nb:
         new: "%{account} hadde %{amount} i gebyrer de siste %{days} dagene, etter ingen i de %{days} dagene før."
       fixed_commitments_ratio: "Faste utgifter på %{commitments} i måneden tar %{current_ratio} % av den vanlige månedsinntekten din på %{income}, opp fra %{previous_ratio} % for seks måneder siden. %{explanation}"
     dig_in:
-      prompt: "Hjelp meg å se nærmere på denne innsikten.\n\nInnsikt: %{title}\nHva Sure fant: %{body}\nPeriode: %{period}\nTall:\n%{facts}\n\nHva ligger bak, og er det noe jeg bør gjøre?"
+      prompt: "Hjelp meg å se nærmere på denne innsikten.\n\nInnsikt: %{title}\nHva Milo fant: %{body}\nPeriode: %{period}\nTall:\n%{facts}\n\nHva ligger bak, og er det noe jeg bør gjøre?"
     fixed_commitments_ratio:
       contributors: "Største endringer: %{list}."
       contributor:

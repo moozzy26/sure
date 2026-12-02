@@ -8,7 +8,7 @@ id:
   sharesight_accounts:
     settings_fields:
       title: Kas dan dividen Sharesight
-      description: Pilih di mana kas dan dividen portofolio ini berada, agar Sure tidak menghitungnya dua kali.
+      description: Pilih di mana kas dan dividen portofolio ini berada, agar Milo tidak menghitungnya dua kali.
       cash_mode: Kas
       cash_modes:
         broker: Disimpan oleh pialang
@@ -76,7 +76,7 @@ id:
       setup_accounts: Atur portofolio
       delete: Hapus
       accounts_need_setup: Portofolio perlu pengaturan
-      accounts_need_setup_description: Portofolio Sharesight Anda perlu ditautkan ke rekening Sure.
+      accounts_need_setup_description: Portofolio Sharesight Anda perlu ditautkan ke rekening Milo.
       no_accounts_discovered: Belum ada portofolio Sharesight yang ditemukan.
       no_accounts_discovered_description: Jalankan sinkronisasi setelah menyimpan klien API Anda untuk menemukan portofolio Anda.
     setup_accounts:
@@ -92,7 +92,7 @@ id:
       status:
         fetching_accounts: Mengambil portofolio dari Sharesight...
         no_accounts_found_title: Tidak ada portofolio ditemukan.
-        no_accounts_found_description: Sure tidak dapat menemukan portofolio Sharesight mana pun. Periksa apakah klien API Anda valid.
+        no_accounts_found_description: Milo tidak dapat menemukan portofolio Sharesight mana pun. Periksa apakah klien API Anda valid.
       available_accounts:
         title: Portofolio tersedia
         account_type_investment: Investasi

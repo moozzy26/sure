@@ -3,7 +3,7 @@ zh-CN:
   insights:
     notification:
       title: 新的财务洞察
-      body: 打开 Sure 查看最新的洞察。
+      body: 打开 Milo 查看最新的洞察。
     index:
       title: 洞察
       subtitle: 全面了解您的财务动态，每晚自动更新。
@@ -25,7 +25,7 @@ zh-CN:
         请帮我深入分析这条财务洞察。
 
         洞察：%{title}
-        Sure 发现的内容：%{body}
+        Milo 发现的内容：%{body}
         周期：%{period}
         数据：
         %{facts}

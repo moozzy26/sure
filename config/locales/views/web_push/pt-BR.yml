@@ -7,11 +7,11 @@ pt-BR:
     disable: Desativar este dispositivo
     test: Testar este dispositivo
     preview: Prévia
-    session_notice: As notificações param quando você sai ou quando sua sessão expira após 30 dias de inatividade. Abra o Sure regularmente para manter sua sessão ativa.
-    ios_guidance: No iPhone ou iPad, abra o Sure no Safari, escolha Compartilhar → Adicionar à Tela de Início e depois ative as notificações pelo app instalado. Requer iOS ou iPadOS 16.4 ou posterior.
+    session_notice: As notificações param quando você sai ou quando sua sessão expira após 30 dias de inatividade. Abra o Milo regularmente para manter sua sessão ativa.
+    ios_guidance: No iPhone ou iPad, abra o Milo no Safari, escolha Compartilhar → Adicionar à Tela de Início e depois ative as notificações pelo app instalado. Requer iOS ou iPadOS 16.4 ou posterior.
     notification:
-      body: Um novo alerta financeiro está disponível. Abra o Sure para revisá-lo.
-      test_body: Sua notificação de teste chegou. Abra o Sure para continuar.
+      body: Um novo alerta financeiro está disponível. Abra o Milo para revisá-lo.
+      test_body: Sua notificação de teste chegou. Abra o Milo para continuar.
     status:
       checking: Verificando este dispositivo…
       enabled: As notificações estão ativadas para este dispositivo e esta sessão.

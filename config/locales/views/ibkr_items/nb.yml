@@ -21,7 +21,7 @@ nb:
       setup_accounts: Konfigurer kontoer
       delete: Slett
       accounts_need_setup: Kontoer må konfigureres
-      accounts_need_setup_description: Noen kontoer fra IBKR må kobles til Sure-kontoer.
+      accounts_need_setup_description: Noen kontoer fra IBKR må kobles til Milo-kontoer.
       no_accounts_discovered: Ingen IBKR-kontoer funnet ennå.
       no_accounts_discovered_description: Kjør en synkronisering etter at du har konfigurert Flex Query for å finne kontoer.
     setup_accounts:
@@ -38,7 +38,7 @@ nb:
       status:
         fetching_accounts: Henter kontoer fra Interactive Brokers...
         no_accounts_found_title: Fant ingen kontoer.
-        no_accounts_found_description: Sure fant ingen IBKR-kontoer i den nyeste Flex-rapporten.
+        no_accounts_found_description: Milo fant ingen IBKR-kontoer i den nyeste Flex-rapporten.
       available_accounts:
         title: Tilgjengelige kontoer
         account_type_investment: Investering

@@ -20,7 +20,7 @@ zh-CN:
       setup_accounts: 设置账户
       delete: 删除
       accounts_need_setup: 账户需要设置
-      accounts_need_setup_description: 您的 Trading 212 账户需要关联到一个 Sure 账户。
+      accounts_need_setup_description: 您的 Trading 212 账户需要关联到一个 Milo 账户。
       no_accounts_discovered: 尚未发现任何 Trading 212 账户。
       no_accounts_discovered_description: 保存 API 密钥后执行一次同步以发现您的账户。
     setup_accounts:
@@ -36,7 +36,7 @@ zh-CN:
       status:
         fetching_accounts: 正在从 Trading 212 获取账户...
         no_accounts_found_title: 未找到账户。
-        no_accounts_found_description: Sure 找不到 Trading 212 账户。请检查您的 API 密钥是否有效。
+        no_accounts_found_description: Milo 找不到 Trading 212 账户。请检查您的 API 密钥是否有效。
       available_accounts:
         title: 可用账户
         account_type_investment: 投资账户

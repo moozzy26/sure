@@ -6,10 +6,10 @@ tr:
         revoked: Bağlantı iptal edildi.
       show:
         connect_subtitle: Bu URL'yi Claude.ai'ye (veya herhangi bir MCP uyumlu istemciye)
-          yapıştırarak Sure hesabınıza bağlayın.
+          yapıştırarak Milo hesabınıza bağlayın.
         connect_title: Bir yapay zeka asistanı bağlayın
         connected_ago: "%{time} önce bağlandı"
-        connected_subtitle: Bu uygulamalar şu anda Sure verilerinize erişebiliyor.
+        connected_subtitle: Bu uygulamalar şu anda Milo verilerinize erişebiliyor.
           Artık kullanmadıklarınızın erişimini iptal edin.
         connected_title: Bağlı istemciler
         copied: Kopyalandı!
@@ -21,7 +21,7 @@ tr:
         step_1: Claude.ai'yi açın ve Ayarlar → Özelleştir → Bağlayıcılar'a gidin.
         step_2: '"Bağlayıcı ekle"ye tıklayın ve yukarıdaki MCP sunucu URL''sini
           yapıştırın.'
-        step_3: Bağlan'a tıklayın — giriş yapmak ve erişimi yetkilendirmek için Sure'a
+        step_3: Bağlan'a tıklayın — giriş yapmak ve erişimi yetkilendirmek için Milo'a
           yönlendirileceksiniz.
         step_4: Yetkilendirildikten sonra Claude, hesaplarınızı, işlemlerinizi ve
           bakiye verilerinizi okuyabilir.

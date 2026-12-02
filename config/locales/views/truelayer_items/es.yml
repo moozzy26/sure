@@ -106,8 +106,8 @@ es:
         save_credentials: Guardar credenciales
         step_1_html: Crea una aplicación en %{link} y copia su ID de cliente y su secreto.
         step_2_html: Añade %{callback_url} a las URI de redirección permitidas de la aplicación.
-        step_3: Guarda las credenciales abajo y conecta un banco. Sure importa todo el historial en los minutos siguientes a que autorices el acceso.
-        step_4: Los bancos del Reino Unido piden reconectar cada 90 días; Sure muestra un botón Reconectar antes de que caduque el acceso.
+        step_3: Guarda las credenciales abajo y conecta un banco. Milo importa todo el historial en los minutos siguientes a que autorices el acceso.
+        step_4: Los bancos del Reino Unido piden reconectar cada 90 días; Milo muestra un botón Reconectar antes de que caduque el acceso.
         sync: Sincronizar
         syncing: Sincronizando...
         update_credentials: Actualizar credenciales

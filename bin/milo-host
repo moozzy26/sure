@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Railway mounts a new volume as root. Initialize only its mount directory,
+# then permanently drop privileges before booting Rails or processing uploads.
+if [ "$(id -u)" -eq 0 ]; then
+  chown rails:rails /rails/storage
+  exec runuser -u rails -- "$0" "$@"
+fi
+
 # One personal-use instance keeps Rails and Sidekiq on the same upload volume.
 # Stop both if either exits so the host restarts a healthy pair.
 ./bin/rails db:prepare

@@ -124,7 +124,7 @@ fr:
       create_accounts: Créer les comptes
       no_accounts_to_setup: Aucun compte à configurer
       no_credentials: Configurez d'abord les identifiants Monobank.
-      subtitle: Choisissez comment chaque carte ou cagnotte Monobank doit apparaître dans Sure.
+      subtitle: Choisissez comment chaque carte ou cagnotte Monobank doit apparaître dans Milo.
       title: Lier les comptes Monobank
     update:
       success: Connexion Monobank mise à jour.

@@ -259,7 +259,7 @@ nb:
       setup_instructions:
         step_1_html: Gå til <a href="%{url}" target="_blank" rel="noopener noreferrer" class="link">Sophtron</a> for å hente API-påloggingsinformasjonen din
         step_2: Kopier bruker-ID og tilgangsnøkkel fra kontoinnstillingene dine hos Sophtron
-        step_3: Lim inn påloggingsinformasjonen nedenfor og klikk Lagre; Sure oppretter eller gjenbruker Sophtron-kunde-ID-en din automatisk
+        step_3: Lim inn påloggingsinformasjonen nedenfor og klikk Lagre; Milo oppretter eller gjenbruker Sophtron-kunde-ID-en din automatisk
       field_descriptions_title: 'Feltbeskrivelser:'
       field_descriptions:
         user_id_html: <strong>Bruker-ID:</strong> Din Sophtron-bruker-ID

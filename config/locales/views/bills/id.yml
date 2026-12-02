@@ -10,7 +10,7 @@ id:
       none_found: Tidak ditemukan pola berulang baru. Anda dapat menambahkan tagihan secara manual.
       already_running: Deteksi sedang berlangsung. Periksa kembali sebentar lagi.
     feed:
-      calendar_name: Tagihan Sure
+      calendar_name: Tagihan Milo
     ai_prompts:
       due_before_paycheck: Apa yang jatuh tempo sebelum gaji berikutnya?
       subscriptions_up: Langganan apa saja yang naik tahun ini?
@@ -312,6 +312,6 @@ id:
         other: "%{count} perlu tindakan Anda"
       empty:
         title: Belum ada tagihan
-        description: Tagihan adalah pengeluaran berulang Anda. Sure menemukannya secara otomatis dari riwayat transaksi Anda, dan Anda dapat menambahkan tautan pembayaran ke setiap tagihan sehingga Anda dapat membayar langsung dari sini.
+        description: Tagihan adalah pengeluaran berulang Anda. Milo menemukannya secara otomatis dari riwayat transaksi Anda, dan Anda dapat menambahkan tautan pembayaran ke setiap tagihan sehingga Anda dapat membayar langsung dari sini.
         action: Cari transaksi berulang
-        no_history_description: Belum ada transaksi. Hubungkan rekening atau impor riwayat transaksi dan Sure akan menemukan tagihan Anda secara otomatis, atau tambahkan secara manual.
+        no_history_description: Belum ada transaksi. Hubungkan rekening atau impor riwayat transaksi dan Milo akan menemukan tagihan Anda secara otomatis, atau tambahkan secara manual.

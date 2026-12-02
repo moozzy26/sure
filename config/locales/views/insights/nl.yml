@@ -3,7 +3,7 @@ nl:
   insights:
     notification:
       title: "Nieuw financieel inzicht"
-      body: "Open Sure om uw nieuwste inzicht te bekijken."
+      body: "Open Milo om uw nieuwste inzicht te bekijken."
     index:
       title: "Inzichten"
       subtitle: "Wat er speelt in uw financiën, elke nacht vernieuwd."
@@ -21,7 +21,7 @@ nl:
       new: "Nieuw"
       dig_in: "Verder uitzoeken met AI"
     dig_in:
-      prompt: "Help me dit inzicht verder uit te zoeken.\n\nInzicht: %{title}\nWat Sure vond: %{body}\nPeriode: %{period}\nCijfers:\n%{facts}\n\nWat zit erachter, en moet ik iets doen?"
+      prompt: "Help me dit inzicht verder uit te zoeken.\n\nInzicht: %{title}\nWat Milo vond: %{body}\nPeriode: %{period}\nCijfers:\n%{facts}\n\nWat zit erachter, en moet ik iets doen?"
     feed:
       view_all: "Alle inzichten bekijken"
       header: "Nieuwste"

@@ -172,14 +172,14 @@ nb:
       not_authorized: Introduksjonen er bare tilgjengelig for gjestebrukere.
       welcome: Velkommen!
       coming_soon: Introduksjonen kommer snart
-      description: Vi bygger en mer omfattende introduksjon for å bli kjent med målene, milepælene og de daglige behovene dine. Inntil videre kan du åpne chat-sidepanelet for å starte en samtale med Sure og fortelle hvor du står i din økonomiske reise.
+      description: Vi bygger en mer omfattende introduksjon for å bli kjent med målene, milepælene og de daglige behovene dine. Inntil videre kan du åpne chat-sidepanelet for å starte en samtale med Milo og fortelle hvor du står i din økonomiske reise.
       start_chatting: Start en samtale
     redis_configuration_error:
-      page_title: Redis-konfigurasjon kreves - Sure
+      page_title: Redis-konfigurasjon kreves - Milo
       heading: Redis-konfigurasjon kreves
-      subheading: Den selvhostede Sure-installasjonen din trenger en riktig konfigurert Redis.
+      subheading: Den selvhostede Milo-installasjonen din trenger en riktig konfigurert Redis.
       why_required_title: Hvorfor kreves Redis?
-      why_required_body: Sure bruker Redis til å drive Sidekiq-bakgrunnsjobber for oppgaver som synkronisering av kontodata, behandling av importer og andre bakgrunnsoperasjoner som holder de økonomiske dataene dine oppdatert.
+      why_required_body: Milo bruker Redis til å drive Sidekiq-bakgrunnsjobber for oppgaver som synkronisering av kontodata, behandling av importer og andre bakgrunnsoperasjoner som holder de økonomiske dataene dine oppdatert.
       view_setup_guide: Se oppsettsveiledningen
       setup_guide_hint: Følg den komplette Docker-oppsettsveiledningen vår for å konfigurere Redis
       refresh_hint: Når du har konfigurert Redis, laster du inn denne siden på nytt for å fortsette.

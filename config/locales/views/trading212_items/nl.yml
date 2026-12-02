@@ -20,7 +20,7 @@ nl:
       setup_accounts: "Accounts instellen"
       delete: "Verwijderen"
       accounts_need_setup: "Account moet worden ingesteld"
-      accounts_need_setup_description: "Uw Trading 212-account moet worden gekoppeld aan een Sure-account."
+      accounts_need_setup_description: "Uw Trading 212-account moet worden gekoppeld aan een Milo-account."
       no_accounts_discovered: "Nog geen Trading 212-account gevonden."
       no_accounts_discovered_description: "Voer een synchronisatie uit nadat u uw API-sleutel heeft opgeslagen om uw account te vinden."
     setup_accounts:
@@ -36,7 +36,7 @@ nl:
       status:
         fetching_accounts: "Account ophalen bij Trading 212..."
         no_accounts_found_title: "Geen account gevonden."
-        no_accounts_found_description: "Sure kon geen Trading 212-account vinden. Controleer of uw API-sleutel geldig is."
+        no_accounts_found_description: "Milo kon geen Trading 212-account vinden. Controleer of uw API-sleutel geldig is."
       available_accounts:
         title: "Beschikbaar account"
         account_type_investment: "Belegging"

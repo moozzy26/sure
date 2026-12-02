@@ -25,7 +25,7 @@ id:
       setup_accounts: Atur rekening
       delete: Hapus
       accounts_need_setup: Rekening perlu pengaturan
-      accounts_need_setup_description: Rekening Trade Republic Anda perlu ditautkan ke rekening Sure.
+      accounts_need_setup_description: Rekening Trade Republic Anda perlu ditautkan ke rekening Milo.
       no_accounts_discovered: Belum ada rekening Trade Republic yang ditemukan.
       no_accounts_discovered_description: Selesaikan login dan jalankan sinkronisasi untuk menemukan rekening Anda.
       data_quality:
@@ -70,7 +70,7 @@ id:
       status:
         fetching_accounts: Mengambil rekening dari Trade Republic...
         no_accounts_found_title: Tidak ada rekening ditemukan.
-        no_accounts_found_description: Sure tidak dapat menemukan rekening Trade Republic. Periksa apakah sesi Anda masih valid.
+        no_accounts_found_description: Milo tidak dapat menemukan rekening Trade Republic. Periksa apakah sesi Anda masih valid.
       available_accounts:
         title: Rekening tersedia
         account_type_investment: Portofolio investasi

@@ -63,7 +63,7 @@ es:
         balance_column: Saldo hoy
         import_label: Importar %{name}
         destination_label: Dónde importar %{name}
-        name_label: Nombre en Sure de %{name}
+        name_label: Nombre en Milo de %{name}
         monarch_name: 'En Monarch: %{name}'
         type_label: Tipo de %{name}
         status_label: "%{name} está abierta"
@@ -134,7 +134,7 @@ es:
         account_label: Cuenta
         name_label: Nombre
         note_label: Nota
-        no_security_provider_warning: El proveedor de precios de valores no está configurado. Tus importaciones de operaciones funcionarán, pero Sure no rellenará el histórico de precios. Ve a tus ajustes para configurarlo.
+        no_security_provider_warning: El proveedor de precios de valores no está configurado. Tus importaciones de operaciones funcionarán, pero Milo no rellenará el histórico de precios. Ve a tus ajustes para configurarlo.
         date_format_label: Formato de fecha
         apply_configuration: Aplicar configuración
       category_import:
@@ -287,7 +287,7 @@ es:
         hint_html: Sube el archivo <strong>all.ndjson</strong> del ZIP de tu exportación de datos
         ndjson_invalid: Debe ser un NDJSON válido con al menos un registro
   imports:
-    configuration_locked: Los datos de esta importación ya están en Sure, así que sus archivos y opciones no se pueden cambiar. Vuelve a intentarlo para terminarla o elimínala para empezar de nuevo.
+    configuration_locked: Los datos de esta importación ya están en Milo, así que sus archivos y opciones no se pueden cambiar. Vuelve a intentarlo para terminarla o elimínala para empezar de nuevo.
     mapping_labels:
       account_type: Tipo de cuenta
       account: Cuenta
@@ -407,7 +407,7 @@ es:
       merchant_import: Importación de comercios
       pdf_import: Importación PDF
       document_import: Importación de documentos
-      sure_import: Importación de Sure
+      sure_import: Importación de Milo
     steps:
       upload: Subir
       accounts: Cuentas
@@ -444,7 +444,7 @@ es:
           merchant_import: Comercio
           pdf_import: PDF
           document_import: Documento
-          sure_import: Sure
+          sure_import: Milo
         status:
           in_progress: En progreso
           uploading: Procesando filas
@@ -475,7 +475,7 @@ es:
       import_rules: Importar reglas
       import_transactions: Importar transacciones
       import_qif: Importar desde Quicken (QIF)
-      import_sure: Importar desde Sure
+      import_sure: Importar desde Milo
       import_sure_description: Archivo .ndjson de exportación completa
       import_file: Importar documento
       import_file_description: Análisis potenciado por IA para PDFs y subida con búsqueda para otros archivos compatibles
@@ -514,7 +514,7 @@ es:
       monarch_overlap_description:
         one: 1 transacción existente cae dentro del historial de Monarch de una cuenta en la que importas y no coincide con ninguna transacción de Monarch. Se conserva y cuenta para el saldo.
         other: "%{count} transacciones existentes caen dentro del historial de Monarch de cuentas en las que importas y no coinciden con ninguna transacción de Monarch. Se conservan y cuentan para el saldo."
-      monarch_duplicates_title: Se omiten las transacciones que ya están en Sure
+      monarch_duplicates_title: Se omiten las transacciones que ya están en Milo
       monarch_duplicates_description:
         one: 1 transacción de Monarch ya está en su cuenta de destino, de una importación anterior o con la misma fecha e importe, así que se omite.
         other: "%{count} transacciones de Monarch ya están en sus cuentas de destino, de una importación anterior o con la misma fecha e importe, así que se omiten."
@@ -532,8 +532,8 @@ es:
       back_to_imports: Volver a importaciones
       missing_merchant_warning_title: Faltan algunos comercios en esta exportación
       missing_merchant_warning_description:
-        one: 1 referencia de este archivo apunta a un comercio que no está incluido. Puede pasar con exportaciones hechas antes de que las exportaciones de Sure incluyeran los comercios asignados por proveedores. Puedes publicar igualmente esta importación -- el registro afectado se importará sin comercio y podrás etiquetarlo después.
-        other: "%{count} referencias de este archivo apuntan a comercios que no están incluidos. Puede pasar con exportaciones hechas antes de que las exportaciones de Sure incluyeran los comercios asignados por proveedores. Puedes publicar igualmente esta importación -- los registros afectados se importarán sin comercio y podrás etiquetarlos después."
+        one: 1 referencia de este archivo apunta a un comercio que no está incluido. Puede pasar con exportaciones hechas antes de que las exportaciones de Milo incluyeran los comercios asignados por proveedores. Puedes publicar igualmente esta importación -- el registro afectado se importará sin comercio y podrás etiquetarlo después.
+        other: "%{count} referencias de este archivo apuntan a comercios que no están incluidos. Puede pasar con exportaciones hechas antes de que las exportaciones de Milo incluyeran los comercios asignados por proveedores. Puedes publicar igualmente esta importación -- los registros afectados se importarán sin comercio y podrás etiquetarlos después."
       skipped_recurring_description:
         one: 1 transacción recurrente no tiene nombre y le falta el comercio, así que se omitirá. Las transacciones recurrentes detectadas automáticamente se regeneran tras la importación.
         other: "%{count} transacciones recurrentes no tienen nombre y les falta el comercio, así que se omitirán. Las transacciones recurrentes detectadas automáticamente se regeneran tras la importación."

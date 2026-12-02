@@ -20,7 +20,7 @@ pt-BR:
       setup_accounts: Configurar contas
       delete: Excluir
       accounts_need_setup: A conta precisa ser configurada
-      accounts_need_setup_description: Sua conta da Trading 212 precisa ser vinculada a uma conta do Sure.
+      accounts_need_setup_description: Sua conta da Trading 212 precisa ser vinculada a uma conta do Milo.
       no_accounts_discovered: Nenhuma conta da Trading 212 encontrada ainda.
       no_accounts_discovered_description: Execute uma sincronização depois de salvar sua chave de API para encontrar sua conta.
     setup_accounts:
@@ -36,7 +36,7 @@ pt-BR:
       status:
         fetching_accounts: Buscando a conta na Trading 212...
         no_accounts_found_title: Nenhuma conta encontrada.
-        no_accounts_found_description: O Sure não encontrou uma conta da Trading 212. Verifique se sua chave de API é válida.
+        no_accounts_found_description: O Milo não encontrou uma conta da Trading 212. Verifique se sua chave de API é válida.
       available_accounts:
         title: Conta disponível
         account_type_investment: Investimento

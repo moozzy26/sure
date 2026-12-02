@@ -68,7 +68,7 @@ nb:
         status_healthy: Yahoo Finance er aktiv og fungerer.
         status_rate_limited: Yahoo Finance begrenser forespørsler midlertidig.
         rate_limited_title: Forespørselsgrensen for Yahoo Finance er nådd.
-        rate_limited_message: Du trenger ikke gjøre noe. Sure hopper over ytterligere tilkoblingssjekker i 30 minutter. Henting av kurser og valutakurser fortsetter uavhengig av dette.
+        rate_limited_message: Du trenger ikke gjøre noe. Milo hopper over ytterligere tilkoblingssjekker i 30 minutter. Henting av kurser og valutakurser fortsetter uavhengig av dette.
         status_unavailable: Yahoo Finance er utilgjengelig for øyeblikket.
         unavailable_title: Kunne ikke verifisere Yahoo Finance.
         unavailable_message: Yahoo Finance kunne ikke nås eller returnerte et uventet svar. Sjekk internettilkoblingen og prøv igjen senere.
@@ -139,8 +139,8 @@ nb:
           title: "Konfigurasjon av ekstern AI"
           items:
             - "Skriv inn hele den OpenAI-kompatible endepunkt-URL-en, som slutter på /v1/chat/completions."
-            - "Sure finner tilgjengelige agenter via /v1/models når endepunktet og tokenet er lagret."
-            - "Den eksterne tjenesten velger modellen bak hver agent. Sure velger bare agentruten."
+            - "Milo finner tilgjengelige agenter via /v1/models når endepunktet og tokenet er lagret."
+            - "Den eksterne tjenesten velger modellen bak hver agent. Milo velger bare agentruten."
             - "Feil med autentisering, endepunkt eller agent kommer fra den eksterne tjenesten. Sjekk loggene der hvis en forespørsel mislykkes."
       brand_fetch_settings:
         description: Skriv inn klient-ID-en du har fått fra Brandfetch
@@ -202,13 +202,13 @@ nb:
         max_response_tokens_label: Maks svartokens (valgfritt)
         max_response_tokens_help: 'Tokens som reserveres til modellens svar. Standard: 512. Senk for å gi plass til lengre historikk.'
         timeout_heading: Tidsavbrudd
-        timeout_description: Styrer hvor lenge kall til OpenAI-kompatible modeller kan pågå før Sure gir opp. Øk disse hvis du kjører en lokal modell på treg maskinvare.
+        timeout_description: Styrer hvor lenge kall til OpenAI-kompatible modeller kan pågå før Milo gir opp. Øk disse hvis du kjører en lokal modell på treg maskinvare.
         openai_request_timeout_label: Tidsavbrudd for forespørsel i sekunder (valgfritt)
         openai_request_timeout_help: 'Standard: 60. Gjelder hver OpenAI-kompatible HTTP-forespørsel, inkludert automatisk kategorisering, forhandlergjenkjenning, chat, PDF-behandling og kall til vektorlageret. OPENAI_REQUEST_TIMEOUT overstyrer dette feltet.'
         ai_response_timeout_label: Tidsavbrudd for svar i sekunder (valgfritt)
         ai_response_timeout_help: 'Standard: 90. Gjelder bare vakthunden for en hel chatrunde, så sett den som en sum: (1 + ASSISTANT_MAX_TOOL_CALL_ITERATIONS) × tidsavbrudd for forespørsel, pluss tid til verktøykjøring og kø. AI_RESPONSE_TIMEOUT overstyrer dette feltet.'
         title: OpenAI
-        uri_base_local_help: "For en modell på din egen maskin skriver du inn det OpenAI-kompatible endepunktet, for eksempel http://localhost:11434/v1 for Ollama, eller http://ollama:11434/v1 når Sure og Ollama kjører som Docker Compose-tjenester."
+        uri_base_local_help: "For en modell på din egen maskin skriver du inn det OpenAI-kompatible endepunktet, for eksempel http://localhost:11434/v1 for Ollama, eller http://ollama:11434/v1 når Milo og Ollama kjører som Docker Compose-tjenester."
         model_required_help: "Påkrevd når du angir en API-basis-URL: skriv inn modellnavnet serveren din bruker, for eksempel llama3.1 for Ollama."
         ai_health_probe_timeout_label: "Tidsavbrudd for statussjekk i sekunder (valgfritt)"
         ai_health_probe_timeout_help: "Standard: 5. Gjelder bare de direkte AI-sjekkene under Innstillinger → Systemstatus, aldri ekte AI-kall. Øk verdien hvis PDF-sjekkene melder tidsavbrudd med en skymodell. AI_HEALTH_PROBE_TIMEOUT overstyrer dette feltet."
@@ -367,7 +367,7 @@ nb:
         model_help: "Går direkte til TypeSafe som standard. For å bruke Jev via OpenRouter i stedet setter du endepunktet til https://openrouter.ai/api/alpha/decisions og modellen til ~typesafe/jev-latest."
       chimnie_settings:
         title: "Chimnie"
-        description: "Skriv inn API-nøkkelen din fra Chimnie for å verdsette britiske boliger ut fra UPRN. Opprett en gratis nøkkel på dashboard.chimnie.com (registrering krever en e-postadresse på et bedriftsdomene eller eget domene; Gmail, Outlook og lignende adresser godtas ikke). UPRN-verdsettelser er gratis og oppdateres månedlig. Sure begrenser dem til 1 000 forespørsler per måned, og du kan endre grensen med miljøvariabelen CHIMNIE_MAX_REQUESTS_PER_MONTH."
+        description: "Skriv inn API-nøkkelen din fra Chimnie for å verdsette britiske boliger ut fra UPRN. Opprett en gratis nøkkel på dashboard.chimnie.com (registrering krever en e-postadresse på et bedriftsdomene eller eget domene; Gmail, Outlook og lignende adresser godtas ikke). UPRN-verdsettelser er gratis og oppdateres månedlig. Milo begrenser dem til 1 000 forespørsler per måned, og du kan endre grensen med miljøvariabelen CHIMNIE_MAX_REQUESTS_PER_MONTH."
         env_configured_message: "Konfigurert via miljøvariabelen CHIMNIE_API_KEY."
         label: "API-nøkkel"
         placeholder: "Skriv inn API-nøkkelen din fra Chimnie her"

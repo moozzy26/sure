@@ -260,7 +260,7 @@ id:
       setup_instructions:
         step_1_html: 'Kunjungi <a href="%{url}" target="_blank" rel="noopener noreferrer" class="link">Sophtron</a> untuk mendapatkan kredensial API Anda'
         step_2: "Salin ID Pengguna dan Kunci Akses Anda dari pengaturan akun Sophtron Anda"
-        step_3: "Tempelkan kredensial di bawah ini lalu klik Simpan; Sure akan membuat atau menggunakan kembali ID Pelanggan Sophtron Anda secara otomatis"
+        step_3: "Tempelkan kredensial di bawah ini lalu klik Simpan; Milo akan membuat atau menggunakan kembali ID Pelanggan Sophtron Anda secara otomatis"
       field_descriptions_title: "Deskripsi kolom:"
       field_descriptions:
         user_id_html: "<strong>ID Pengguna:</strong> Kredensial ID Pengguna Sophtron Anda"

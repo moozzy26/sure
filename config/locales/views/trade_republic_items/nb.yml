@@ -21,7 +21,7 @@ nb:
       setup_accounts: Konfigurer kontoer
       delete: Slett
       accounts_need_setup: Konto må konfigureres
-      accounts_need_setup_description: Trade Republic-kontoen din må kobles til en Sure-konto.
+      accounts_need_setup_description: Trade Republic-kontoen din må kobles til en Milo-konto.
       no_accounts_discovered: Ingen Trade Republic-konto er oppdaget ennå.
       no_accounts_discovered_description: Fullfør påloggingen og kjør en synkronisering for å finne kontoen.
       data_quality:
@@ -75,7 +75,7 @@ nb:
       status:
         fetching_accounts: Henter konto fra Trade Republic...
         no_accounts_found_title: Fant ingen konto.
-        no_accounts_found_description: Sure fant ingen Trade Republic-konto. Sjekk at økten din fortsatt er gyldig.
+        no_accounts_found_description: Milo fant ingen Trade Republic-konto. Sjekk at økten din fortsatt er gyldig.
       available_accounts:
         title: Tilgjengelig konto
         account_type_investment: Investeringsportefølje

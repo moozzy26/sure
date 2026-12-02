@@ -112,7 +112,7 @@ pt-BR:
       accounts: Contas
       financekit_accounts:
         title: Apple Wallet
-        description: Gerencie as conexões com a Apple Wallet e a sincronização no app do Sure para iOS.
+        description: Gerencie as conexões com a Apple Wallet e a sincronização no app do Milo para iOS.
       cancel_sync: Cancelar sincronização
       manual_accounts:
         other_accounts: Outras contas
@@ -269,7 +269,7 @@ pt-BR:
       title: Desvincular conta do provedor?
       description_html: "Você está prestes a desvincular <strong>%{account_name}</strong> de <strong>%{provider_name}</strong>. Isso a converterá em uma conta manual."
       warning_title: O que isso significa
-      warning_wallet_connection: Todas as contas desta conexão com a Apple Wallet serão desvinculadas. As transações e os saldos serão preservados. Você pode reconectar pelo app do Sure para iOS com uma nova configuração da Wallet.
+      warning_wallet_connection: Todas as contas desta conexão com a Apple Wallet serão desvinculadas. As transações e os saldos serão preservados. Você pode reconectar pelo app do Milo para iOS com uma nova configuração da Wallet.
       warning_no_sync: A conta não sincronizará mais automaticamente com seu provedor
       warning_manual_updates: Você precisará adicionar transações e atualizar saldos manualmente
       warning_transactions_kept: Todas as transações e saldos existentes serão preservados

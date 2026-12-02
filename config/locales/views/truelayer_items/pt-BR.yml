@@ -106,8 +106,8 @@ pt-BR:
         save_credentials: Salvar credenciais
         step_1_html: Crie um app em %{link} e copie o Client ID e o Client secret dele.
         step_2_html: Adicione %{callback_url} à lista Allowed redirect URIs do app.
-        step_3: Salve as credenciais abaixo e depois conecte um banco. O Sure importa o histórico completo poucos minutos depois que você aprova o acesso.
-        step_4: Os bancos do Reino Unido pedem que você reconecte a cada 90 dias; o Sure mostra um botão Reconectar antes que o acesso expire.
+        step_3: Salve as credenciais abaixo e depois conecte um banco. O Milo importa o histórico completo poucos minutos depois que você aprova o acesso.
+        step_4: Os bancos do Reino Unido pedem que você reconecte a cada 90 dias; o Milo mostra um botão Reconectar antes que o acesso expire.
         sync: Sincronizar
         syncing: Sincronizando...
         update_credentials: Atualizar credenciais

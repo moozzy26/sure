@@ -10,7 +10,7 @@ nb:
       none_found: Fant ingen nye gjentakende mønstre. Du kan legge til regninger manuelt.
       already_running: Søket kjører allerede. Sjekk igjen om litt.
     feed:
-      calendar_name: Sure-regninger
+      calendar_name: Milo-regninger
     ai_prompts:
       due_before_paycheck: Hva forfaller før neste lønning?
       subscriptions_up: Hvilke abonnementer har gått opp i pris i år?
@@ -316,6 +316,6 @@ nb:
         other: '%{count} krever handling'
       empty:
         title: Ingen regninger ennå
-        description: Regninger er de faste utgiftene dine. Sure finner dem automatisk i transaksjonshistorikken din, og du kan legge til en betalingslenke på hver av dem, slik at du kan betale rett herfra.
+        description: Regninger er de faste utgiftene dine. Milo finner dem automatisk i transaksjonshistorikken din, og du kan legge til en betalingslenke på hver av dem, slik at du kan betale rett herfra.
         action: Finn gjentakende transaksjoner
-        no_history_description: Ingen transaksjoner ennå. Koble til en konto eller importer historikk, så finner Sure regningene dine automatisk – eller legg til en manuelt.
+        no_history_description: Ingen transaksjoner ennå. Koble til en konto eller importer historikk, så finner Milo regningene dine automatisk – eller legg til en manuelt.

@@ -3,7 +3,7 @@ fr:
   insights:
     notification:
       title: Nouvelle analyse financière
-      body: Ouvrez Sure pour consulter votre dernière analyse.
+      body: Ouvrez Milo pour consulter votre dernière analyse.
     actions:
       bank_fees: Voir les frais
       bill_not_covered: Aller au compte
@@ -159,7 +159,7 @@ fr:
         Aide-moi à approfondir cette analyse.
     
         Analyse : %{title}
-        Ce que Sure a trouvé : %{body}
+        Ce que Milo a trouvé : %{body}
         Période : %{period}
         Chiffres :
         %{facts}

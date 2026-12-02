@@ -100,7 +100,7 @@ nl:
         account_label: "Account"
         name_label: "Naam"
         note_label: "Notitie"
-        no_security_provider_warning: "De provider voor effectenkoersen is niet geconfigureerd. Uw transactie-imports werken wel, maar Sure vult de koershistorie niet aan. Ga naar uw instellingen om dit te configureren."
+        no_security_provider_warning: "De provider voor effectenkoersen is niet geconfigureerd. Uw transactie-imports werken wel, maar Milo vult de koershistorie niet aan. Ga naar uw instellingen om dit te configureren."
         date_format_label: "Datumformaat"
         apply_configuration: "Configuratie toepassen"
       category_import:
@@ -353,7 +353,7 @@ nl:
       merchant_import: "Handelaarsimport"
       pdf_import: "PDF-import"
       document_import: "Documentimport"
-      sure_import: "Sure-import"
+      sure_import: "Milo-import"
     steps:
       upload: "Uploaden"
       configure: "Configureren"
@@ -390,7 +390,7 @@ nl:
           merchant_import: "Handelaar"
           pdf_import: "PDF"
           document_import: "Document"
-          sure_import: "Sure"
+          sure_import: "Milo"
         status:
           in_progress: "Bezig"
           uploading: "Rijen verwerken"
@@ -420,7 +420,7 @@ nl:
       import_rules: "Regels importeren"
       import_transactions: "Transacties importeren"
       import_qif: "Importeren vanuit Quicken (QIF)"
-      import_sure: "Importeren vanuit Sure"
+      import_sure: "Importeren vanuit Milo"
       import_sure_description: ".ndjson-bestand van volledige export"
       import_file: "Document importeren"
       import_file_description: "AI-analyse voor PDF's en uploaden van doorzoekbare bestanden"
@@ -457,8 +457,8 @@ nl:
       back_to_imports: "Terug naar importen"
       missing_merchant_warning_title: "Sommige handelaren ontbreken in deze export"
       missing_merchant_warning_description:
-        one: "1 handelaarsverwijzing in dit bestand verwijst naar een handelaar die niet is opgenomen. Dit kan gebeuren bij een export die is gemaakt voordat door providers toegewezen handelaren aan Sure-exports werden toegevoegd. U kunt deze import nog steeds publiceren -- het betreffende record wordt dan zonder handelaar geïmporteerd en u kunt het achteraf taggen."
-        other: "%{count} handelaarsverwijzingen in dit bestand verwijzen naar handelaren die niet zijn opgenomen. Dit kan gebeuren bij een export die is gemaakt voordat door providers toegewezen handelaren aan Sure-exports werden toegevoegd. U kunt deze import nog steeds publiceren -- de betreffende records worden dan zonder handelaar geïmporteerd en u kunt ze achteraf taggen."
+        one: "1 handelaarsverwijzing in dit bestand verwijst naar een handelaar die niet is opgenomen. Dit kan gebeuren bij een export die is gemaakt voordat door providers toegewezen handelaren aan Milo-exports werden toegevoegd. U kunt deze import nog steeds publiceren -- het betreffende record wordt dan zonder handelaar geïmporteerd en u kunt het achteraf taggen."
+        other: "%{count} handelaarsverwijzingen in dit bestand verwijzen naar handelaren die niet zijn opgenomen. Dit kan gebeuren bij een export die is gemaakt voordat door providers toegewezen handelaren aan Milo-exports werden toegevoegd. U kunt deze import nog steeds publiceren -- de betreffende records worden dan zonder handelaar geïmporteerd en u kunt ze achteraf taggen."
       skipped_recurring_description:
         one: "1 terugkerende transactie heeft geen naam en de handelaar ontbreekt, dus deze wordt overgeslagen. Automatisch gedetecteerde terugkerende transacties worden na de import opnieuw opgebouwd."
         other: "%{count} terugkerende transacties hebben geen naam en hun handelaren ontbreken, dus deze worden overgeslagen. Automatisch gedetecteerde terugkerende transacties worden na de import opnieuw opgebouwd."

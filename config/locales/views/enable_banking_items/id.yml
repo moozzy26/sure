@@ -66,7 +66,7 @@ id:
       title: Atur Rekening Enable Banking Anda
       header_subtitle: Pilih jenis rekening yang tepat untuk rekening yang Anda impor
       choose_account_type: "Pilih jenis rekening yang tepat untuk setiap rekening Enable Banking:"
-      skip_notice: "Rekening yang dilewati akan diingat: Sure berhenti mengimpornya sampai Anda menautkannya ke sebuah rekening."
+      skip_notice: "Rekening yang dilewati akan diingat: Milo berhenti mengimpornya sampai Anda menautkannya ke sebuah rekening."
       historical_data_range: "Rentang Data Historis:"
       sync_start_date_label: "Mulai menyinkronkan transaksi dari:"
       sync_start_date_help: Opsional. Biarkan kosong untuk mengimpor riwayat sebanyak yang disediakan bank Anda; seberapa jauh ke belakang bergantung pada bank. Jika Anda memilih tanggal, transaksi sebelum tanggal tersebut tidak akan diimpor.

@@ -89,7 +89,7 @@ pt-BR:
       akahu_account_already_linked: Esta conta Akahu já está vinculada.
     setup_accounts:
       title: Configurar contas Akahu
-      subtitle: Escolha como cada conta Akahu deve aparecer no Sure.
+      subtitle: Escolha como cada conta Akahu deve aparecer no Milo.
       no_credentials: Configure as credenciais da Akahu primeiro.
       api_error: Não foi possível obter as contas da Akahu.
       fetch_failed: Não foi possível obter as contas

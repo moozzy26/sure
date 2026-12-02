@@ -85,7 +85,7 @@ de:
           queued: "Testbenachrichtigung eingereiht. Aktualisiere die Ergebnisse unten, um den Status zu prüfen."
           hosted_only: "Push-Benachrichtigungen sind nur im gehosteten Modus verfügbar."
           ineligible: "Nur ein aktiver Super-Admin kann eine Testbenachrichtigung senden."
-          no_devices: "Aktiviere Push-Benachrichtigungen in der Sure-iOS-App für dieses Konto, um einen Test zu senden."
+          no_devices: "Aktiviere Push-Benachrichtigungen in der Milo-iOS-App für dieses Konto, um einen Test zu senden."
           disabled: "Der Betreiber hat den Push-Versand deaktiviert."
           not_configured: "Die APNs-Zugangsdaten sind nicht konfiguriert."
           cooldown: "Bitte warte 30 Sekunden, bevor du einen weiteren Test sendest."
@@ -101,8 +101,8 @@ de:
           enqueue_failed: "Einreihen fehlgeschlagen; Sidekiq prüfen"
           expired: "Ohne abschließendes Ergebnis abgelaufen"
       push_notification:
-        title: "Sure-Testbenachrichtigung"
-        body: "Dies ist eine Testbenachrichtigung für dein Sure-Konto."
+        title: "Milo-Testbenachrichtigung"
+        body: "Dies ist eine Testbenachrichtigung für dein Milo-Konto."
       verify_worker_ai:
         queued: Die Worker-Prüfung wurde in die Warteschlange gestellt. Das Ergebnis erscheint unten, sobald ein Worker-Prozess die Prüfung übernimmt – normalerweise innerhalb weniger Sekunden.
       optional_services:
@@ -269,37 +269,37 @@ de:
               message: Der Endpunkt hat den Parameter tools akzeptiert, aber das Modell hat mit Text geantwortet, statt das Prüfwerkzeug aufzurufen. Ohne Werkzeugaufrufe kann der KI-Assistent keine Finanzdaten lesen. Der Chat antwortet dann womöglich gar nicht oder mit erfundenen Zahlen. Wähl besser ein Modell, für das der Anbieter Funktionsaufrufe dokumentiert.
             llm_probe_failed:
               title: Die Live-Prüfung des LLM ist fehlgeschlagen
-              message: Sure konnte nicht bestätigen, dass sowohl der konfigurierte Endpunkt als auch das Modell funktionieren. Der Fehler wurde unter Einstellungen → Debug und in Rails.logger protokolliert.
+              message: Milo konnte nicht bestätigen, dass sowohl der konfigurierte Endpunkt als auch das Modell funktionieren. Der Fehler wurde unter Einstellungen → Debug und in Rails.logger protokolliert.
             llm_model_not_available:
               title: Das konfigurierte KI-Modell ist nicht verfügbar
               message: Der Endpunkt hat geantwortet, das konfigurierte Modell aber weder aufgeführt noch bereitgestellt. Wähl ein aktives Modell des gewählten Anbieters und führ die Prüfungen erneut aus. Für Gemini über eine OpenAI-kompatible Übersetzungsschicht nutzt du ein aktuell unterstütztes Modell wie gemini-3.8-flash.
             pdf_text_extraction_failed:
               title: Die Prüfung der Textextraktion mit einem synthetischen PDF ist fehlgeschlagen
-              message: 'Sure konnte den textbasierten Weg nicht abschließen: eingebetteten PDF-Text lokal extrahieren und an das konfigurierte Modell senden. Es wurden keine Kundendaten gesendet. Der Fehler wurde unter Einstellungen → Debug und in Rails.logger protokolliert.'
+              message: 'Milo konnte den textbasierten Weg nicht abschließen: eingebetteten PDF-Text lokal extrahieren und an das konfigurierte Modell senden. Es wurden keine Kundendaten gesendet. Der Fehler wurde unter Einstellungen → Debug und in Rails.logger protokolliert.'
             pdf_vision_processing_failed:
               title: Die Prüfung der Bild- bzw. nativen PDF-Verarbeitung mit einem synthetischen PDF ist fehlgeschlagen
-              message: Sure konnte den Weg über Bilder oder die native Dokumentverarbeitung des konfigurierten Modells nicht abschließen. Es wurden keine Kundendaten gesendet. Der Fehler wurde unter Einstellungen → Debug und in Rails.logger protokolliert.
+              message: Milo konnte den Weg über Bilder oder die native Dokumentverarbeitung des konfigurierten Modells nicht abschließen. Es wurden keine Kundendaten gesendet. Der Fehler wurde unter Einstellungen → Debug und in Rails.logger protokolliert.
             vector_probe_failed:
               title: Die Live-Prüfung der Dokumentsuche ist fehlgeschlagen
-              message: Sure konnte nicht bestätigen, dass der gewählte Vektorspeicher und alle erforderlichen Embedding-Dienste funktionieren. Der Fehler wurde unter Einstellungen → Debug und in Rails.logger protokolliert.
+              message: Milo konnte nicht bestätigen, dass der gewählte Vektorspeicher und alle erforderlichen Embedding-Dienste funktionieren. Der Fehler wurde unter Einstellungen → Debug und in Rails.logger protokolliert.
             pgvector_extension_not_enabled:
               title: Die PostgreSQL-Erweiterung vector ist nicht aktiviert
               message: Der pgvector-Adapter ist ausgewählt, aber PostgreSQL hat die Erweiterung vector für diese Datenbank nicht aktiviert. Nutz ein PostgreSQL-Image mit pgvector, aktiviere die Erweiterung als Datenbankbesitzer oder Superuser und führ die Migrationen mit VECTOR_STORE_PROVIDER=pgvector erneut aus.
             pgvector_table_not_found:
               title: Die Tabelle vector_store_chunks fehlt
-              message: Die Erweiterung pgvector ist aktiviert, aber die Chunk-Tabelle wurde nicht gefunden. Prüf den Migrationsstatus und führ die Vektorspeicher-Migration mit VECTOR_STORE_PROVIDER=pgvector erneut aus, damit Sure vector_store_chunks anlegen kann.
+              message: Die Erweiterung pgvector ist aktiviert, aber die Chunk-Tabelle wurde nicht gefunden. Prüf den Migrationsstatus und führ die Vektorspeicher-Migration mit VECTOR_STORE_PROVIDER=pgvector erneut aus, damit Milo vector_store_chunks anlegen kann.
             pgvector_probe_failed:
               title: Die Prüfung des pgvector-Speichers ist fehlgeschlagen
-              message: Sure konnte die pgvector-Chunk-Tabelle nicht abfragen. Prüf die PostgreSQL-Berechtigungen, die Erweiterung vector und die Migration für vector_store_chunks. Der Fehler wurde unter Einstellungen → Debug und in Rails.logger protokolliert.
+              message: Milo konnte die pgvector-Chunk-Tabelle nicht abfragen. Prüf die PostgreSQL-Berechtigungen, die Erweiterung vector und die Migration für vector_store_chunks. Der Fehler wurde unter Einstellungen → Debug und in Rails.logger protokolliert.
             embedding_dimensions_mismatch:
               title: Die Embedding-Dimensionen stimmen nicht überein
-              message: Der Embedding-Endpunkt hat einen Vektor geliefert, dessen Länge nicht zu EMBEDDING_DIMENSIONS passt. Setz EMBEDDING_MODEL und EMBEDDING_DIMENSIONS auf die dokumentierte Vektorgröße des Modells und starte Sure neu, damit die Umgebung übernommen wird. Passe danach die pgvector-Embedding-Spalte bzw. -Tabelle an oder leg sie neu an. Falls vorhandene Daten eine andere Größe verwenden, erstelle die Embeddings der Dokumente neu.
+              message: Der Embedding-Endpunkt hat einen Vektor geliefert, dessen Länge nicht zu EMBEDDING_DIMENSIONS passt. Setz EMBEDDING_MODEL und EMBEDDING_DIMENSIONS auf die dokumentierte Vektorgröße des Modells und starte Milo neu, damit die Umgebung übernommen wird. Passe danach die pgvector-Embedding-Spalte bzw. -Tabelle an oder leg sie neu an. Falls vorhandene Daten eine andere Größe verwenden, erstelle die Embeddings der Dokumente neu.
             embedding_probe_timeout:
               title: Die Live-Prüfung der Embeddings hat das Zeitlimit überschritten
-              message: Der Embedding-Endpunkt hat nicht vor Ablauf von AI_HEALTH_PROBE_TIMEOUT geantwortet. Erhöh dieses Zeitlimit für die Prüfung, wenn der Anbieter langsam ist, und starte Sure neu, damit die Umgebung in jedem Prozess übernommen wird. Wenn auch normale KI-Chat-Aufrufe in ein Zeitlimit laufen, erhöh zusätzlich OPENAI_REQUEST_TIMEOUT.
+              message: Der Embedding-Endpunkt hat nicht vor Ablauf von AI_HEALTH_PROBE_TIMEOUT geantwortet. Erhöh dieses Zeitlimit für die Prüfung, wenn der Anbieter langsam ist, und starte Milo neu, damit die Umgebung in jedem Prozess übernommen wird. Wenn auch normale KI-Chat-Aufrufe in ein Zeitlimit laufen, erhöh zusätzlich OPENAI_REQUEST_TIMEOUT.
             embedding_probe_failed:
               title: Die Live-Prüfung der Embeddings ist fehlgeschlagen
-              message: Sure konnte über den konfigurierten Endpunkt und das Modell kein kurzes Test-Embedding erstellen. Prüf EMBEDDING_URI_BASE, EMBEDDING_MODEL, EMBEDDING_ACCESS_TOKEN und die Logs des Embedding-Anbieters. Der Fehler wurde unter Einstellungen → Debug und in Rails.logger protokolliert.
+              message: Milo konnte über den konfigurierten Endpunkt und das Modell kein kurzes Test-Embedding erstellen. Prüf EMBEDDING_URI_BASE, EMBEDDING_MODEL, EMBEDDING_ACCESS_TOKEN und die Logs des Embedding-Anbieters. Der Fehler wurde unter Einstellungen → Debug und in Rails.logger protokolliert.
             qdrant:
               title: Qdrant wird noch nicht unterstützt
               message: Der Qdrant-Adapter ist als Gerüst angelegt, aber Hochladen und Suchen von Dokumenten schlagen derzeit fehl. Wähl OpenAI oder pgvector für die Dokumentsuche.

@@ -65,7 +65,7 @@ nb:
       cancel_sync: Avbryt synkronisering
       financekit_accounts:
         title: "Apple Wallet"
-        description: "Administrer Apple Wallet-tilkoblinger og synkronisering i Sure-appen for iOS."
+        description: "Administrer Apple Wallet-tilkoblinger og synkronisering i Milo-appen for iOS."
     new:
       import_accounts: Importer kontoer
       method_selector:
@@ -221,7 +221,7 @@ nb:
       warning_transactions_kept: Alle eksisterende transaksjoner og saldoer beholdes
       warning_can_delete: Etter frakoblingen kan du slette kontoen om nødvendig
       confirm_button: Bekreft og koble fra
-      warning_wallet_connection: "Alle kontoene i denne Apple Wallet-tilkoblingen blir koblet fra. Transaksjonene og saldoene deres beholdes. Du kan koble til på nytt via Sure-appen for iOS med et nytt Wallet-oppsett."
+      warning_wallet_connection: "Alle kontoene i denne Apple Wallet-tilkoblingen blir koblet fra. Transaksjonene og saldoene deres beholdes. Du kan koble til på nytt via Milo-appen for iOS med et nytt Wallet-oppsett."
     unlink:
       success: Kontoen er koblet fra. Den er nå en manuell konto.
       not_linked: Kontoen er ikke koblet til en leverandør

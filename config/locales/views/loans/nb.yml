@@ -28,7 +28,7 @@ nb:
       day_count_convention: "Renteberegning"
       day_count_convention_actual_365: "Faktisk/365"
       day_count_convention_actual_actual: "Faktisk/faktisk"
-      day_count_convention_hint: "Hvordan långiveren måler hver periode mot et år. Faktisk/365 beregner etter månedens lengde og er standard for britiske og australske boliglån. 30/360 beregner en flat tolvdel, slik Sure alltid har gjort."
+      day_count_convention_hint: "Hvordan långiveren måler hver periode mot et år. Faktisk/365 beregner etter månedens lengde og er standard for britiske og australske boliglån. 30/360 beregner en flat tolvdel, slik Milo alltid har gjort."
       day_count_convention_thirty_360: "30/360 (en flat tolvdel)"
       down_payment: "Egenkapital"
       insurance_rate: "Forsikringssats"

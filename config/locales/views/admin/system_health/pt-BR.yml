@@ -85,7 +85,7 @@ pt-BR:
           queued: Notificação de teste enfileirada. Atualize os resultados abaixo para verificar o status.
           hosted_only: As notificações push estão disponíveis apenas no modo hospedado.
           ineligible: Apenas um superadministrador ativo pode enviar uma notificação de teste.
-          no_devices: Ative as notificações push no app Sure para iOS nesta conta para enviar um teste.
+          no_devices: Ative as notificações push no app Milo para iOS nesta conta para enviar um teste.
           disabled: O envio de notificações push foi desativado pelo operador.
           not_configured: As credenciais do APNs não estão configuradas.
           cooldown: Aguarde 30 segundos antes de enviar outro teste.
@@ -101,8 +101,8 @@ pt-BR:
           enqueue_failed: Não foi possível enfileirar; verifique o Sidekiq
           expired: Expirou sem um resultado final
       push_notification:
-        title: Notificação de teste do Sure
-        body: Esta é uma notificação push de teste da sua conta Sure.
+        title: Notificação de teste do Milo
+        body: Esta é uma notificação push de teste da sua conta Milo.
       verify_worker_ai:
         queued: Verificação do worker enfileirada. Ela aparecerá abaixo assim que um processo worker a executar, geralmente em poucos segundos.
       optional_services:
@@ -269,37 +269,37 @@ pt-BR:
               message: O endpoint aceitou o parâmetro tools, mas o modelo respondeu com texto em vez de chamar a ferramenta de verificação de saúde. O assistente de IA não consegue ler dados financeiros sem chamadas de ferramentas, então o chat pode responder vazio ou com números inventados. Prefira um modelo cujo provedor documente suporte a chamada de funções.
             llm_probe_failed:
               title: A verificação em tempo real do LLM falhou
-              message: O Sure não conseguiu verificar o endpoint e o modelo configurados. A falha foi registrada em Configurações → Logs de depuração e no Rails.logger.
+              message: O Milo não conseguiu verificar o endpoint e o modelo configurados. A falha foi registrada em Configurações → Logs de depuração e no Rails.logger.
             llm_model_not_available:
               title: O modelo de IA configurado não está disponível
               message: O endpoint respondeu, mas não listou nem disponibilizou o modelo configurado. Escolha um modelo ativo para o provedor selecionado e execute as verificações novamente. Para o Gemini por meio de uma camada de tradução compatível com OpenAI, use um modelo atualmente suportado, como gemini-3.8-flash.
             pdf_text_extraction_failed:
               title: A verificação de extração de texto com PDF sintético falhou
-              message: O Sure não conseguiu concluir o caminho que prioriza texto, que extrai localmente o texto incorporado ao PDF e o envia ao modelo configurado. Nenhum dado de cliente foi enviado. A falha foi registrada em Configurações → Logs de depuração e no Rails.logger.
+              message: O Milo não conseguiu concluir o caminho que prioriza texto, que extrai localmente o texto incorporado ao PDF e o envia ao modelo configurado. Nenhum dado de cliente foi enviado. A falha foi registrada em Configurações → Logs de depuração e no Rails.logger.
             pdf_vision_processing_failed:
               title: A verificação de visão/nativa com PDF sintético falhou
-              message: O Sure não conseguiu concluir o caminho de PDF por imagem ou documento nativo com o modelo configurado. Nenhum dado de cliente foi enviado. A falha foi registrada em Configurações → Logs de depuração e no Rails.logger.
+              message: O Milo não conseguiu concluir o caminho de PDF por imagem ou documento nativo com o modelo configurado. Nenhum dado de cliente foi enviado. A falha foi registrada em Configurações → Logs de depuração e no Rails.logger.
             vector_probe_failed:
               title: A verificação em tempo real da busca de documentos falhou
-              message: O Sure não conseguiu verificar o vector store selecionado e todos os serviços de embedding necessários. A falha foi registrada em Configurações → Logs de depuração e no Rails.logger.
+              message: O Milo não conseguiu verificar o vector store selecionado e todos os serviços de embedding necessários. A falha foi registrada em Configurações → Logs de depuração e no Rails.logger.
             pgvector_extension_not_enabled:
               title: A extensão vector do PostgreSQL não está habilitada
               message: O adaptador pgvector está selecionado, mas o PostgreSQL não habilitou a extensão vector para este banco de dados. Use uma imagem do PostgreSQL que inclua o pgvector, habilite a extensão como proprietário do banco de dados ou superusuário e execute as migrações novamente com VECTOR_STORE_PROVIDER=pgvector.
             pgvector_table_not_found:
               title: A tabela vector_store_chunks está ausente
-              message: A extensão pgvector está habilitada, mas a tabela de chunks não foi encontrada. Verifique o status das migrações e execute novamente a migração do vector store com VECTOR_STORE_PROVIDER=pgvector para que o Sure possa criar a vector_store_chunks.
+              message: A extensão pgvector está habilitada, mas a tabela de chunks não foi encontrada. Verifique o status das migrações e execute novamente a migração do vector store com VECTOR_STORE_PROVIDER=pgvector para que o Milo possa criar a vector_store_chunks.
             pgvector_probe_failed:
               title: A verificação de armazenamento do pgvector falhou
-              message: O Sure não conseguiu consultar a tabela de chunks do pgvector. Verifique as permissões do PostgreSQL, a extensão vector e a migração da vector_store_chunks. A falha foi registrada em Configurações → Logs de depuração e no Rails.logger.
+              message: O Milo não conseguiu consultar a tabela de chunks do pgvector. Verifique as permissões do PostgreSQL, a extensão vector e a migração da vector_store_chunks. A falha foi registrada em Configurações → Logs de depuração e no Rails.logger.
             embedding_dimensions_mismatch:
               title: As dimensões do embedding não correspondem
-              message: O endpoint de embedding retornou um vetor cujo tamanho não corresponde a EMBEDDING_DIMENSIONS. Defina EMBEDDING_MODEL e EMBEDDING_DIMENSIONS com o tamanho de vetor documentado do modelo, reinicie o Sure para que o ambiente seja aplicado e, em seguida, altere ou recrie a coluna/tabela de embeddings do pgvector e gere novamente os embeddings dos documentos se os dados existentes usaram outro tamanho.
+              message: O endpoint de embedding retornou um vetor cujo tamanho não corresponde a EMBEDDING_DIMENSIONS. Defina EMBEDDING_MODEL e EMBEDDING_DIMENSIONS com o tamanho de vetor documentado do modelo, reinicie o Milo para que o ambiente seja aplicado e, em seguida, altere ou recrie a coluna/tabela de embeddings do pgvector e gere novamente os embeddings dos documentos se os dados existentes usaram outro tamanho.
             embedding_probe_timeout:
               title: A verificação em tempo real do embedding excedeu o tempo limite
-              message: O endpoint de embedding não respondeu antes de AI_HEALTH_PROBE_TIMEOUT. Aumente esse tempo limite da verificação de saúde se o provedor for lento e reinicie o Sure para que o ambiente seja aplicado em todos os processos. Se as chamadas normais do chat de IA também excederem o tempo limite, aumente OPENAI_REQUEST_TIMEOUT separadamente.
+              message: O endpoint de embedding não respondeu antes de AI_HEALTH_PROBE_TIMEOUT. Aumente esse tempo limite da verificação de saúde se o provedor for lento e reinicie o Milo para que o ambiente seja aplicado em todos os processos. Se as chamadas normais do chat de IA também excederem o tempo limite, aumente OPENAI_REQUEST_TIMEOUT separadamente.
             embedding_probe_failed:
               title: A verificação em tempo real do embedding falhou
-              message: O Sure não conseguiu criar um embedding de teste curto com o endpoint e o modelo configurados. Verifique EMBEDDING_URI_BASE, EMBEDDING_MODEL, EMBEDDING_ACCESS_TOKEN e os logs do provedor de embeddings. A falha foi registrada em Configurações → Logs de depuração e no Rails.logger.
+              message: O Milo não conseguiu criar um embedding de teste curto com o endpoint e o modelo configurados. Verifique EMBEDDING_URI_BASE, EMBEDDING_MODEL, EMBEDDING_ACCESS_TOKEN e os logs do provedor de embeddings. A falha foi registrada em Configurações → Logs de depuração e no Rails.logger.
             qdrant:
               title: O suporte ao Qdrant ainda não foi implementado
               message: O adaptador do Qdrant existe apenas como estrutura inicial, e as operações de envio e busca de documentos falham no momento. Selecione OpenAI ou pgvector para a busca de documentos.

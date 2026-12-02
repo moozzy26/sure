@@ -43,7 +43,7 @@ pl:
           title: Rozłączyć zewnętrznego asystenta?
         description: Wybierz, jak odpowiada asystent czatu. Wbudowany asystent korzysta
           bezpośrednio ze skonfigurowanego dostawcy LLM. Zewnętrzny deleguje zapytania
-          do zdalnego agenta AI, który może korzystać z narzędzi finansowych Sure
+          do zdalnego agenta AI, który może korzystać z narzędzi finansowych Milo
           przez MCP.
         disconnect_button: Rozłącz
         disconnect_description: Usuń połączenie z zewnętrznym asystentem i przełącz
@@ -229,13 +229,13 @@ pl:
           nadpisuje to pole.'
         openai_request_timeout_label: Limit czasu żądania w sekundach (opcjonalnie)
         timeout_description: Określa, jak długo mogą trwać wywołania modeli zgodnych
-          z OpenAI, zanim Sure zrezygnuje. Zwiększ te wartości, jeśli uruchamiasz
+          z OpenAI, zanim Milo zrezygnuje. Zwiększ te wartości, jeśli uruchamiasz
           lokalny model na wolnym sprzęcie.
         timeout_heading: Limity czasu
         title: OpenAI
         uri_base_label: Bazowy URL API (opcjonalne)
         uri_base_placeholder: https://api.openai.com/v1 (domyślnie)
-        uri_base_local_help: "Dla modelu na własnym komputerze wpisz jego endpoint zgodny z OpenAI, na przykład Ollama pod http://localhost:11434/v1 albo http://ollama:11434/v1, gdy Sure i Ollama działają jako usługi Docker Compose."
+        uri_base_local_help: "Dla modelu na własnym komputerze wpisz jego endpoint zgodny z OpenAI, na przykład Ollama pod http://localhost:11434/v1 albo http://ollama:11434/v1, gdy Milo i Ollama działają jako usługi Docker Compose."
       provider_selection:
         binance_public_hint: za darmo, bez klucza API - tylko kryptowaluty (BTC, ETH
           itd.)
@@ -399,7 +399,7 @@ pl:
         connection_failed: Nie można połączyć z Yahoo Finance
         description: Yahoo Finance zapewnia bezpłatny dostęp do cen akcji, kursów
           walut i danych finansowych bez potrzeby klucza API.
-        rate_limited_message: Nie jest wymagane żadne działanie. Sure wstrzyma dodatkowe
+        rate_limited_message: Nie jest wymagane żadne działanie. Milo wstrzyma dodatkowe
           kontrole stanu na 30 minut. Operacje na cenach i kursach wymiany działają
           niezależnie.
         rate_limited_title: Osiągnięto limit zapytań Yahoo Finance.

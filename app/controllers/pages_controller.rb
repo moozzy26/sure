@@ -40,7 +40,7 @@ class PagesController < ApplicationController
   DASHBOARD_HEIGHT_PRESETS = { "compact" => 208, "auto" => 288, "tall" => 416 }.freeze
   DEFAULT_HEIGHT_PRESET = "auto"
 
-  skip_authentication only: %i[redis_configuration_error privacy terms]
+  skip_authentication only: %i[redis_configuration_error privacy terms open_source]
   before_action :ensure_intro_guest!, only: :intro
 
   def dashboard
@@ -123,6 +123,10 @@ class PagesController < ApplicationController
 
   def redis_configuration_error
     render layout: "blank"
+  end
+
+  def open_source
+    render layout: "auth"
   end
 
   def privacy

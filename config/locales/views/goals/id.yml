@@ -18,7 +18,7 @@ id:
       subtitle: Menabung untuk hal yang penting.
       new_goal: Target baru
       empty_filtered: Tidak ada target yang cocok.
-      pending_pledges_callout: Anda memiliki komitmen tertunda. Sure akan mengonfirmasinya pada sinkronisasi berikutnya.
+      pending_pledges_callout: Anda memiliki komitmen tertunda. Milo akan mengonfirmasinya pada sinkronisasi berikutnya.
       kpi:
         contributed_label: Dikontribusikan · 30 hari terakhir
         velocity_delta_up: "↑ %{percent}%% vs. 30 hari sebelumnya"
@@ -166,7 +166,7 @@ id:
           zero: "Tertunda: %{amount} ke %{account} · berakhir hari ini"
           one: "Tertunda: %{amount} ke %{account} · sisa 1 hari"
           other: "Tertunda: %{amount} ke %{account} · sisa %{count} hari"
-        body_transfer: Otomatis terkonfirmasi saat Sure menemukan setoran yang cocok pada sinkronisasi berikutnya.
+        body_transfer: Otomatis terkonfirmasi saat Milo menemukan setoran yang cocok pada sinkronisasi berikutnya.
         body_manual: Terkonfirmasi pada pengeditan saldo manual berikutnya.
         pledged_at: "Dikomitmenkan %{time_ago} yang lalu"
         extend: Perpanjang 7 hari
@@ -245,7 +245,7 @@ id:
         cta: Tetapkan tanggal target
       empty:
         heading: Belum ada setoran
-        body: Lakukan transfer ke rekening terhubung Anda. Sure akan mendeteksinya pada sinkronisasi berikutnya, atau perbarui saldo rekening manual Anda.
+        body: Lakukan transfer ke rekening terhubung Anda. Milo akan mendeteksinya pada sinkronisasi berikutnya, atau perbarui saldo rekening manual Anda.
     errors:
       not_found: Target ini tidak ditemukan. Mungkin sudah dihapus.
     states:

@@ -12,14 +12,14 @@ id:
       not_authorized: "Pengantar hanya tersedia untuk pengguna tamu."
       welcome: "Selamat datang!"
       coming_soon: Pengalaman pengantar segera hadir
-      description: "Kami sedang membangun alur orientasi yang lebih lengkap untuk mempelajari tujuan, pencapaian, dan kebutuhan harian Anda. Untuk saat ini, buka bilah samping obrolan untuk memulai percakapan dengan Sure dan beri tahu kami posisi Anda dalam perjalanan finansial Anda."
+      description: "Kami sedang membangun alur orientasi yang lebih lengkap untuk mempelajari tujuan, pencapaian, dan kebutuhan harian Anda. Untuk saat ini, buka bilah samping obrolan untuk memulai percakapan dengan Milo dan beri tahu kami posisi Anda dalam perjalanan finansial Anda."
       start_chatting: Mulai mengobrol
     redis_configuration_error:
-      page_title: Konfigurasi Redis Diperlukan - Sure
+      page_title: Konfigurasi Redis Diperlukan - Milo
       heading: Konfigurasi Redis Diperlukan
-      subheading: Instalasi Sure self-hosted Anda memerlukan Redis yang dikonfigurasi dengan benar.
+      subheading: Instalasi Milo self-hosted Anda memerlukan Redis yang dikonfigurasi dengan benar.
       why_required_title: Mengapa Redis diperlukan?
-      why_required_body: Sure menggunakan Redis untuk menjalankan tugas latar belakang Sidekiq seperti menyinkronkan data rekening, memproses impor, dan operasi latar belakang lainnya yang menjaga data keuangan Anda tetap mutakhir.
+      why_required_body: Milo menggunakan Redis untuk menjalankan tugas latar belakang Sidekiq seperti menyinkronkan data rekening, memproses impor, dan operasi latar belakang lainnya yang menjaga data keuangan Anda tetap mutakhir.
       view_setup_guide: Lihat Panduan Penyiapan
       setup_guide_hint: Ikuti panduan penyiapan Docker lengkap kami untuk mengonfigurasi Redis
       refresh_hint: "Setelah Anda mengonfigurasi Redis, muat ulang halaman ini untuk melanjutkan."

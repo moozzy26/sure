@@ -25,7 +25,7 @@ nb:
           queued: Testvarselet er lagt i kø. Oppdater resultatene nedenfor for å se statusen.
           hosted_only: Push-varsler er bare tilgjengelige i hostet modus.
           ineligible: Bare en aktiv superadministrator kan sende et testvarsel.
-          no_devices: Slå på push-varsler i Sure-appen for iOS for denne kontoen for å sende en test.
+          no_devices: Slå på push-varsler i Milo-appen for iOS for denne kontoen for å sende en test.
           disabled: Levering av push-varsler er deaktivert av operatøren.
           not_configured: APNs-legitimasjon er ikke konfigurert.
           cooldown: Vent 30 sekunder før du sender en ny test.
@@ -42,8 +42,8 @@ nb:
           expired: Utløpt uten endelig resultat
         results_label: "Testresultater"
       push_notification:
-        title: Testvarsel fra Sure
-        body: Dette er et test-push-varsel for Sure-kontoen din.
+        title: Testvarsel fra Milo
+        body: Dette er et test-push-varsel for Milo-kontoen din.
       verify_worker_ai:
         queued: Worker-sjekken er lagt i kø. Den vises nedenfor når en worker-prosess plukker den opp, vanligvis innen noen få sekunder.
       show:
@@ -96,37 +96,37 @@ nb:
               message: Endepunktet godtok tools-parameteren, men modellen svarte med tekst i stedet for å kalle helsesjekkverktøyet. AI-assistenten kan ikke lese økonomiske data uten verktøykall, så chatten kan svare med ingenting eller med oppdiktede tall. Velg helst en modell der leverandøren dokumenterer støtte for funksjonskall.
             llm_probe_failed:
               title: Sanntidssjekken av LLM mislyktes
-              message: Sure kunne ikke bekrefte både det konfigurerte endepunktet og modellen. Feilen ble registrert i Innstillinger → Feilsøking og Rails.logger.
+              message: Milo kunne ikke bekrefte både det konfigurerte endepunktet og modellen. Feilen ble registrert i Innstillinger → Feilsøking og Rails.logger.
             llm_model_not_available:
               title: Den konfigurerte AI-modellen er ikke tilgjengelig
               message: "Endepunktet svarte, men listet ikke opp eller leverte den konfigurerte modellen. Velg en aktiv modell for den valgte leverandøren, og kjør sjekkene på nytt. For Gemini via et OpenAI-kompatibelt oversettelseslag bruker du en modell som støttes i dag, for eksempel gemini-3.8-flash."
             pdf_text_extraction_failed:
               title: Sjekken av tekstuttrekk fra syntetisk PDF mislyktes
-              message: Sure kunne ikke fullføre tekstbanen, som trekker ut innebygd PDF-tekst lokalt og sender den til den konfigurerte modellen. Ingen kundedata ble sendt. Feilen ble registrert i Innstillinger → Feilsøking og Rails.logger.
+              message: Milo kunne ikke fullføre tekstbanen, som trekker ut innebygd PDF-tekst lokalt og sender den til den konfigurerte modellen. Ingen kundedata ble sendt. Feilen ble registrert i Innstillinger → Feilsøking og Rails.logger.
             pdf_vision_processing_failed:
               title: Sjekken av syntetisk PDF med bilde-/native behandling mislyktes
-              message: Sure kunne ikke fullføre PDF-banen for bilde eller native dokument gjennom den konfigurerte modellen. Ingen kundedata ble sendt. Feilen ble registrert i Innstillinger → Feilsøking og Rails.logger.
+              message: Milo kunne ikke fullføre PDF-banen for bilde eller native dokument gjennom den konfigurerte modellen. Ingen kundedata ble sendt. Feilen ble registrert i Innstillinger → Feilsøking og Rails.logger.
             vector_probe_failed:
               title: Sanntidssjekken av dokumentsøk mislyktes
-              message: Sure kunne ikke bekrefte det valgte vektorlageret og alle nødvendige embedding-tjenester. Feilen ble registrert i Innstillinger → Feilsøking og Rails.logger.
+              message: Milo kunne ikke bekrefte det valgte vektorlageret og alle nødvendige embedding-tjenester. Feilen ble registrert i Innstillinger → Feilsøking og Rails.logger.
             pgvector_extension_not_enabled:
               title: Vektorutvidelsen i PostgreSQL er ikke aktivert
               message: pgvector-adapteren er valgt, men PostgreSQL har ikke aktivert vector-utvidelsen for denne databasen. Bruk et PostgreSQL-image som inkluderer pgvector, aktiver deretter utvidelsen som databaseeier eller superbruker, og kjør migreringene på nytt med VECTOR_STORE_PROVIDER=pgvector.
             pgvector_table_not_found:
               title: Tabellen vector_store_chunks mangler
-              message: pgvector-utvidelsen er aktivert, men chunks-tabellen ble ikke funnet. Sjekk migreringsstatusen, og kjør deretter vektorlager-migreringen på nytt med VECTOR_STORE_PROVIDER=pgvector slik at Sure kan opprette vector_store_chunks.
+              message: pgvector-utvidelsen er aktivert, men chunks-tabellen ble ikke funnet. Sjekk migreringsstatusen, og kjør deretter vektorlager-migreringen på nytt med VECTOR_STORE_PROVIDER=pgvector slik at Milo kan opprette vector_store_chunks.
             pgvector_probe_failed:
               title: Lagringssjekken for pgvector mislyktes
-              message: Sure kunne ikke gjøre spørringer mot chunks-tabellen i pgvector. Sjekk tillatelsene i PostgreSQL, vector-utvidelsen og migreringen for vector_store_chunks. Feilen ble registrert i Innstillinger → Feilsøking og Rails.logger.
+              message: Milo kunne ikke gjøre spørringer mot chunks-tabellen i pgvector. Sjekk tillatelsene i PostgreSQL, vector-utvidelsen og migreringen for vector_store_chunks. Feilen ble registrert i Innstillinger → Feilsøking og Rails.logger.
             embedding_dimensions_mismatch:
               title: Embedding-dimensjonene samsvarer ikke
-              message: Embedding-endepunktet returnerte en vektor med en lengde som ikke samsvarer med EMBEDDING_DIMENSIONS. Sett EMBEDDING_MODEL og EMBEDDING_DIMENSIONS til modellens dokumenterte vektorstørrelse, start Sure på nytt slik at miljøet blir gjeldende, og endre eller gjenopprett deretter embedding-kolonnen/-tabellen i pgvector og lag nye embeddinger av dokumentene hvis eksisterende data brukte en annen størrelse.
+              message: Embedding-endepunktet returnerte en vektor med en lengde som ikke samsvarer med EMBEDDING_DIMENSIONS. Sett EMBEDDING_MODEL og EMBEDDING_DIMENSIONS til modellens dokumenterte vektorstørrelse, start Milo på nytt slik at miljøet blir gjeldende, og endre eller gjenopprett deretter embedding-kolonnen/-tabellen i pgvector og lag nye embeddinger av dokumentene hvis eksisterende data brukte en annen størrelse.
             embedding_probe_timeout:
               title: Sanntidssjekken av embedding fikk tidsavbrudd
-              message: Embedding-endepunktet svarte ikke innen AI_HEALTH_PROBE_TIMEOUT. Øk denne tidsgrensen for helsesjekken hvis leverandøren er treg, og start deretter Sure på nytt slik at miljøet blir gjeldende i alle prosesser. Hvis vanlige AI-chatkall også får tidsavbrudd, øker du OPENAI_REQUEST_TIMEOUT separat.
+              message: Embedding-endepunktet svarte ikke innen AI_HEALTH_PROBE_TIMEOUT. Øk denne tidsgrensen for helsesjekken hvis leverandøren er treg, og start deretter Milo på nytt slik at miljøet blir gjeldende i alle prosesser. Hvis vanlige AI-chatkall også får tidsavbrudd, øker du OPENAI_REQUEST_TIMEOUT separat.
             embedding_probe_failed:
               title: Sanntidssjekken av embedding mislyktes
-              message: Sure kunne ikke lage en kort test-embedding gjennom det konfigurerte endepunktet og modellen. Sjekk EMBEDDING_URI_BASE, EMBEDDING_MODEL, EMBEDDING_ACCESS_TOKEN og loggene til embedding-leverandøren. Feilen ble registrert i Innstillinger → Feilsøking og Rails.logger.
+              message: Milo kunne ikke lage en kort test-embedding gjennom det konfigurerte endepunktet og modellen. Sjekk EMBEDDING_URI_BASE, EMBEDDING_MODEL, EMBEDDING_ACCESS_TOKEN og loggene til embedding-leverandøren. Feilen ble registrert i Innstillinger → Feilsøking og Rails.logger.
             qdrant:
               title: Støtte for Qdrant er ikke implementert ennå
               message: Qdrant-adapteren finnes bare som et skjelett, og opplasting og søk i dokumenter mislykkes foreløpig. Velg OpenAI eller pgvector for dokumentsøk.

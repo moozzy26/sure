@@ -78,7 +78,7 @@ nl:
       new:
         title: "API-sleutel aanmaken"
         create_new_api_key: "Nieuwe API-sleutel aanmaken"
-        subtitle: "Genereer een nieuwe API-sleutel om programmatisch toegang te krijgen tot uw Sure-gegevens."
+        subtitle: "Genereer een nieuwe API-sleutel om programmatisch toegang te krijgen tot uw Milo-gegevens."
         description: "Configureer uw nieuwe API-sleutel met een beschrijvende naam en passende rechten."
         name_label: "Naam van API-sleutel"
         name_placeholder: "bijv. Productie App, Analytics Dashboard"

@@ -39,7 +39,7 @@ fr:
       warning_no_sync: Le compte ne se synchronisera plus automatiquement avec votre fournisseur
       warning_title: Ce que cela signifie
       warning_transactions_kept: Toutes les transactions et soldes existants seront conservés
-      warning_wallet_connection: Tous les comptes de cette connexion Apple Wallet seront dissociés. Leurs transactions et soldes seront conservés. Vous pourrez vous reconnecter depuis l'app iOS Sure en configurant à nouveau Wallet.
+      warning_wallet_connection: Tous les comptes de cette connexion Apple Wallet seront dissociés. Leurs transactions et soldes seront conservés. Vous pourrez vous reconnecter depuis l'app iOS Milo en configurant à nouveau Wallet.
     create:
       success: Compte %{type} créé
     logo_caption:
@@ -109,7 +109,7 @@ fr:
       accounts: Comptes
       cancel_sync: Annuler la synchronisation
       financekit_accounts:
-        description: Gérez les connexions Apple Wallet et leur synchronisation dans l'app iOS Sure.
+        description: Gérez les connexions Apple Wallet et leur synchronisation dans l'app iOS Milo.
         title: Apple Wallet
       manual_accounts:
         other_accounts: Autres comptes

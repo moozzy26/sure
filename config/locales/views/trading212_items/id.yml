@@ -20,7 +20,7 @@ id:
       setup_accounts: Atur rekening
       delete: Hapus
       accounts_need_setup: Rekening perlu pengaturan
-      accounts_need_setup_description: Rekening Trading 212 Anda perlu ditautkan ke rekening Sure.
+      accounts_need_setup_description: Rekening Trading 212 Anda perlu ditautkan ke rekening Milo.
       no_accounts_discovered: Belum ada rekening Trading 212 yang ditemukan.
       no_accounts_discovered_description: Jalankan sinkronisasi setelah menyimpan kunci API Anda untuk menemukan rekening Anda.
     setup_accounts:
@@ -36,7 +36,7 @@ id:
       status:
         fetching_accounts: Mengambil rekening dari Trading 212...
         no_accounts_found_title: Tidak ada rekening ditemukan.
-        no_accounts_found_description: Sure tidak dapat menemukan rekening Trading 212. Periksa apakah kunci API Anda valid.
+        no_accounts_found_description: Milo tidak dapat menemukan rekening Trading 212. Periksa apakah kunci API Anda valid.
       available_accounts:
         title: Rekening tersedia
         account_type_investment: Investasi

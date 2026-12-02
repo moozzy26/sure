@@ -53,7 +53,7 @@ id:
       new:
         title: "Buat Kunci API"
         create_new_api_key: "Buat Kunci API Baru"
-        subtitle: "Buat kunci API baru untuk mengakses data Sure Anda secara terprogram."
+        subtitle: "Buat kunci API baru untuk mengakses data Milo Anda secara terprogram."
         description: "Konfigurasikan kunci API baru Anda dengan nama deskriptif dan izin yang sesuai."
         name_label: "Nama Kunci API"
         name_placeholder: "mis. Aplikasi Anggaran Saya, Pelacak Portofolio"

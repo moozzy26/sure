@@ -140,7 +140,7 @@ fr:
         l'ajouter manuellement."
       select_subtype: Sélectionnez le sous-type
       select_type: Sélectionnez le type
-      skip_notice: 'Les comptes ignorés sont mémorisés : Sure arrête de les importer jusqu''à ce que vous les liiez à un compte.'
+      skip_notice: 'Les comptes ignorés sont mémorisés : Milo arrête de les importer jusqu''à ce que vous les liiez à un compte.'
       subtype_labels:
         depository: 'Sous-type de compte :'
         investment: 'Type d''investissement :'

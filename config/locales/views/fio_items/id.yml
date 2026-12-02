@@ -50,7 +50,7 @@ id:
       one_account_notice: Satu token menjangkau satu rekening Fio, jadi tambahkan koneksi untuk setiap rekening yang ingin Anda lacak. Token dapat digunakan sekali setiap 30 detik; sinkronisasi yang datang lebih cepat akan diambil oleh sinkronisasi berikutnya.
       connected_account: Rekening terhubung
       no_account_yet: Belum ada rekening — sinkronisasi pertama menemukan rekening yang dijangkau token ini.
-      account_needs_setup: Belum ditautkan ke rekening Sure.
+      account_needs_setup: Belum ditautkan ke rekening Milo.
       requires_update: Token baru diperlukan
       requires_update_notice: Fio menolak token ini. Token berlaku hingga 180 hari kecuali diperpanjang otomatis pada setiap login perbankan, jadi buat token hanya-baca baru di Settings → API lalu tempelkan di bawah ini.
       last_synced: Disinkronkan %{timestamp} lalu
@@ -70,10 +70,10 @@ id:
       unlink_failed: Tidak dapat memutuskan koneksi Fio banka
     select_accounts:
       title: Tautkan rekening Fio Anda
-      description: Token ini menjangkau satu rekening. Pilih bagaimana rekening ini harus dilacak di Sure.
+      description: Token ini menjangkau satu rekening. Pilih bagaimana rekening ini harus dilacak di Milo.
       account_type_label: Jenis rekening
       awaiting_first_sync: Fio belum melaporkan rekening untuk token ini. Jalankan sinkronisasi lalu kembali lagi.
-      already_linked: Rekening koneksi ini sudah ditautkan ke rekening Sure.
+      already_linked: Rekening koneksi ini sudah ditautkan ke rekening Milo.
       sync_now: Sinkronkan sekarang
       no_credentials_configured: Konfigurasikan Fio banka di pengaturan penyedia terlebih dahulu.
       cancel: Batal
@@ -88,7 +88,7 @@ id:
       title: "Tautkan rekening Fio ke %{account_name}"
       description: Hubungkan rekening yang dijangkau token ini ke rekening yang Anda pilih.
       awaiting_first_sync: Fio belum melaporkan rekening untuk token ini. Jalankan sinkronisasi lalu kembali lagi.
-      already_linked: Rekening koneksi ini sudah ditautkan ke rekening Sure.
+      already_linked: Rekening koneksi ini sudah ditautkan ke rekening Milo.
       sync_now: Sinkronkan sekarang
       no_credentials_configured: Konfigurasikan Fio banka di pengaturan penyedia terlebih dahulu.
       account_already_linked: Rekening ini sudah ditautkan ke penyedia lain.
@@ -102,7 +102,7 @@ id:
       unsupported_account_type: Fio hanya dapat menyinkronkan rekening kas dan pinjaman.
     setup_accounts:
       title: Tautkan rekening Fio Anda
-      subtitle: Pilih bagaimana rekening yang dijangkau token ini harus tampil di Sure.
+      subtitle: Pilih bagaimana rekening yang dijangkau token ini harus tampil di Milo.
       choose_account_type: Pilih jenis rekening
       choose_account_type_description: Lewati jika Anda tidak ingin melacak rekening ini.
       account_type_label: Jenis rekening
@@ -121,7 +121,7 @@ id:
       skipped: Rekening Fio dilewati.
       no_account: Tidak ada rekening Fio yang perlu diatur.
       unsupported_account_type: Fio tidak mendukung jenis rekening tersebut.
-      creation_failed: Tidak dapat membuat rekening Sure.
+      creation_failed: Tidak dapat membuat rekening Milo.
     fio_item:
       deletion_in_progress: Penghapusan sedang berlangsung
       syncing: Menyinkronkan
@@ -134,7 +134,7 @@ id:
       requires_update_description: Fio menolak token untuk koneksi ini. Buat token hanya-baca baru di Settings → API pada internet banking.
       update_token: Perbarui token
       setup_needed: Pengaturan rekening diperlukan
-      setup_description: Rekening yang dijangkau token ini belum ditautkan ke rekening Sure.
+      setup_description: Rekening yang dijangkau token ini belum ditautkan ke rekening Milo.
       setup_action: Atur rekening
       no_accounts_title: Belum ada rekening diimpor
       no_accounts_description: Fio hanya melaporkan rekening dalam laporan, sehingga rekening muncul setelah sinkronisasi pertama berhasil.

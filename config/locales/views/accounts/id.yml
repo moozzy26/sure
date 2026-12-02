@@ -57,7 +57,7 @@ id:
       accounts: Rekening
       financekit_accounts:
         title: Apple Wallet
-        description: Kelola koneksi dan sinkronisasi Apple Wallet di aplikasi iOS Sure.
+        description: Kelola koneksi dan sinkronisasi Apple Wallet di aplikasi iOS Milo.
       cancel_sync: Batalkan sinkronisasi
       manual_accounts:
         other_accounts: Rekening lainnya
@@ -201,7 +201,7 @@ id:
       title: Putuskan tautan rekening dari penyedia?
       description_html: "Anda akan memutuskan tautan <strong>%{account_name}</strong> dari <strong>%{provider_name}</strong>. Tindakan ini akan mengubahnya menjadi rekening manual."
       warning_title: Artinya bagi rekening Anda
-      warning_wallet_connection: Semua rekening dalam koneksi Apple Wallet ini akan diputuskan tautannya. Transaksi dan saldonya akan tetap disimpan. Anda dapat menghubungkannya kembali melalui aplikasi iOS Sure dengan penyiapan Wallet baru.
+      warning_wallet_connection: Semua rekening dalam koneksi Apple Wallet ini akan diputuskan tautannya. Transaksi dan saldonya akan tetap disimpan. Anda dapat menghubungkannya kembali melalui aplikasi iOS Milo dengan penyiapan Wallet baru.
       warning_no_sync: Rekening tidak akan lagi disinkronkan secara otomatis dengan penyedia Anda
       warning_manual_updates: Anda perlu menambahkan transaksi dan memperbarui saldo secara manual
       warning_transactions_kept: Semua transaksi dan saldo yang ada akan tetap disimpan

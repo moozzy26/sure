@@ -16,7 +16,7 @@ nb:
       forgot_password: Glemt passordet ditt?
       password: Passord
       submit: Logg inn
-      title: Sure
+      title: Milo
       password_placeholder: Angi passordet ditt
       openid_connect: Logg inn med OpenID Connect
       oidc: Logg inn med OpenID Connect

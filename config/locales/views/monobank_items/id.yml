@@ -100,7 +100,7 @@ id:
       no_account_selected: Pilih rekening Monobank untuk ditautkan.
     setup_accounts:
       title: Tautkan Rekening Monobank
-      subtitle: Pilih bagaimana setiap kartu atau jar Monobank harus tampil di Sure.
+      subtitle: Pilih bagaimana setiap kartu atau jar Monobank harus tampil di Milo.
       no_credentials: Konfigurasikan kredensial Monobank terlebih dahulu.
       api_error: Tidak dapat menyegarkan rekening dari Monobank, sehingga rekening yang disimpan pada sinkronisasi terakhir yang ditampilkan.
       no_accounts_to_setup: Tidak ada rekening untuk diatur

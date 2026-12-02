@@ -106,8 +106,8 @@ id:
         save_credentials: Simpan kredensial
         step_1_html: "Buat aplikasi di %{link} lalu salin ID klien dan rahasianya."
         step_2_html: "Tambahkan %{callback_url} ke Allowed redirect URIs aplikasi."
-        step_3: Simpan kredensial di bawah ini, lalu hubungkan bank. Sure mengimpor riwayat lengkap dalam beberapa menit setelah Anda menyetujui akses.
-        step_4: Bank di Inggris Raya meminta Anda menghubungkan ulang setiap 90 hari; Sure menampilkan tombol Hubungkan ulang sebelum akses kedaluwarsa.
+        step_3: Simpan kredensial di bawah ini, lalu hubungkan bank. Milo mengimpor riwayat lengkap dalam beberapa menit setelah Anda menyetujui akses.
+        step_4: Bank di Inggris Raya meminta Anda menghubungkan ulang setiap 90 hari; Milo menampilkan tombol Hubungkan ulang sebelum akses kedaluwarsa.
         sync: Sinkronkan
         syncing: Menyinkronkan...
         update_credentials: Perbarui kredensial

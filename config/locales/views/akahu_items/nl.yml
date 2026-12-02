@@ -89,7 +89,7 @@ nl:
       akahu_account_already_linked: "Dit Akahu-account is al gekoppeld."
     setup_accounts:
       title: "Akahu-accounts instellen"
-      subtitle: "Kies hoe elk Akahu-account in Sure moet verschijnen."
+      subtitle: "Kies hoe elk Akahu-account in Milo moet verschijnen."
       no_credentials: "Configureer eerst de Akahu-inloggegevens."
       api_error: "Kan Akahu-accounts niet ophalen."
       fetch_failed: "Kan accounts niet ophalen"

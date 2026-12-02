@@ -13,7 +13,7 @@ id:
       day_count_convention_hint: Cara pemberi pinjaman mengukur setiap periode terhadap
         satu tahun. Aktual/365 mengenakan bunga berdasarkan jumlah hari dalam sebulan
         dan merupakan standar hipotek di Inggris Raya dan Australia. 30/360 mengenakan
-        bunga satu per dua belas tetap, basis yang selalu digunakan Sure.
+        bunga satu per dua belas tetap, basis yang selalu digunakan Milo.
       day_count_convention_thirty_360: 30/360 (satu per dua belas tetap)
       rate_type: Jenis suku bunga
       term_months: Jangka waktu (bulan)

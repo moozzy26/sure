@@ -8,7 +8,7 @@ es:
   sharesight_accounts:
     settings_fields:
       title: Efectivo y dividendos de Sharesight
-      description: Elige dónde están el efectivo y los dividendos de esta cartera, para que Sure no los cuente dos veces.
+      description: Elige dónde están el efectivo y los dividendos de esta cartera, para que Milo no los cuente dos veces.
       cash_mode: Efectivo
       cash_modes:
         broker: En el bróker
@@ -65,7 +65,7 @@ es:
       setup_accounts: Configurar carteras
       delete: Eliminar
       accounts_need_setup: Hay carteras pendientes de configurar
-      accounts_need_setup_description: Tienes que vincular tus carteras de Sharesight a cuentas de Sure.
+      accounts_need_setup_description: Tienes que vincular tus carteras de Sharesight a cuentas de Milo.
       no_accounts_discovered: Aún no se ha encontrado ninguna cartera de Sharesight.
       no_accounts_discovered_description: Sincroniza después de guardar tu cliente de API para encontrar tus carteras.
     setup_accounts:
@@ -81,7 +81,7 @@ es:
       status:
         fetching_accounts: Obteniendo carteras de Sharesight...
         no_accounts_found_title: No se ha encontrado ninguna cartera.
-        no_accounts_found_description: Sure no ha encontrado ninguna cartera de Sharesight. Comprueba que tu cliente de API es válido.
+        no_accounts_found_description: Milo no ha encontrado ninguna cartera de Sharesight. Comprueba que tu cliente de API es válido.
       available_accounts:
         title: Carteras disponibles
         account_type_investment: Inversión

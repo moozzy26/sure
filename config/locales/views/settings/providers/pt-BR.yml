@@ -8,7 +8,7 @@ pt-BR:
       not_authorized: Não autorizado
       bank_sync:
         page_title: Sincronização bancária
-        lede: Conecte contas externas para que transações, saldos e posições cheguem ao Sure automaticamente.
+        lede: Conecte contas externas para que transações, saldos e posições cheguem ao Milo automaticamente.
       status:
         ok: Conectado
         warn: Ação necessária
@@ -17,8 +17,8 @@ pt-BR:
       maturity:
         beta: Beta
         alpha: Alfa
-      drawer_trust_statement: Acesso somente leitura. O Sure nunca pode movimentar dinheiro, e suas credenciais são armazenadas com criptografia.
-      drawer_trust_statement_encryption_unconfigured: Acesso somente leitura. O Sure nunca pode movimentar dinheiro. Configure chaves de criptografia explícitas antes de armazenar credenciais de provedores em produção.
+      drawer_trust_statement: Acesso somente leitura. O Milo nunca pode movimentar dinheiro, e suas credenciais são armazenadas com criptografia.
+      drawer_trust_statement_encryption_unconfigured: Acesso somente leitura. O Milo nunca pode movimentar dinheiro. Configure chaves de criptografia explícitas antes de armazenar credenciais de provedores em produção.
       provider_setup_encryption_warning:
         title: Chaves de criptografia ausentes
         message: Esta instalação auto-hospedada não configurou chaves de criptografia explícitas do Active Record. Configure primary_key, deterministic_key e key_derivation_salt antes de salvar credenciais de provedores em produção.
@@ -29,7 +29,7 @@ pt-BR:
       financekit:
         app_store: App Store
         coming_soon: Em breve!
-        description: Gerencie as conexões com a Apple Wallet no app do Sure para iOS. Os dados da Wallet são sincronizados enquanto o app está aberto; a sincronização em segundo plano ainda não está disponível.
+        description: Gerencie as conexões com a Apple Wallet no app do Milo para iOS. Os dados da Wallet são sincronizados enquanto o app está aberto; a sincronização em segundo plano ainda não está disponível.
         summary: Sincronização da Wallet
         accounts: Contas vinculadas
         linked_accounts:
@@ -37,8 +37,8 @@ pt-BR:
           other: "%{count} contas vinculadas"
         status:
           active: Sincronização ativa
-          repair_required: Reparo necessário — abra o app do Sure para iOS
-        last_accepted_at: Último recebimento pelo Sure
+          repair_required: Reparo necessário — abra o app do Milo para iOS
+        last_accepted_at: Último recebimento pelo Milo
         last_imported_at: Última importação para a sua família
         not_yet: Ainda não
       groups:
@@ -67,7 +67,7 @@ pt-BR:
       sync_provider_in_progress: Sincronização iniciada.
       recently_synced: Sincronizado recentemente. Tente novamente em instantes.
       taglines:
-        financekit: Sincronize (algumas) contas do FinanceKit pelo app do Sure para iOS.
+        financekit: Sincronize (algumas) contas do FinanceKit pelo app do Milo para iOS.
         akahu: Sincronize instituições financeiras da Nova Zelândia via Akahu.
         simplefin: Conecte contas bancárias dos EUA pelo protocolo aberto SimpleFIN.
         lunchflow: Conecte mais de 20 mil bancos de mais de 40 países (Reino Unido, UE, EUA e mais!)
@@ -133,7 +133,7 @@ pt-BR:
         step2: Crie uma nova chave de API apenas com a permissão "Enable Reading"
         step3: Cole sua chave de API e o segredo abaixo
         no_withdraw_title: Somente chave de leitura
-        no_withdraw_body: Não ative permissões de saque ao criar sua chave de API da Binance. O Sure só precisa de acesso de leitura.
+        no_withdraw_body: Não ative permissões de saque ao criar sua chave de API da Binance. O Milo só precisa de acesso de leitura.
         ip_hint_title: Lista de IPs permitidos obrigatória
         ip_hint_body: "Adicione o IP de saída do servidor do aplicativo à lista de IPs permitidos da chave de API da Binance:"
         ip_hint_contact_admin: Entre em contato com o administrador para obter o endereço IP de saída do servidor do aplicativo.
@@ -154,7 +154,7 @@ pt-BR:
         step2: Crie uma chave de API apenas com as permissões Query Funds e Query Closed Orders & Trades.
         step3: Cole a chave de API e a chave privada abaixo.
         read_only_title: Apenas sincronização somente leitura da corretora
-        read_only_body: Não conceda permissões de negociação, cancelamento, saque, exportação, ledger, Earn, staking ou transferência. O Sure importa apenas saldos, posições e execuções de negociações à vista.
+        read_only_body: Não conceda permissões de negociação, cancelamento, saque, exportação, ledger, Earn, staking ou transferência. O Milo importa apenas saldos, posições e execuções de negociações à vista.
         default_connection_name: Kraken
         add_connection: Adicionar conexão Kraken
         update_connection: Atualizar conexão
@@ -176,7 +176,7 @@ pt-BR:
         step2: Crie uma chave de API com acesso somente leitura a saldos e histórico.
         step3: Cole a chave de API e o segredo abaixo.
         read_only_title: Apenas sincronização somente leitura da corretora
-        read_only_body: Não conceda permissões de envio, saque, negociação ou transferência. O Sure importa apenas saldos, valores em AUD, transferências, depósitos, saques e o histórico de ordens concluídas.
+        read_only_body: Não conceda permissões de envio, saque, negociação ou transferência. O Milo importa apenas saldos, valores em AUD, transferências, depósitos, saques e o histórico de ordens concluídas.
         default_connection_name: CoinSpot
         add_connection: Adicionar conexão CoinSpot
         update_connection: Atualizar conexão
@@ -203,7 +203,7 @@ pt-BR:
         etherscan_hint: As leituras do Ethereum funcionam sem chave. Adicionar uma chave do Etherscan apenas aumenta o limite de requisições para o Ethereum.
         keep_etherscan_api_key: Deixe em branco para manter a chave atual
         manage_wallets: Gerenciar carteiras
-        keyless_body: O Sure apenas lê dados públicos da blockchain. Nenhuma chave, frase-semente ou assinatura é usada, e nada pode ser gasto.
+        keyless_body: O Milo apenas lê dados públicos da blockchain. Nenhuma chave, frase-semente ou assinatura é usada, e nada pode ser gasto.
         keyless_title: Somente leitura, sem chaves
         save: Salvar
         sync_start_date_hint: Transferências anteriores a esta data são ignoradas. Deixe em branco para importar tudo o que o explorador informar.
@@ -293,7 +293,7 @@ pt-BR:
         steps:
           step_1: No IBKR Client Portal, acesse "Performance & Reports" > "Flex Queries".
           step_2: Clique no ícone "+" na seção "Activity Flex Query" para criar uma nova consulta.
-          step_3: Dê um nome à consulta (por exemplo, "Sure Sync"), depois revise os detalhes da Flex Query abaixo e ative as seções, campos e opções de configuração listados.
+          step_3: Dê um nome à consulta (por exemplo, "Milo Sync"), depois revise os detalhes da Flex Query abaixo e ative as seções, campos e opções de configuração listados.
           step_4: Salve a consulta, anote o "Query ID" e use o ícone de engrenagem na seção "Flex Web Service Configuration" para gerar um token de acesso.
           step_5: Cole o Query ID e o token abaixo, salve a configuração e depois vá para Contas para vincular as contas IBKR encontradas.
         flex_query_details:
@@ -329,7 +329,7 @@ pt-BR:
           date_time_separator: "Date/Time Separator: ; (ponto e vírgula)"
           profit_and_loss: "Profit and Loss: Default"
           all_other_options: "Todas as outras opções de configuração: \"No\""
-        report_window_note: Os relatórios Flex do IBKR são limitados à janela de consulta configurada no IBKR. O Sure importará todas as posições atuais e até os últimos 365 dias de movimentações deste relatório.
+        report_window_note: Os relatórios Flex do IBKR são limitados à janela de consulta configurada no IBKR. O Milo importará todas as posições atuais e até os últimos 365 dias de movimentações deste relatório.
         sync: Sincronizar
         query_id_label: Query ID
         query_id_placeholder_new: Insira o Query ID da sua Flex Query do IBKR
@@ -359,10 +359,10 @@ pt-BR:
         complete_login: Continuar
         authenticator_code_label: Código do autenticador (se solicitado)
         authenticator_code_placeholder: Código de 6 dígitos
-        push_login_notice: Aprove agora o login no app da Trade Republic. O Sure verifica automaticamente em segundo plano. Você também pode verificar o status manualmente.
+        push_login_notice: Aprove agora o login no app da Trade Republic. O Milo verifica automaticamente em segundo plano. Você também pode verificar o status manualmente.
         check_login_status: Verificar status agora
         authenticator_code_notice: Insira o código do seu app autenticador.
-        approval_pending: Login iniciado. Aprove-o no app da Trade Republic; o Sure está verificando automaticamente.
+        approval_pending: Login iniciado. Aprove-o no app da Trade Republic; o Milo está verificando automaticamente.
         awaiting_confirmation: Aprovação pendente no app da Trade Republic.
         awaiting_authenticator_code: Código do autenticador obrigatório.
         login_expired: A solicitação de aprovação expirou.
@@ -370,14 +370,14 @@ pt-BR:
         connection_success:
           title: Trade Republic conectada com sucesso
           message: Sua conexão com a Trade Republic está pronta.
-          description: O Sure está sincronizando seus dados da Trade Republic em segundo plano.
+          description: O Milo está sincronizando seus dados da Trade Republic em segundo plano.
           close: Concluído
         qr_login: Entrar com QR code
         qr_cancel: Cancelar login por QR code
         qr_back_to_credentials: Voltar para número de telefone e PIN ou senha
         qr_loading: Preparando o QR code…
         qr_instruction: Escaneie o QR code com a câmera do celular e aprove o login no app da Trade Republic.
-        qr_success: Login aprovado. O Sure está atualizando a página do provedor.
+        qr_success: Login aprovado. O Milo está atualizando a página do provedor.
         qr_error: Não foi possível iniciar o login por QR code. Tente novamente.
         requires_update: Faça login novamente para retomar a sincronização.
         session_expires_in: O login expira em %{time} (%{at}).
@@ -403,7 +403,7 @@ pt-BR:
         steps:
           step_1: Peça ao suporte da Sharesight para ativar o acesso à API. Ele está disponível nos planos pagos.
           step_2: Nas configurações da sua conta da Sharesight, abra a página da API e copie o Client ID e o Client secret.
-          step_3: Cole os dois abaixo e salve. Em seguida, o Sure encontra suas carteiras para que você possa vinculá-las.
+          step_3: Cole os dois abaixo e salve. Em seguida, o Milo encontra suas carteiras para que você possa vinculá-las.
         client_id_label: Client ID
         client_id_placeholder_new: Cole o Client ID da Sharesight
         client_id_placeholder_existing: Deixe em branco para manter o Client ID atual

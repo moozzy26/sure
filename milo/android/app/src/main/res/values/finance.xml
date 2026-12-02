@@ -10,7 +10,7 @@
         <item name="android:windowBackground">@color/milo_paper</item>
         <item name="android:fontFamily">sans</item>
     </style>
-    <string name="finance_title">Milo · Built on Sure</string>
+    <string name="finance_title">Milo</string>
     <string name="finance_close">Close app</string>
     <string name="finance_back">Back</string>
     <string name="finance_menu">App menu</string>

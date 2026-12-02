@@ -18,7 +18,7 @@ pt-BR:
       subtitle: Guarde dinheiro para o que importa.
       new_goal: Nova meta
       empty_filtered: Nenhuma meta encontrada.
-      pending_pledges_callout: Você tem aportes pendentes. O Sure vai confirmá-los na próxima sincronização.
+      pending_pledges_callout: Você tem aportes pendentes. O Milo vai confirmá-los na próxima sincronização.
       kpi:
         contributed_label: Aportado · últimos 30 dias
         velocity_delta_up: ↑ %{percent}%% vs. 30 dias anteriores
@@ -170,7 +170,7 @@ pt-BR:
           zero: "Pendente: %{amount} para %{account} · expira hoje"
           one: "Pendente: %{amount} para %{account} · falta %{count} dia"
           other: "Pendente: %{amount} para %{account} · faltam %{count} dias"
-        body_transfer: Confirmado automaticamente quando o Sure identificar um depósito correspondente na próxima sincronização.
+        body_transfer: Confirmado automaticamente quando o Milo identificar um depósito correspondente na próxima sincronização.
         body_manual: Confirmado na próxima vez que você editar o saldo manualmente.
         pledged_at: Registrado há %{time_ago}
         extend: Prorrogar 7 dias
@@ -256,7 +256,7 @@ pt-BR:
         cta: Definir data-alvo
       empty:
         heading: Nenhum depósito ainda
-        body: Faça uma transferência para sua conta vinculada — o Sure vai identificá-la na próxima sincronização. Ou atualize o saldo da sua conta manual.
+        body: Faça uma transferência para sua conta vinculada — o Milo vai identificá-la na próxima sincronização. Ou atualize o saldo da sua conta manual.
     errors:
       not_found: Não foi possível encontrar esta meta. Ela pode ter sido excluída.
     states:

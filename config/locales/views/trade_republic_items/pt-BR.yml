@@ -25,7 +25,7 @@ pt-BR:
       setup_accounts: "Configurar contas"
       delete: "Excluir"
       accounts_need_setup: "A conta precisa ser configurada"
-      accounts_need_setup_description: "Sua conta da Trade Republic precisa ser vinculada a uma conta Sure."
+      accounts_need_setup_description: "Sua conta da Trade Republic precisa ser vinculada a uma conta Milo."
       no_accounts_discovered: "Nenhuma conta da Trade Republic foi descoberta ainda."
       no_accounts_discovered_description: "Conclua o login e execute uma sincronização para descobrir sua conta."
       data_quality:
@@ -70,7 +70,7 @@ pt-BR:
       status:
         fetching_accounts: Buscando a conta na Trade Republic...
         no_accounts_found_title: Nenhuma conta encontrada.
-        no_accounts_found_description: O Sure não encontrou uma conta da Trade Republic. Verifique se sua sessão ainda é válida.
+        no_accounts_found_description: O Milo não encontrou uma conta da Trade Republic. Verifique se sua sessão ainda é válida.
       available_accounts:
         title: Conta disponível
         account_type_investment: Carteira de investimentos

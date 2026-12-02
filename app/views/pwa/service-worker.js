@@ -1,7 +1,8 @@
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'milo-v2.1';
 const OFFLINE_ASSETS = [
   '/offline.html',
-  '/logo-offline.svg'
+  '/logo-pwa.png',
+  '/android-chrome-192x192.png'
 ];
 
 // Install event - cache the offline page and assets
@@ -82,7 +83,7 @@ self.addEventListener("push", (event) => {
   }
 
   event.waitUntil(
-    self.registration.showNotification(typeof payload.title === "string" && payload.title ? payload.title : "Sure", {
+    self.registration.showNotification(typeof payload.title === "string" && payload.title ? payload.title : "Milo", {
       body: typeof payload.body === "string" ? payload.body : "",
       icon: "/android-chrome-192x192.png",
       tag: typeof payload.tag === "string" ? payload.tag : "sure-financial-alert",

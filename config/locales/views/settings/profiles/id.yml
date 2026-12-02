@@ -16,7 +16,7 @@ id:
           body: "Apakah Anda yakin ingin mengatur ulang akun Anda? Tindakan ini akan menghapus semua rekening, kategori, merchant, tag, dan data lainnya. Tindakan ini tidak dapat dibatalkan."
           title: "Atur ulang akun?"
         confirm_reset_with_sample_data:
-          body: "Apakah Anda yakin ingin mengatur ulang akun Anda dan memuat data contoh? Tindakan ini akan menghapus data Anda yang ada dan menggantinya dengan data demo agar Anda dapat mencoba Sure dengan aman."
+          body: "Apakah Anda yakin ingin mengatur ulang akun Anda dan memuat data contoh? Tindakan ini akan menghapus data Anda yang ada dan menggantinya dengan data demo agar Anda dapat mencoba Milo dengan aman."
           title: "Atur ulang akun dan muat data contoh?"
         confirm_remove_invitation:
           body: "Apakah Anda yakin ingin menghapus undangan untuk %{email}?"

@@ -80,7 +80,7 @@ pt-BR:
       no_account_selected: Selecione uma conta Up para vincular.
     setup_accounts:
       title: Vincular contas Up
-      subtitle: Escolha como cada conta Up deve aparecer no Sure.
+      subtitle: Escolha como cada conta Up deve aparecer no Milo.
       no_credentials: Configure as credenciais do Up primeiro.
       api_error: Não foi possível buscar as contas Up.
       fetch_failed: Não foi possível buscar as contas

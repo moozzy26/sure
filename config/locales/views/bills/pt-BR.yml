@@ -10,7 +10,7 @@ pt-BR:
       none_found: Nenhum novo padrão recorrente encontrado. Você pode adicionar contas a pagar manualmente.
       already_running: A detecção já está em andamento. Volte em instantes.
     feed:
-      calendar_name: Contas a pagar do Sure
+      calendar_name: Contas a pagar do Milo
     ai_prompts:
       due_before_paycheck: O que vence antes do meu próximo salário?
       subscriptions_up: Quais assinaturas ficaram mais caras este ano?
@@ -316,6 +316,6 @@ pt-BR:
         other: "%{count} precisam de você"
       empty:
         title: Nenhuma conta a pagar ainda
-        description: Contas a pagar são suas despesas recorrentes. O Sure as encontra automaticamente no seu histórico de transações, e você pode adicionar um link de pagamento a cada uma para pagar direto daqui.
+        description: Contas a pagar são suas despesas recorrentes. O Milo as encontra automaticamente no seu histórico de transações, e você pode adicionar um link de pagamento a cada uma para pagar direto daqui.
         action: Encontrar transações recorrentes
-        no_history_description: Nenhuma transação ainda. Conecte uma conta ou importe seu histórico e o Sure encontrará suas contas a pagar automaticamente, ou adicione uma manualmente.
+        no_history_description: Nenhuma transação ainda. Conecte uma conta ou importe seu histórico e o Milo encontrará suas contas a pagar automaticamente, ou adicione uma manualmente.

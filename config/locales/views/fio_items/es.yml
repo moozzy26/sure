@@ -50,7 +50,7 @@ es:
       one_account_notice: Cada token da acceso a una sola cuenta de Fio, así que añade una conexión por cada cuenta que quieras seguir. Un token se puede usar una vez cada 30 segundos; una sincronización que llegue antes la recoge la siguiente.
       connected_account: Cuenta conectada
       no_account_yet: 'Aún no hay cuenta: la primera sincronización encuentra la cuenta a la que da acceso este token.'
-      account_needs_setup: Aún no está vinculada a una cuenta de Sure.
+      account_needs_setup: Aún no está vinculada a una cuenta de Milo.
       requires_update: Hace falta un token nuevo
       requires_update_notice: Fio ha rechazado este token. Los tokens valen hasta 180 días salvo que se prorroguen solos en cada acceso a la banca, así que crea un token nuevo de solo lectura en Settings → API y pégalo abajo.
       last_synced: Sincronizado hace %{timestamp}
@@ -70,10 +70,10 @@ es:
       unlink_failed: No se ha podido desconectar la conexión con Fio banka
     select_accounts:
       title: Vincula tu cuenta de Fio
-      description: Este token da acceso a una cuenta. Elige cómo quieres seguirla en Sure.
+      description: Este token da acceso a una cuenta. Elige cómo quieres seguirla en Milo.
       account_type_label: Tipo de cuenta
       awaiting_first_sync: Fio aún no ha informado de la cuenta de este token. Sincroniza y vuelve después.
-      already_linked: La cuenta de esta conexión ya está vinculada a una cuenta de Sure.
+      already_linked: La cuenta de esta conexión ya está vinculada a una cuenta de Milo.
       sync_now: Sincronizar ahora
       no_credentials_configured: Configura primero Fio banka en los ajustes de proveedores.
       cancel: Cancelar
@@ -88,7 +88,7 @@ es:
       title: Vincular cuenta de Fio a %{account_name}
       description: Conecta la cuenta a la que da acceso este token con la cuenta que has elegido.
       awaiting_first_sync: Fio aún no ha informado de la cuenta de este token. Sincroniza y vuelve después.
-      already_linked: La cuenta de esta conexión ya está vinculada a una cuenta de Sure.
+      already_linked: La cuenta de esta conexión ya está vinculada a una cuenta de Milo.
       sync_now: Sincronizar ahora
       no_credentials_configured: Configura primero Fio banka en los ajustes de proveedores.
       account_already_linked: Esta cuenta ya está vinculada a un proveedor.
@@ -102,7 +102,7 @@ es:
       unsupported_account_type: Fio solo puede sincronizar cuentas de efectivo y de préstamo.
     setup_accounts:
       title: Vincula tu cuenta de Fio
-      subtitle: Elige cómo debe aparecer en Sure la cuenta a la que da acceso este token.
+      subtitle: Elige cómo debe aparecer en Milo la cuenta a la que da acceso este token.
       choose_account_type: Elige un tipo de cuenta
       choose_account_type_description: Omítela si no quieres seguir esta cuenta.
       account_type_label: Tipo de cuenta
@@ -121,7 +121,7 @@ es:
       skipped: Se ha omitido la cuenta de Fio.
       no_account: No había ninguna cuenta de Fio por configurar.
       unsupported_account_type: Fio no admite ese tipo de cuenta.
-      creation_failed: No se ha podido crear la cuenta de Sure.
+      creation_failed: No se ha podido crear la cuenta de Milo.
     fio_item:
       deletion_in_progress: Eliminación en curso
       syncing: Sincronizando
@@ -134,7 +134,7 @@ es:
       requires_update_description: Fio ha rechazado el token de esta conexión. Crea un token nuevo de solo lectura en Settings → API de la banca por internet.
       update_token: Actualizar token
       setup_needed: Falta configurar la cuenta
-      setup_description: La cuenta a la que da acceso este token aún no está vinculada a una cuenta de Sure.
+      setup_description: La cuenta a la que da acceso este token aún no está vinculada a una cuenta de Milo.
       setup_action: Configurar cuenta
       no_accounts_title: Aún no se ha importado ninguna cuenta
       no_accounts_description: Fio solo informa de la cuenta en un extracto, así que aparece tras la primera sincronización correcta.

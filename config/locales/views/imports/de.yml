@@ -72,7 +72,7 @@ de:
         balance_column: Kontostand heute
         import_label: "%{name} importieren"
         destination_label: "Wohin %{name} importiert wird"
-        name_label: "Name in Sure für %{name}"
+        name_label: "Name in Milo für %{name}"
         monarch_name: "In Monarch: %{name}"
         type_label: "Typ von %{name}"
         status_label: "%{name} ist offen"
@@ -128,7 +128,7 @@ de:
         format_label: Format
         leave_empty: Leer lassen
         name_label: Name
-        no_security_provider_warning: Der Anbieter für Wertpapierkurse ist nicht eingerichtet. Deine Trade-Importe funktionieren trotzdem, Sure ergänzt aber keine Kurshistorie. Richte den Anbieter in den Einstellungen ein.
+        no_security_provider_warning: Der Anbieter für Wertpapierkurse ist nicht eingerichtet. Deine Trade-Importe funktionieren trotzdem, Milo ergänzt aber keine Kurshistorie. Richte den Anbieter in den Einstellungen ein.
         note_label: Notiz
         price_label: Kurs
         quantity_label: Stückzahl
@@ -347,7 +347,7 @@ de:
           pdf_import: PDF
           qif_import: QIF
           rule_import: Regel
-          sure_import: Sure
+          sure_import: Milo
           trade_import: Trade
           transaction_import: Transaktion
           ynab_import: YNAB
@@ -369,7 +369,7 @@ de:
       title: Neuer CSV-Import
       import_actual: Aus Actual Budget importieren
       import_merchants: Händler importieren
-      import_sure: Aus Sure importieren
+      import_sure: Aus Milo importieren
       import_sure_description: Vollexport als .ndjson-Datei
       import_ynab: Aus YNAB importieren
       import_monarch: Aus Monarch importieren
@@ -468,7 +468,7 @@ de:
       monarch_overlap_description:
         one: 1 vorhandene Transaktion liegt im Monarch-Zeitraum eines Kontos, in das du importierst, und passt zu keiner Monarch-Transaktion. Sie bleibt erhalten und zählt zum Kontostand.
         other: "%{count} vorhandene Transaktionen liegen im Monarch-Zeitraum von Konten, in die du importierst, und passen zu keiner Monarch-Transaktion. Sie bleiben erhalten und zählen zum Kontostand."
-      monarch_duplicates_title: Transaktionen, die schon in Sure sind, werden übersprungen
+      monarch_duplicates_title: Transaktionen, die schon in Milo sind, werden übersprungen
       monarch_duplicates_description:
         one: 1 Monarch-Transaktion ist bereits im Zielkonto – aus einem früheren Import oder mit gleichem Datum und Betrag – und wird daher übersprungen.
         other: "%{count} Monarch-Transaktionen sind bereits in ihren Zielkonten – aus einem früheren Import oder mit gleichem Datum und Betrag – und werden daher übersprungen."
@@ -486,8 +486,8 @@ de:
       back_to_imports: Zurück zu Importen
       missing_merchant_warning_title: In diesem Export fehlen einige Händler
       missing_merchant_warning_description:
-        one: 1 Händlerverweis in dieser Datei zeigt auf einen Händler, der nicht enthalten ist. Das kann bei Exporten passieren, die erstellt wurden, bevor vom Anbieter zugewiesene Händler in Sure-Exporte aufgenommen wurden. Du kannst diesen Import trotzdem übernehmen – der betroffene Eintrag wird dann ohne Händler importiert, und du kannst ihn nachträglich zuordnen.
-        other: "%{count} Händlerverweise in dieser Datei zeigen auf Händler, die nicht enthalten sind. Das kann bei Exporten passieren, die erstellt wurden, bevor vom Anbieter zugewiesene Händler in Sure-Exporte aufgenommen wurden. Du kannst diesen Import trotzdem übernehmen – die betroffenen Einträge werden dann ohne Händler importiert, und du kannst sie nachträglich zuordnen."
+        one: 1 Händlerverweis in dieser Datei zeigt auf einen Händler, der nicht enthalten ist. Das kann bei Exporten passieren, die erstellt wurden, bevor vom Anbieter zugewiesene Händler in Milo-Exporte aufgenommen wurden. Du kannst diesen Import trotzdem übernehmen – der betroffene Eintrag wird dann ohne Händler importiert, und du kannst ihn nachträglich zuordnen.
+        other: "%{count} Händlerverweise in dieser Datei zeigen auf Händler, die nicht enthalten sind. Das kann bei Exporten passieren, die erstellt wurden, bevor vom Anbieter zugewiesene Händler in Milo-Exporte aufgenommen wurden. Du kannst diesen Import trotzdem übernehmen – die betroffenen Einträge werden dann ohne Händler importiert, und du kannst sie nachträglich zuordnen."
       skipped_recurring_description:
         one: 1 wiederkehrende Transaktion hat keinen Namen und ihr Händler fehlt, daher wird sie übersprungen. Automatisch erkannte wiederkehrende Transaktionen werden nach dem Import neu aufgebaut.
         other: "%{count} wiederkehrende Transaktionen haben keinen Namen und ihre Händler fehlen, daher werden sie übersprungen. Automatisch erkannte wiederkehrende Transaktionen werden nach dem Import neu aufgebaut."
@@ -574,7 +574,7 @@ de:
       check_status: Status prüfen
       description: Dein Import läuft. Den Stand siehst du im Import-Menü, oder du klickst auf „Status prüfen“, um die Seite zu aktualisieren. Du kannst die App währenddessen normal weiternutzen.
       title: Import läuft
-    configuration_locked: Die Daten dieses Imports sind bereits in Sure, daher lassen sich seine Dateien und Einstellungen nicht mehr ändern. Versuch es erneut, um ihn abzuschließen, oder lösche ihn, um neu zu beginnen.
+    configuration_locked: Die Daten dieses Imports sind bereits in Milo, daher lassen sich seine Dateien und Einstellungen nicht mehr ändern. Versuch es erneut, um ihn abzuschließen, oder lösche ihn, um neu zu beginnen.
     mapping_labels:
       account: Konto
       account_type: Kontoart
@@ -614,7 +614,7 @@ de:
       pdf_import: PDF-Import
       qif_import: QIF-Import
       rule_import: Regelimport
-      sure_import: Sure-Import
+      sure_import: Milo-Import
       trade_import: Trade-Import
       transaction_import: Transaktionsimport
       ynab_import: YNAB-Import

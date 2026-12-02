@@ -58,11 +58,11 @@ de:
         different_login: "Um ein anderes Login bei %{institution} zu verbinden, wähle noch einmal „Neues Konto“ und melde dich über Plaid mit diesem Login an."
         more_accounts: "Um dieser Verbindung weitere Konten hinzuzufügen, schließe dieses Fenster und wähle „Konten hinzufügen“ bei der Verbindung zu %{institution}."
         others_connected:
-          one: "Sure hat dieses Konto schon über die Verbindung von %{name}; deine würde nur ein Duplikat erzeugen."
-          other: "Sure hat diese Konten schon über die Verbindung von %{name}; deine würde nur Duplikate erzeugen."
+          one: "Milo hat dieses Konto schon über die Verbindung von %{name}; deine würde nur ein Duplikat erzeugen."
+          other: "Milo hat diese Konten schon über die Verbindung von %{name}; deine würde nur Duplikate erzeugen."
         others_connected_several:
-          one: "Sure hat dieses Konto schon über Verbindungen anderer Mitglieder; deine würde nur ein Duplikat erzeugen."
-          other: "Sure hat diese Konten schon über Verbindungen anderer Mitglieder; deine würde nur Duplikate erzeugen."
+          one: "Milo hat dieses Konto schon über Verbindungen anderer Mitglieder; deine würde nur ein Duplikat erzeugen."
+          other: "Milo hat diese Konten schon über Verbindungen anderer Mitglieder; deine würde nur Duplikate erzeugen."
         none_connected: "Keines der Konten, die du hinzufügen wolltest, ist bisher verbunden, es ist also vermutlich ein anderes Login. Das Hinzufügen zählt nur als weitere Plaid-Verbindung."
         some_connected:
           connected:

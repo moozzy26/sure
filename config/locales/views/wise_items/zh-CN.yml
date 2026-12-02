@@ -84,7 +84,7 @@ zh-CN:
         sign_in_html: 访问 %{link} 并登录您的账户
         open_tokens: 前往 Settings → Connect and manage apps → Developer tools → API tokens
         create_token: 创建一个具有只读访问权限的新个人 API 令牌
-        copy_token_html: 复制令牌并粘贴在下方。Sure 仅使用它来同步您的余额和交易。
+        copy_token_html: 复制令牌并粘贴在下方。Milo 仅使用它来同步您的余额和交易。
       sca:
         title: 强客户身份认证 (SCA)
         description: Wise 需要签名的单次令牌质询以读取完整交易对账单（包括收款）。请在此处生成密钥对并向 Wise 注册公钥以启用此功能。
@@ -94,7 +94,7 @@ zh-CN:
         copied: 已复制！
         generate: 生成密钥对
         regenerate: 重新生成密钥对
-        regenerate_confirm: 这将生成新的密钥对。在您于 Wise 账户中自行删除之前，Wise 将继续接受先前的公钥 — Sure 无法远程吊销它。您需要先向 Wise 注册新公钥，对账单才能恢复同步。是否继续？
+        regenerate_confirm: 这将生成新的密钥对。在您于 Wise 账户中自行删除之前，Wise 将继续接受先前的公钥 — Milo 无法远程吊销它。您需要先向 Wise 注册新公钥，对账单才能恢复同步。是否继续？
     provider_connection:
       default_name: Wise
       default_description: 连接您的 Wise 多币种账户
@@ -111,7 +111,7 @@ zh-CN:
       session_expired: 会话已过期。请尝试重新连接。
       title: 选择 Wise 用户档案
       subtitle: 选择要连接的用户档案
-      description: 您的 Wise 账户有多个用户档案。请选择您想与 Sure 同步的档案。
+      description: 您的 Wise 账户有多个用户档案。请选择您想与 Milo 同步的档案。
       unnamed_profile: (未命名用户档案)
       already_connected_label: 已连接
       connect: 连接选中的用户档案
@@ -125,22 +125,22 @@ zh-CN:
       status_with_summary: 上次同步于 %{timestamp}前 — %{summary}
       delete: 断开连接
       setup_needed: 新账户已准备好设置
-      setup_description: 已关联 %{linked} / %{total} 个账户。为您的 Wise 币种余额创建 Sure 账户。
+      setup_description: 已关联 %{linked} / %{total} 个账户。为您的 Wise 币种余额创建 Milo 账户。
       setup_action: 设置账户
       no_accounts_title: 尚未关联任何账户
-      no_accounts_description: 运行同步以发现您的 Wise 余额，然后将其关联至 Sure 账户。
+      no_accounts_description: 运行同步以发现您的 Wise 余额，然后将其关联至 Milo 账户。
     setup_accounts:
       title: 设置 Wise 账户
       subtitle: 关联您的 Wise 币种余额
-      description: 为您想要追踪的每个 Wise 币种余额创建一个 Sure 账户。每种货币将作为独立的账户。
+      description: 为您想要追踪的每个 Wise 币种余额创建一个 Milo 账户。每种货币将作为独立的账户。
       no_accounts_to_setup: 所有账户均已设置完毕
-      all_accounts_linked: 您的所有 Wise 币种余额均已关联至 Sure 账户。
+      all_accounts_linked: 您的所有 Wise 币种余额均已关联至 Milo 账户。
       create_account: 创建账户
       done: 完成
     select_accounts:
       title: 选择 Wise 余额
       description: 选择您要关联至 %{product_name} 账户的 Wise 币种余额。
-      no_accounts_found: 所有 Wise 余额均已关联至 Sure 账户。
+      no_accounts_found: 所有 Wise 余额均已关联至 Milo 账户。
       no_connection: 未找到 Wise 连接。请先在提供商设置中连接 Wise。
       link_account: 关联余额
       cancel: 取消

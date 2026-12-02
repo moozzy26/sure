@@ -20,7 +20,7 @@ nb:
       setup_accounts: Konfigurer kontoer
       delete: Slett
       accounts_need_setup: Kontoen må konfigureres
-      accounts_need_setup_description: Trading 212-kontoen din må kobles til en Sure-konto.
+      accounts_need_setup_description: Trading 212-kontoen din må kobles til en Milo-konto.
       no_accounts_discovered: Ingen Trading 212-konto er oppdaget ennå.
       no_accounts_discovered_description: Kjør en synkronisering etter at du har lagret API-nøkkelen, for å finne kontoen din.
     setup_accounts:
@@ -36,7 +36,7 @@ nb:
       status:
         fetching_accounts: Henter konto fra Trading 212...
         no_accounts_found_title: Fant ingen konto.
-        no_accounts_found_description: Sure fant ingen Trading 212-konto. Sjekk at API-nøkkelen din er gyldig.
+        no_accounts_found_description: Milo fant ingen Trading 212-konto. Sjekk at API-nøkkelen din er gyldig.
       available_accounts:
         title: Tilgjengelig konto
         account_type_investment: Investering

@@ -16,7 +16,7 @@ it:
           body: Sei sicuro di voler ripristinare il tuo account? Verranno eliminati tutti i tuoi conti, categorie, esercenti, etichette e altri dati. Questa azione non può essere annullata.
           title: Ripristinare l'account?
         confirm_reset_with_sample_data:
-          body: Sei sicuro di voler ripristinare il tuo account e caricare dati di esempio? Verranno eliminati i tuoi dati esistenti e sostituiti con dati demo per esplorare Sure in sicurezza.
+          body: Sei sicuro di voler ripristinare il tuo account e caricare dati di esempio? Verranno eliminati i tuoi dati esistenti e sostituiti con dati demo per esplorare Milo in sicurezza.
           title: Ripristinare l'account e caricare dati di esempio?
         confirm_remove_invitation:
           body: Sei sicuro di voler rimuovere l'invito per %{email}?

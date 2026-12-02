@@ -8,7 +8,7 @@ it:
       not_authorized: Non autorizzato
       bank_sync:
         page_title: Sincronizzazione bancaria
-        lede: Connetti conti esterni affinché transazioni, saldi e posizioni fluiscano automaticamente in Sure.
+        lede: Connetti conti esterni affinché transazioni, saldi e posizioni fluiscano automaticamente in Milo.
       status:
         ok: Connesso
         warn: Azione richiesta
@@ -17,7 +17,7 @@ it:
       maturity:
         beta: Beta
         alpha: Alpha
-      drawer_trust_statement: "Accesso in sola lettura. Sure non può mai spostare denaro, e le tue credenziali sono archiviate in modo crittografato."
+      drawer_trust_statement: "Accesso in sola lettura. Milo non può mai spostare denaro, e le tue credenziali sono archiviate in modo crittografato."
       setup_steps:
         eyebrow: Configurazione
         need_help: "Hai bisogno di aiuto?"
@@ -100,7 +100,7 @@ it:
         step2: "Crea una nuova chiave API con solo il permesso Abilita lettura"
         step3: "Incolla la tua chiave API e il segreto qui sotto"
         no_withdraw_title: "Solo chiave in sola lettura"
-        no_withdraw_body: "Non abilitare i permessi di prelievo quando crei la tua chiave API Binance. Sure ha bisogno solo dell'accesso in lettura."
+        no_withdraw_body: "Non abilitare i permessi di prelievo quando crei la tua chiave API Binance. Milo ha bisogno solo dell'accesso in lettura."
         ip_hint_title: "Whitelist IP richiesta"
         ip_hint_body: "Aggiungi l'IP di uscita del server app alla whitelist della chiave API Binance:"
         ip_hint_contact_admin: "Contatta il tuo amministratore per ottenere l'indirizzo IP di uscita del server app."
@@ -121,7 +121,7 @@ it:
         step2: "Crea una chiave API con solo Query Funds e Query Closed Orders & Trades."
         step3: "Incolla la chiave API e la chiave privata qui sotto."
         read_only_title: "Solo sincronizzazione exchange in sola lettura"
-        read_only_body: "Non concedere permessi di trading, annullamento, prelievo, esportazione, ledger, Earn, staking o trasferimento. Sure importa solo saldi, posizioni e operazioni spot."
+        read_only_body: "Non concedere permessi di trading, annullamento, prelievo, esportazione, ledger, Earn, staking o trasferimento. Milo importa solo saldi, posizioni e operazioni spot."
         default_connection_name: Kraken
         add_connection: Aggiungi connessione Kraken
         update_connection: Aggiorna connessione
@@ -213,7 +213,7 @@ it:
         steps:
           step_1: 'Nel tuo portale clienti IBKR, vai su "Performance e rapporti" > "Flex Queries".'
           step_2: 'Clicca sull''icona "+" nella sezione "Activity Flex Query" per creare una nuova query.'
-          step_3: 'Assegna un nome alla query (es. "Sure Sync"), poi esamina i dettagli della Flex Query qui sotto e abilita le sezioni, i campi e le opzioni di configurazione elencati.'
+          step_3: 'Assegna un nome alla query (es. "Milo Sync"), poi esamina i dettagli della Flex Query qui sotto e abilita le sezioni, i campi e le opzioni di configurazione elencati.'
           step_4: 'Salva la query, annota il tuo "Query ID", poi usa l''icona ingranaggio nella sezione "Flex Web Service Configuration" per generare un token di accesso.'
           step_5: "Incolla il tuo Query ID e Token qui sotto, salva la configurazione, poi vai su Conti per collegare i conti IBKR scoperti."
         flex_query_details:
@@ -249,7 +249,7 @@ it:
           date_time_separator: "Separatore data/ora: ; (punto e virgola)"
           profit_and_loss: "Profitti e perdite: Predefinito"
           all_other_options: 'Tutte le altre opzioni: "No"'
-        report_window_note: "I rapporti IBKR Flex sono limitati alla finestra di query configurata in IBKR. Sure importerà le posizioni attuali complete più fino agli ultimi 365 giorni di attività da questo rapporto."
+        report_window_note: "I rapporti IBKR Flex sono limitati alla finestra di query configurata in IBKR. Milo importerà le posizioni attuali complete più fino agli ultimi 365 giorni di attività da questo rapporto."
         sync: Sincronizza
         query_id_label: Query ID
         query_id_placeholder_new: Inserisci il tuo IBKR Flex Query ID

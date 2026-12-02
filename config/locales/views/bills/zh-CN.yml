@@ -10,7 +10,7 @@ zh-CN:
       none_found: 未找到新的循环模式。您可以手动添加账单。
       already_running: 检测正在运行中。请稍候查看。
     feed:
-      calendar_name: Sure 账单
+      calendar_name: Milo 账单
     ai_prompts:
       due_before_paycheck: 下次发薪日前有哪些待付账单？
       subscriptions_up: 今年有哪些订阅涨价了？
@@ -316,6 +316,6 @@ zh-CN:
         other: "%{count} 项需要您处理"
       empty:
         title: 暂无账单
-        description: 账单即您的循环支出。Sure 会根据您的交易历史自动发现它们，您也可以为每笔账单添加付款链接，以便直接在此处付款。
+        description: 账单即您的循环支出。Milo 会根据您的交易历史自动发现它们，您也可以为每笔账单添加付款链接，以便直接在此处付款。
         action: 查找循环交易
-        no_history_description: 暂无交易记录。连接账户或导入历史记录后，Sure 将自动查找您的账单，您也可以手动添加。
+        no_history_description: 暂无交易记录。连接账户或导入历史记录后，Milo 将自动查找您的账单，您也可以手动添加。

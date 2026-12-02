@@ -7,11 +7,11 @@ fr:
     disable: Désactiver cet appareil
     test: Tester cet appareil
     preview: Aperçu
-    session_notice: Les notifications s'arrêtent lorsque vous vous déconnectez ou lorsque votre session expire après 30 jours d'inactivité. Ouvrez Sure régulièrement pour garder votre session active.
-    ios_guidance: Sur iPhone ou iPad, ouvrez Sure dans Safari, choisissez Partager → Sur l'écran d'accueil, puis activez les notifications depuis l'application installée. Nécessite iOS ou iPadOS 16.4 ou version ultérieure.
+    session_notice: Les notifications s'arrêtent lorsque vous vous déconnectez ou lorsque votre session expire après 30 jours d'inactivité. Ouvrez Milo régulièrement pour garder votre session active.
+    ios_guidance: Sur iPhone ou iPad, ouvrez Milo dans Safari, choisissez Partager → Sur l'écran d'accueil, puis activez les notifications depuis l'application installée. Nécessite iOS ou iPadOS 16.4 ou version ultérieure.
     notification:
-      body: Une nouvelle alerte financière est disponible. Ouvrez Sure pour la consulter.
-      test_body: Votre notification de test est bien arrivée. Ouvrez Sure pour continuer.
+      body: Une nouvelle alerte financière est disponible. Ouvrez Milo pour la consulter.
+      test_body: Votre notification de test est bien arrivée. Ouvrez Milo pour continuer.
     status:
       checking: Vérification de cet appareil…
       enabled: Les notifications sont activées pour cet appareil et cette session.

@@ -8,7 +8,7 @@ nb:
   sharesight_accounts:
     settings_fields:
       title: "Kontanter og utbytte i Sharesight"
-      description: "Velg hvor kontantene og utbyttet i denne porteføljen hører hjemme, slik at Sure ikke teller dem to ganger."
+      description: "Velg hvor kontantene og utbyttet i denne porteføljen hører hjemme, slik at Milo ikke teller dem to ganger."
       cash_mode: "Kontanter"
       cash_modes:
         broker: "Hos megleren"
@@ -65,7 +65,7 @@ nb:
       setup_accounts: "Sett opp porteføljer"
       delete: "Slett"
       accounts_need_setup: "Porteføljene må settes opp"
-      accounts_need_setup_description: "Sharesight-porteføljene dine må kobles til kontoer i Sure."
+      accounts_need_setup_description: "Sharesight-porteføljene dine må kobles til kontoer i Milo."
       no_accounts_discovered: "Fant ingen Sharesight-porteføljer ennå."
       no_accounts_discovered_description: "Lagre API-klienten og kjør en synkronisering for å finne porteføljene dine."
     setup_accounts:
@@ -81,7 +81,7 @@ nb:
       status:
         fetching_accounts: "Henter porteføljer fra Sharesight..."
         no_accounts_found_title: "Fant ingen porteføljer."
-        no_accounts_found_description: "Sure fant ingen Sharesight-porteføljer. Sjekk at API-klienten din er gyldig."
+        no_accounts_found_description: "Milo fant ingen Sharesight-porteføljer. Sjekk at API-klienten din er gyldig."
       available_accounts:
         title: "Tilgjengelige porteføljer"
         account_type_investment: "Investering"

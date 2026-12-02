@@ -80,7 +80,7 @@ nb:
       no_account_selected: Velg en Up-konto å koble til.
     setup_accounts:
       title: Koble til Up-kontoer
-      subtitle: Velg hvordan hver Up-konto skal vises i Sure.
+      subtitle: Velg hvordan hver Up-konto skal vises i Milo.
       no_credentials: Konfigurer Up-legitimasjonen først.
       api_error: Kunne ikke hente Up-kontoer.
       fetch_failed: Kunne ikke hente kontoer

@@ -74,7 +74,7 @@ nb:
       create_accounts: Opprett kontoer
       creating_accounts: Oppretter kontoer...
       cancel: Avbryt
-      skip_notice: "Sure husker kontoer du hopper over, og slutter å importere dem til du kobler dem til en konto."
+      skip_notice: "Milo husker kontoer du hopper over, og slutter å importere dem til du kobler dem til en konto."
       account_types:
         skip: "Hopp over denne kontoen"
         depository: "Brukskonto eller sparekonto"

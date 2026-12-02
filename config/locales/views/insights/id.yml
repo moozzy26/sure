@@ -3,7 +3,7 @@ id:
   insights:
     notification:
       title: Wawasan keuangan baru
-      body: Buka Sure untuk melihat wawasan terbaru Anda.
+      body: Buka Milo untuk melihat wawasan terbaru Anda.
     index:
       title: Wawasan
       subtitle: Perkembangan terkini di seluruh keuangan Anda, diperbarui setiap malam.
@@ -25,7 +25,7 @@ id:
         Bantu saya mendalami wawasan ini.
 
         Wawasan: %{title}
-        Temuan Sure: %{body}
+        Temuan Milo: %{body}
         Periode: %{period}
         Data:
         %{facts}

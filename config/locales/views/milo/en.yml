@@ -6,6 +6,12 @@ en:
     preview: Preview
     javascript_required: Enable JavaScript to use Milo.
     nav: My day
+    open_source:
+      title: Open-source information
+      attribution: Milo includes Sure, a community fork of Maybe Finance. Copyright and contributor notices are preserved in the source repository.
+      license: This application is free software under the GNU Affero General Public License, version 3. It comes without warranty. The corresponding source and license are available below.
+      source: Milo source code
+      license_link: Read the license
     dashboard:
       title: Your day, alongside your finances
       subtitle: Reminders, lists, places and voice from Milo.

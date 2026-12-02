@@ -28,7 +28,7 @@ pl:
         confirm_reset_with_sample_data:
           body: Czy na pewno chcesz zresetować swoje konto i załadować przykładowe
             dane? Spowoduje to usunięcie istniejących danych i zastąpienie ich danymi
-            demonstracyjnymi, aby bezpiecznie poznawać Sure.
+            demonstracyjnymi, aby bezpiecznie poznawać Milo.
           title: Zresetować konto i załadować przykładowe dane?
         danger_zone_title: Strefa ryzyka
         delete_account: Usuń konto

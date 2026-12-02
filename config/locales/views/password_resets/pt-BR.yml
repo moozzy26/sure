@@ -1,7 +1,7 @@
 ---
 pt-BR:
   password_resets:
-    disabled: A redefinição de senha pelo Sure está desativada. Redefina sua senha pelo seu provedor de identidade.
+    disabled: A redefinição de senha pelo Milo está desativada. Redefina sua senha pelo seu provedor de identidade.
     sso_only_user: Sua conta usa SSO para autenticação. Entre em contato com o administrador para gerenciar suas credenciais.
     edit:
       title: Redefinir senha

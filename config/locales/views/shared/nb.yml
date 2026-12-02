@@ -74,4 +74,4 @@ nb:
     require_non_guest: "Gjester kan ikke utføre denne handlingen"
   concerns:
     self_hostable:
-      redis_configured: Redis er nå riktig konfigurert! Du kan nå sette opp Sure-applikasjonen din.
+      redis_configured: Redis er nå riktig konfigurert! Du kan nå sette opp Milo-applikasjonen din.

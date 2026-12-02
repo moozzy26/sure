@@ -106,8 +106,8 @@ zh-CN:
         save_credentials: 保存凭据
         step_1_html: 在 %{link} 创建应用并复制其 Client ID 和 Client Secret。
         step_2_html: 将 %{callback_url} 添加到应用的“Allowed redirect URIs”中。
-        step_3: 在下方保存凭据，然后连接银行。在您批准访问权限后的几分钟内，Sure 将导入完整的历史记录。
-        step_4: 英国银行会要求您每 90 天重新连接一次；Sure 会在访问权限到期前显示“重新连接”按钮。
+        step_3: 在下方保存凭据，然后连接银行。在您批准访问权限后的几分钟内，Milo 将导入完整的历史记录。
+        step_4: 英国银行会要求您每 90 天重新连接一次；Milo 会在访问权限到期前显示“重新连接”按钮。
         sync: 同步
         syncing: 同步中...
         update_credentials: 更新凭据

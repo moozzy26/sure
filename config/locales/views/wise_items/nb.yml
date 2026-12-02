@@ -5,7 +5,7 @@ nb:
         open_tokens: Gå til Settings → Connect and manage apps → Developer tools → API tokens
         sign_in_html: Gå til %{link} og logg inn på kontoen din
         create_token: Opprett et nytt personlig API-token med lesetilgang
-        copy_token_html: Kopier tokenet og lim det inn nedenfor. Sure bruker det bare til å synkronisere saldoene og transaksjonene dine.
+        copy_token_html: Kopier tokenet og lim det inn nedenfor. Milo bruker det bare til å synkronisere saldoene og transaksjonene dine.
       add_connection: Legg til Wise-tilkobling
       token_label: API-token
       token_placeholder: Lim inn ditt personlige API-token fra Wise
@@ -36,7 +36,7 @@ nb:
         copied: Kopiert!
         generate: Generer nøkkelpar
         regenerate: Generer nytt nøkkelpar
-        regenerate_confirm: Dette genererer et nytt nøkkelpar. Wise fortsetter å godta den forrige offentlige nøkkelen til du fjerner den selv i Wise-kontoen din – Sure kan ikke tilbakekalle den eksternt. Du må registrere den nye offentlige nøkkelen hos Wise før kontoutskrifter kan synkroniseres igjen. Vil du fortsette?
+        regenerate_confirm: Dette genererer et nytt nøkkelpar. Wise fortsetter å godta den forrige offentlige nøkkelen til du fjerner den selv i Wise-kontoen din – Milo kan ikke tilbakekalle den eksternt. Du må registrere den nye offentlige nøkkelen hos Wise før kontoutskrifter kan synkroniseres igjen. Vil du fortsette?
     profile_types:
       personal: Privat
       business: Bedrift
@@ -110,7 +110,7 @@ nb:
       session_expired: Økten er utløpt. Prøv å koble til på nytt.
       title: Velg Wise-profiler
       subtitle: Velg hvilke profiler som skal kobles til
-      description: Wise-kontoen din har flere profiler. Velg de du vil synkronisere med Sure.
+      description: Wise-kontoen din har flere profiler. Velg de du vil synkronisere med Milo.
       unnamed_profile: (Profil uten navn)
       already_connected_label: Allerede tilkoblet
       connect: Koble til valgte profiler
@@ -124,22 +124,22 @@ nb:
       status_with_summary: Sist synkronisert for %{timestamp} siden – %{summary}
       delete: Koble fra
       setup_needed: Nye kontoer er klare til å konfigureres
-      setup_description: '%{linked} av %{total} kontoer er koblet til. Opprett Sure-kontoer for valutasaldoene dine i Wise.'
+      setup_description: '%{linked} av %{total} kontoer er koblet til. Opprett Milo-kontoer for valutasaldoene dine i Wise.'
       setup_action: Konfigurer kontoer
       no_accounts_title: Ingen kontoer er koblet til ennå
-      no_accounts_description: Kjør en synkronisering for å finne valutasaldoene dine i Wise, og koble dem deretter til Sure-kontoer.
+      no_accounts_description: Kjør en synkronisering for å finne valutasaldoene dine i Wise, og koble dem deretter til Milo-kontoer.
     setup_accounts:
       title: Konfigurer Wise-kontoer
       subtitle: Koble til valutasaldoene dine i Wise
-      description: Opprett en Sure-konto for hver valutasaldo i Wise du vil følge. Hver valuta blir en egen konto.
+      description: Opprett en Milo-konto for hver valutasaldo i Wise du vil følge. Hver valuta blir en egen konto.
       no_accounts_to_setup: Alle kontoer er konfigurert
-      all_accounts_linked: Alle valutasaldoene dine i Wise er koblet til Sure-kontoer.
+      all_accounts_linked: Alle valutasaldoene dine i Wise er koblet til Milo-kontoer.
       create_account: Opprett konto
       done: Ferdig
     select_accounts:
       title: Velg Wise-saldo
       description: Velg valutasaldoen i Wise du vil koble til %{product_name}-kontoen din.
-      no_accounts_found: Alle Wise-saldoer er allerede koblet til Sure-kontoer.
+      no_accounts_found: Alle Wise-saldoer er allerede koblet til Milo-kontoer.
       no_connection: Fant ingen Wise-tilkobling. Koble til Wise i leverandørinnstillingene først.
       link_account: Koble til saldo
       cancel: Avbryt

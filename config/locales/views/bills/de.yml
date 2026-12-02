@@ -111,9 +111,9 @@ de:
         other: "%{count} brauchen dich"
       empty:
         title: "Noch keine Rechnungen"
-        description: "Rechnungen sind deine wiederkehrenden Ausgaben. Sure findet sie automatisch in deinem Transaktionsverlauf, und du kannst zu jeder einen Zahlungslink hinzufügen, um direkt von hier aus zu bezahlen."
+        description: "Rechnungen sind deine wiederkehrenden Ausgaben. Milo findet sie automatisch in deinem Transaktionsverlauf, und du kannst zu jeder einen Zahlungslink hinzufügen, um direkt von hier aus zu bezahlen."
         action: "Wiederkehrende Transaktionen finden"
-        no_history_description: "Noch keine Transaktionen. Verbinde ein Konto oder importiere deinen Verlauf, dann findet Sure deine Rechnungen automatisch, oder füge eine von Hand hinzu."
+        no_history_description: "Noch keine Transaktionen. Verbinde ein Konto oder importiere deinen Verlauf, dann findet Milo deine Rechnungen automatisch, oder füge eine von Hand hinzu."
     row_overdue: "Überfällig"
     row_today: "Heute"
     detect:
@@ -123,7 +123,7 @@ de:
       none_found: "Keine neuen wiederkehrenden Muster gefunden. Du kannst Rechnungen von Hand hinzufügen."
       already_running: "Die Erkennung läuft bereits. Schau gleich noch einmal vorbei."
     feed:
-      calendar_name: "Sure-Rechnungen"
+      calendar_name: "Milo-Rechnungen"
     ai_prompts:
       due_before_paycheck: "Was ist vor meinem nächsten Zahltag fällig?"
       subscriptions_up: "Welche Abos sind dieses Jahr teurer geworden?"
