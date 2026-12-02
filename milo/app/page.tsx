@@ -36,6 +36,7 @@ import TraccarTracking from "./components/TraccarTracking";
 import {Preferences} from "../lib/preferences";
 import {inSure} from "../lib/sure";
 import SureAccount from "./components/SureAccount";
+import SureLauncher from "./components/SureLauncher";
 import VoiceCommands from "./components/VoiceCommands";
 type Tab = "home" | "reminders" | "tasks" | "places" | "money" | "settings";
 const tabs: [Tab, string, string][] = [
@@ -1294,8 +1295,8 @@ export default function Home() {
             )}
             {tab === "settings" && (
               <div className="contentGrid">
-                {inSure() && <SureAccount data={data} />}
-                <section className="panel moreMenu"><h2>More from Milo</h2><p>Milo · Voice, reminders & Traccar</p><button onClick={()=>setTab("tasks")}>Lists</button><button onClick={()=>setTab("places")}>Places</button><button onClick={()=>{setTab("money");setMoneySection("incoming");}}>Future earnings</button><h3>Settings</h3></section>
+                {inSure() ? <SureAccount data={data} /> : <SureLauncher />}
+                <section className="panel moreMenu"><h2>More from Milo</h2><p>Milo 1.7.0 · Voice, reminders & Sure</p><button onClick={()=>setTab("tasks")}>Lists</button><button onClick={()=>setTab("places")}>Places</button><button onClick={()=>{setTab("money");setMoneySection("incoming");}}>Future earnings</button><h3>Settings</h3></section>
                 <section className="panel">
                   <div className="panelHead">
                     <h2>Milo on your phone</h2>

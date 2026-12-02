@@ -1,0 +1,16 @@
+{
+  "no-rebuilt-primitives": {
+    "app/components/IncomePlan.tsx": 14,
+    "app/components/MoneyOverview.tsx": 8,
+    "app/components/SavingsTarget.tsx": 8,
+    "app/components/SureAccount.tsx": 1,
+    "app/components/TraccarTracking.tsx": 9,
+    "app/components/VoiceCommands.tsx": 16,
+    "app/page.tsx": 61
+  },
+  "no-template-classname": {
+    "app/components/MoneyOverview.tsx": 2,
+    "app/components/VoiceCommands.tsx": 1,
+    "app/page.tsx": 3
+  }
+}

@@ -26,6 +26,13 @@ Export a backup from the standalone Milo app, then choose **More → Import back
 
 The existing standalone Android app remains device-local. It does not automatically connect to this Sure server. Opening Sure's `/milo` page on a phone uses the server-backed version. Keeping native offline voice and scheduled alarms requires the standalone APK and manual backup transfer.
 
+Milo 1.7 adds **More → Milo and Sure → Open Milo in Sure** to the standalone
+app. Enter the HTTPS address of your Milo-enabled Sure installation. The app
+remembers the address and opens `/milo` in the system browser, where you sign in.
+No credentials or offline records are sent by the launcher. **Forget server
+address** removes that preference without deleting records. This shortcut does
+not provide automatic synchronization or deploy a Sure server.
+
 ## Copy financial entries into Sure
 
 **More → Milo and Sure** lists writable, visible, manual cash accounts. Choose one with the same currency, then click **Copy saved money entries**. Create an appropriate account in Sure first if none is available.
@@ -49,6 +56,7 @@ The checked-in `public/milo-assets` bundle lets normal Sure installations and Do
 npm ci --prefix milo
 npm run --prefix milo test
 npm run --prefix milo typecheck
+npm run --prefix milo lint:design
 npm run --prefix milo build
 ruby test/models/milo/document_test.rb
 bin/rails test test/controllers/milo_controller_test.rb
@@ -58,7 +66,11 @@ bin/rails test
 
 The build deliberately removes its generated static HTML; Rails renders the authenticated shell with a CSRF token and user identity. A dedicated workflow verifies the TypeScript tests, type checking and committed asset freshness. Run the repository's full pre-PR checklist before publishing changes or opening a PR.
 
-The Android sources live under `milo/android`. `npm run --prefix milo build:android:web` builds the standalone interface. From `milo`, run `python3 scripts/setup-whisper.py` and `npm run sync:android` before Gradle. Native compilation requires the original JDK/SDK/NDK requirements. The setup script fetches pinned Whisper sources into `vendor/whisper.cpp` and verifies the pinned model checksum. Models, build caches, signing keys, private backups and APKs are not committed. Keep the original signing key and increment the version code for any future released APK; this integration does not publish a new APK.
+The Android sources live under `milo/android`. `npm run --prefix milo build:android:web` builds the standalone interface. From `milo`, run `python3 scripts/setup-whisper.py` and `npm run sync:android` before Gradle. Native compilation requires JDK 21, Android SDK 36, NDK 27.1.12297006 and CMake 3.22.1. The setup script fetches pinned Whisper sources into `vendor/whisper.cpp` and verifies the pinned model checksum. Models, build caches, signing keys, private backups and APKs are not committed. Keep the original signing key and increment the version code for future APKs. Version 1.7.0 uses version code 9; installers are distributed separately from source.
+
+Outtrue/Oxlint checks run from `milo/` and require Node 22.18 or later. See
+[the design-lint baseline](../milo/lint/README.md) for existing-code allowances.
+Sure's existing Biome checks remain separate and unchanged.
 
 ## Verification boundaries
 

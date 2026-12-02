@@ -1,5 +1,5 @@
-import {browserKey, inSure} from "../../lib/sure";
 "use client";
+import {browserKey, inSure} from "../../lib/sure";
 import { useEffect, useRef, useState } from "react";
 import { native } from "../../lib/device";
 import { browserRecognition } from "../../lib/browser-speech";

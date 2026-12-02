@@ -19,6 +19,19 @@ public class MiloMicrophoneTest extends MiloIncomeVoiceTest {
       assertEquals("true",js("document.querySelector('.typedCommand').open"));
       assertEquals(2,stored().getJSONArray("entries").length());
     }finally{shell("cmd sensor_privacy disable 0 microphone");}
+    // Android can post its sensor-privacy dialog after the blocked attempt has
+    // returned. Dismiss that system surface before testing a foreground retry;
+    // backgrounding Milo intentionally cancels recording.
+    long systemDialogDeadline=SystemClock.elapsedRealtime()+2500;
+    do {
+      android.view.accessibility.AccessibilityNodeInfo window=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().getUiAutomation().getRootInActiveWindow();
+      if(window!=null&&"com.android.systemui".contentEquals(String.valueOf(window.getPackageName()))){shell("input keyevent 4");break;}
+      SystemClock.sleep(100);
+    }while(SystemClock.elapsedRealtime()<systemDialogDeadline);
+    shell("am start -n com.milo.personalcompanion/.MainActivity");
+    long focusDeadline=SystemClock.elapsedRealtime()+10000;
+    while(!js("document.hasFocus()").equals("true")&&SystemClock.elapsedRealtime()<focusDeadline)SystemClock.sleep(100);
+    assertEquals("true",js("document.hasFocus()"));
     microphone();waitText("Finish speaking",20000);waitText("Microphone sound",10000);
     click("Cancel recording");waitText("Listening cancelled",10000);
     assertEquals(2,stored().getJSONArray("entries").length());

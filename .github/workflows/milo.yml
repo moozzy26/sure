@@ -22,5 +22,6 @@ jobs:
       - run: npm ci --prefix milo
       - run: npm run --prefix milo test
       - run: npm run --prefix milo typecheck
+      - run: npm run --prefix milo lint:design
       - run: npm run --prefix milo build
       - run: git diff --exit-code -- public/milo-assets
