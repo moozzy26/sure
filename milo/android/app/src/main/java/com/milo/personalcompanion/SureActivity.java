@@ -207,6 +207,7 @@ public class SureActivity extends BridgeActivity {
       + "})()", null);
   }
   private void clearPhoneSession() {
+    getSharedPreferences("purchase_alerts", MODE_PRIVATE).edit().clear().apply();
     web.clearHistory(); web.clearCache(true);
     new com.capacitorjs.plugins.localnotifications.LocalNotificationManager(
       new com.capacitorjs.plugins.localnotifications.NotificationStorage(this), this, this, getBridge().getConfig()).cancelAll();
@@ -220,6 +221,21 @@ public class SureActivity extends BridgeActivity {
     String[] names = {"Reminders, lists, places & voice", "Overview & net worth", "Accounts", "Transactions", "Budgets", "Bills", "Goals", "Investments", "Reports", "Imports", "Rules", "Finance assistant", "Settings"};
     String[] paths = {"/milo", "/", "/accounts", "/transactions", "/budgets", "/bills", "/goals", "/portfolio", "/reports", "/imports", "/rules", "/chats", "/settings/providers"};
     for (int i = 0; i < names.length; i++) { final String path = paths[i]; menu.getMenu().add(names[i]).setOnMenuItemClickListener(item -> { web.loadUrl(server + path); return true; }); }
+    menu.getMenu().add("Purchase alerts").setOnMenuItemClickListener(item -> {
+      if (FinanceUrl.trusted(web.getUrl(), server) && "/purchase_inbox/connect".equals(Uri.parse(web.getUrl()).getPath())) {
+        web.evaluateJavascript("document.querySelector('[data-phone-connection]')?.textContent || ''", encoded -> {
+          String code = "";
+          try {
+            Object value = new org.json.JSONTokener(encoded).nextValue();
+            if (value instanceof String) code = (String) value;
+          } catch (org.json.JSONException ignored) { /* Manual pairing is available. */ }
+          PurchaseSetup.show(this, server, code);
+        });
+      } else {
+        PurchaseSetup.show(this, server, "");
+      }
+      return true;
+    });
     menu.getMenu().add("Server connection").setOnMenuItemClickListener(item -> {
       startActivity(new Intent(this, MainActivity.class).putExtra("offline", true).putExtra("connection", true)); return true;
     });

@@ -100,6 +100,26 @@ public class MiloFlowsTest {
   void input(String selector,String value) throws Exception {
     assertEquals("entered",js("(()=>{const e=document.querySelector("+JSONObject.quote(selector)+");if(!e)return 'missing';Object.getOwnPropertyDescriptor(e.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,'value').set.call(e,"+JSONObject.quote(value)+");e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return 'entered'})()"));
   }
+  @Test public void savesCurrentLocationAlongsideExistingPlaces() throws Exception {
+    String expected = InstrumentationRegistry.getArguments().getString("expectedCoordinates");
+    Assume.assumeNotNull(expected);
+    launch(fixture(3600));
+    tab("Places");
+    waitText("Use my current location", 15000);
+    input("input[placeholder='My favorite café']", "Test location");
+    click("Use my current location");
+    String selector = "input[placeholder='Street, city, or latitude, longitude']";
+    long deadline = SystemClock.elapsedRealtime() + 35000;
+    while (!expected.equals(js("document.querySelector(\"" + selector + "\").value")) &&
+        SystemClock.elapsedRealtime() < deadline) SystemClock.sleep(250);
+    assertEquals(expected, js("document.querySelector(\"" + selector + "\").value"));
+    click("Save place and directions");
+    waitStoredCount("places", 2);
+    String places = stored().getJSONArray("places").toString();
+    assertTrue(places.contains(expected));
+    assertTrue(places.contains("Emulator cafe"));
+  }
+
   @Test public void recordsMoneyAndPersistence() throws Exception {
     launch(fixture(3600));
     tab("Lists");waitText("Emulator task",10000);

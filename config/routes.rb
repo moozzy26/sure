@@ -3,6 +3,11 @@ require "sidekiq/cron/web"
 
 Rails.application.routes.draw do
   get "milo", to: "milo#show", as: :milo
+  resource :purchase_inbox, only: :show do
+    post :connect
+    delete :disconnect
+  end
+  post "purchase_alerts", to: "purchase_alerts#create"
   get "milo/data", to: "milo#data"
   put "milo/data", to: "milo#update"
   get "milo/recovery", to: "milo#recovery"

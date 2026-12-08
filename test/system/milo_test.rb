@@ -50,6 +50,9 @@ class MiloTest < ApplicationSystemTestCase
     page.save_screenshot(Rails.root.join("tmp/screenshots/milo-sure-dashboard-mobile.png"))
     within "#milo-day" do
       assert_text "Your day, alongside your finances"
+      assert_link "Purchase inbox", href: purchase_inbox_path
+      assert_link "Budgets", href: budgets_path
+      assert_link "Savings goals", href: goals_path
       click_link "0 tasks to do"
     end
     assert_current_path milo_path(tab: "tasks")

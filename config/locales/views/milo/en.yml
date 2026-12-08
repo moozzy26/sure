@@ -26,3 +26,16 @@ en:
       places:
         one: "%{count} saved place"
         other: "%{count} saved places"
+    inbox:
+      title: Purchase inbox
+      recent: Recent purchases
+      budgets: Budgets
+      goals: Savings goals
+      account: Account for purchases
+      connect: Generate phone connection code
+      disconnect: Disconnect purchases
+      instructions: Choose a manual account for this card. In the Android app, open App menu → Purchase alerts, enter the connection code and bank sender, and enable notification access. Only new, recognizable purchase alerts in the account currency are posted.
+      code: Phone connection code (shown once)
+      empty: Purchases received from your phone will appear here.
+      missing: Add a manual cash or credit card account to start.
+      connected: "Purchases will post to %{account}."

@@ -2,7 +2,7 @@ import { Capacitor, registerPlugin } from "@capacitor/core";
 import {browserMapsLink} from "./map-links";
 import { mapsLink } from "./model";
 
-const MiloMaps = registerPlugin<{open(options: {address: string; directions: boolean; browserOnly: boolean}): Promise<void>;openWebsite(options:{url:string}):Promise<void>}>("MiloMaps");
+const MiloMaps = registerPlugin<{locate(): Promise<{coordinates:string}>;open(options: {address: string; directions: boolean; browserOnly: boolean}): Promise<void>;openWebsite(options:{url:string}):Promise<void>}>("MiloMaps");
 export async function openMaps(address: string, directions = false, browserOnly = false) {
   if (!address.trim()) throw new Error("Enter a place name or address first.");
   if (Capacitor.isNativePlatform()) {
@@ -18,4 +18,8 @@ export async function openWebsite(url:string){
   if(target.protocol!=="https:"||target.username||target.password)throw new Error("Enter a secure HTTPS website address.");
   if(Capacitor.isNativePlatform())await MiloMaps.openWebsite({url:target.href});
   else window.location.assign(target.href);
+}
+
+export async function phoneCoordinates() {
+  return (await MiloMaps.locate()).coordinates;
 }

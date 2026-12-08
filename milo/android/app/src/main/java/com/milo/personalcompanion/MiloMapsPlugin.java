@@ -8,8 +8,43 @@ import android.net.Uri;
 import com.getcapacitor.*;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
-@CapacitorPlugin(name = "MiloMaps")
+@CapacitorPlugin(name = "MiloMaps", permissions = {
+    @com.getcapacitor.annotation.Permission(alias="location", strings={android.Manifest.permission.ACCESS_COARSE_LOCATION, android.Manifest.permission.ACCESS_FINE_LOCATION})
+})
 public class MiloMapsPlugin extends Plugin {
+  @PluginMethod public void locate(PluginCall call) {
+    if (!hasLocation()) { requestPermissionForAlias("location",call,"afterLocationPermission"); return; }
+    afterLocationPermission(call);
+  }
+
+  private boolean hasLocation() {
+    return getContext().checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+  }
+
+  @com.getcapacitor.annotation.PermissionCallback
+  private void afterLocationPermission(PluginCall call) {
+    if (!hasLocation()) { call.reject("Location permission was declined. Enter an address or coordinates."); return; }
+    android.location.LocationManager manager = getContext().getSystemService(android.location.LocationManager.class);
+    boolean precise = getContext().checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    String provider = precise && manager.isProviderEnabled("gps") ? "gps" : "network";
+    if (!manager.isProviderEnabled(provider)) { call.reject("Enable location or enter coordinates."); return; }
+    androidx.core.os.CancellationSignal cancel = new androidx.core.os.CancellationSignal();
+    android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
+    Runnable timeout = () -> { cancel.cancel(); call.reject("Location timed out. Try again outdoors or enter coordinates."); };
+    handler.postDelayed(timeout,25000);
+    try {
+      androidx.core.location.LocationManagerCompat.getCurrentLocation(manager,provider,cancel,
+          androidx.core.content.ContextCompat.getMainExecutor(getContext()), location -> {
+            handler.removeCallbacks(timeout);
+            if (cancel.isCanceled()) return;
+            if (location == null) { call.reject("Location unavailable. Enter an address or coordinates."); return; }
+            JSObject result = new JSObject();
+            result.put("coordinates",String.format(java.util.Locale.ROOT,"%.6f, %.6f",location.getLatitude(),location.getLongitude()));
+            call.resolve(result);
+          });
+    } catch (RuntimeException error) { handler.removeCallbacks(timeout); call.reject("Location unavailable."); }
+  }
+
   private boolean enabled(String name){
     try{return getContext().getPackageManager().getApplicationInfo(name,0).enabled;}
     catch(PackageManager.NameNotFoundException e){return false;}
