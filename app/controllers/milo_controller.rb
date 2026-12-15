@@ -37,6 +37,17 @@ class MiloController < ApplicationController
     render json: { data: store.recovery }
   end
 
+  def daybook
+    account_id = request.post? ? params.require(:account_id) : params[:account_id]
+    book = Milo::Daybook.new(Current.user, params[:date], account_id)
+    if request.post?
+      book.save!(params.permit(:target, :batch, rows: [ :area, :kind, :name, :cents, :settle ]))
+    end
+    render json: book.summary
+  rescue Date::Error, Milo::Daybook::Invalid
+    head :unprocessable_entity
+  end
+
   def accounts
     render json: { accounts: Milo::TransactionCopy.accounts(Current.user).order(:name).select(:id, :name, :currency).as_json(only: [ :id, :name, :currency ]) }
   end

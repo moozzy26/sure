@@ -26,3 +26,17 @@ en:
       places:
         one: "%{count} saved place"
         other: "%{count} saved places"
+    inbox:
+      daybook: Farm & gigs
+      title: Purchase inbox
+      recent: Recent purchases
+      budgets: Budgets
+      goals: Savings goals
+      account: Account for purchases
+      connect: Generate phone connection code
+      disconnect: Disconnect all alerts
+      instructions: Choose a manual account. Generate a code, then open App menu → Purchase alerts on Android. Match the sender and card or select Interac for a CAD bank account. Allow notification access. Generate a separate code for each sender and card. Disconnect all alerts to revoke all codes.
+      code: Phone connection code (shown once)
+      empty: Purchases received from your phone will appear here.
+      missing: Add a manual cash or credit card account to start.
+      connected: "Alerts linked to %{account}."

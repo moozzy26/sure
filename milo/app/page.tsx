@@ -28,7 +28,8 @@ import {
   exportBeforeImport,
 } from "../lib/device";
 import {browserMapsLink} from "../lib/map-links";
-import { openMaps } from "../lib/maps";
+import PlaceButton from "./ui/Button";
+import { phoneCoordinates, openMaps } from "../lib/maps";
 import Icon from "./components/Icon";
 import MoneyOverview from "./components/MoneyOverview";
 import IncomePlan from "./components/IncomePlan";
@@ -76,6 +77,7 @@ function Home() {
   const [reminder, setReminder] = useState({ id: "", title: "", due: "" });
   const [task, setTask] = useState({ id: "", title: "", list: "Personal" });
   const [list, setList] = useState("All");
+  const [locating, setLocating] = useState(false);
   const [place, setPlace] = useState({
     id: "",
     title: "",
@@ -822,6 +824,14 @@ function Home() {
                         }
                       />
                     </label>
+                    {native() && <PlaceButton variant="secondary" disabled={locating} onClick={async () => {
+                      setLocating(true);
+                      try {
+                        const address = await phoneCoordinates();
+                        setPlace(current => ({ ...current, address }));
+                      } catch (error) { setError((error as Error).message); }
+                      finally { setLocating(false); }
+                    }}>{locating ? "Finding location…" : "Use my current location"}</PlaceButton>}
                     <label>
                       Note <span className="optional">optional</span>
                       <textarea
@@ -1302,7 +1312,7 @@ function Home() {
             {tab === "settings" && (
               <div className="contentGrid">
                 {inSure() ? <SureAccount data={data} /> : <ServerConnection embedded />}
-                <section className="panel moreMenu"><h2>More from Milo</h2><p>Milo 2.1.0</p><button onClick={()=>setTab("tasks")}>Lists</button><button onClick={()=>setTab("places")}>Places</button><button onClick={()=>{setTab("money");setMoneySection("incoming");}}>Future earnings</button><h3>Settings</h3></section>
+                <section className="panel moreMenu"><h2>More from Milo</h2><p>Milo 2.3.0</p><button onClick={()=>setTab("tasks")}>Lists</button><button onClick={()=>setTab("places")}>Places</button><button onClick={()=>{setTab("money");setMoneySection("incoming");}}>Future earnings</button><h3>Settings</h3></section>
                 <section className="panel">
                   <div className="panelHead">
                     <h2>Milo on your phone</h2>
@@ -1362,7 +1372,7 @@ function Home() {
                           )
                         }
                       >
-                        {["SAR", "USD", "EUR", "GBP", "AED", "EGP", "INR"].map(
+                        {["SAR", "USD", "EUR", "GBP", "AED", "EGP", "INR", "CAD"].map(
                           (c) => (
                             <option key={c}>{c}</option>
                           ),

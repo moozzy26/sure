@@ -1,0 +1,37 @@
+<section class="space-y-4">
+  <h1 class="text-2xl font-medium text-primary"><%= t("milo.inbox.title") %></h1>
+  <%= render DS::Card.new(class: "gap-3") do %>
+    <p class="text-secondary"><%= t("milo.inbox.instructions") %></p>
+    <% if @accounts.any? %>
+      <%= form_with url: connect_purchase_inbox_path, method: :post, data: { turbo: false }, class: "space-y-2" do |form| %>
+        <%= form.label :account_id, t("milo.inbox.account") %>
+        <%= form.collection_select :account_id, @accounts, :id, :name %>
+        <%= render DS::Button.new(text: t("milo.inbox.connect"), type: "submit") %>
+      <% end %>
+    <% else %>
+      <%= link_to t("milo.inbox.missing"), new_account_path %>
+    <% end %>
+    <% if @code %>
+      <p><%= t("milo.inbox.code") %></p><code class="break-all" data-phone-connection data-turbo-temporary><%= @code %></code>
+    <% end %>
+    <% @connected.each do |account| %>
+      <p><%= t("milo.inbox.connected", account: account.name) %></p>
+    <% end %>
+    <% if Current.user.preferences["purchase_phones"] %>
+      <%= button_to t("milo.inbox.disconnect"), disconnect_purchase_inbox_path, method: :delete %>
+    <% end %>
+  <% end %>
+  <%= render DS::Card.new(class: "gap-3") do %>
+    <h2 class="text-lg font-medium text-primary"><%= t("milo.inbox.recent") %></h2>
+    <% if @entries.empty? %><p><%= t("milo.inbox.empty") %></p><% end %>
+    <% @entries.each do |entry| %>
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <%= render DS::Link.new(text: entry.name, href: entry_path(entry)) %>
+          <p class="text-sm text-secondary"><%= l(entry.date) %> · <%= entry.account.name %></p>
+        </div>
+        <strong class="privacy-sensitive"><%= format_money(-entry.amount_money) %></strong>
+      </div>
+    <% end %>
+  <% end %>
+</section>

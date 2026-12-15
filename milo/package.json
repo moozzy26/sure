@@ -9,7 +9,7 @@
     "build": "vite build && node -e \"require('node:fs').unlinkSync('../public/milo-assets/index.html')\"",
     "build:android:web": "vite build --config vite.mobile.config.ts",
     "sync:android": "npm run build:android:web && cap sync android",
-    "test": "node --experimental-strip-types --test tests/model.test.ts tests/browser-speech.test.ts tests/traccar.test.ts tests/sure.test.ts tests/sure-link.test.ts",
+    "test": "node --experimental-strip-types --test tests/daybook.test.ts tests/model.test.ts tests/browser-speech.test.ts tests/traccar.test.ts tests/sure.test.ts tests/sure-link.test.ts",
     "typecheck": "tsc --noEmit",
     "lint:design": "oxlint app lib web mobile"
   },
