@@ -19,7 +19,9 @@ public class PurchaseDelivery extends JobService {
   private boolean deliver(PersistableBundle alert) {
     SharedPreferences prefs = getSharedPreferences("purchase_alerts",MODE_PRIVATE);
     java.util.Map<String, ?> connection = prefs.getAll();
-    if (!connection.containsKey("code") || !Long.valueOf(alert.getLong("since")).equals(connection.get("since"))) return false;
+    String rule = alert.getString("rule");
+    String token = (String) connection.get("token/" + rule);
+    if (token == null || !Long.valueOf(alert.getLong("since")).equals(connection.get("since/" + rule))) return false;
     HttpURLConnection http = null;
     try {
       URL endpoint = new URL(FinanceUrl.server((String) connection.get("server")) + "/purchase_alerts");
@@ -29,10 +31,10 @@ public class PurchaseDelivery extends JobService {
       http.setReadTimeout(18000);
       http.setRequestMethod("POST");
       http.setDoOutput(true);
-      http.setRequestProperty("Authorization","Bearer "+connection.get("code"));
+      http.setRequestProperty("Authorization","Bearer "+token);
       http.setRequestProperty("Content-Type","application/json");
       JSONObject payload = new JSONObject();
-      for (String key : new String[]{"amount","currency","date","event_id"}) payload.put(key,alert.getString(key));
+      for (String key : new String[]{"amount","currency","date","event_id","kind"}) payload.put(key,alert.getString(key));
       try (OutputStream out = http.getOutputStream()) { out.write(payload.toString().getBytes(StandardCharsets.UTF_8)); }
       int status = http.getResponseCode();
       prefs.edit().putString("status", status/100==2 ? "Purchase received" : "Delivery returned "+status).apply();

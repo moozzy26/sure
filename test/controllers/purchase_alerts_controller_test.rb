@@ -36,7 +36,18 @@ class PurchaseAlertsControllerTest < ActionDispatch::IntegrationTest
       post connect_purchase_inbox_path, params: { account_id: unavailable.id }
       assert_response :not_found
     end
-    assert_equal @account.id, @user.reload.preferences.dig("purchase_phone", "account_id")
+    assert_equal @account.id, @user.reload.preferences.fetch("purchase_phones").values.sole.fetch("account_id")
+  end
+
+  test "received Interac deposits are inflows and distinct connections can coexist" do
+    account = @user.family.accounts.create!(name: "Interac", accountable: Depository.new, currency: "CAD", balance: 100)
+    post connect_purchase_inbox_path, params: { account_id: account.id }
+    auth = { "Authorization" => "Bearer #{css_select('code').last.text}" }
+    post "/purchase_alerts", headers: auth, params: @purchase.merge(currency: "CAD", kind: "interac_in"), as: :json
+    assert_response :created
+    assert_equal BigDecimal("-48.5"), account.entries.find_by!(external_id: @purchase[:event_id]).amount
+    post "/purchase_alerts", headers: @auth, params: @purchase.merge(event_id: "b" * 64), as: :json
+    assert_response :created
   end
 
   test "rejects wrong currency, negative amounts and revoked phones" do

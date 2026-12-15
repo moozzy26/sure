@@ -108,7 +108,7 @@ export function validateData(raw: unknown): Data {
     !d.goals ||
     typeof d.goals !== "object" ||
     Array.isArray(d.goals) ||
-    !["SAR", "USD", "EUR", "GBP", "AED", "EGP", "INR"].includes(d.currency)
+    !["SAR", "USD", "EUR", "GBP", "AED", "EGP", "INR", "CAD"].includes(d.currency)
   )
     throw new Error("This is not a valid Milo backup.");
   if (
@@ -154,7 +154,7 @@ export function validateData(raw: unknown): Data {
     throw new Error("The backup contains invalid future earnings.");
   if (d.savingsTarget !== undefined) {
     const g = d.savingsTarget;
-    if (!g || !money(g.amount) || g.amount <= 0 || !money(g.opening) || !validDay(g.startDate) || !/^\d{4}-(0[1-9]|1[0-2])$/.test(g.deadline) || g.deadline < g.startDate.slice(0,7) || !["SAR","USD","EUR","GBP","AED","EGP","INR"].includes(g.currency))
+    if (!g || !money(g.amount) || g.amount <= 0 || !money(g.opening) || !validDay(g.startDate) || !/^\d{4}-(0[1-9]|1[0-2])$/.test(g.deadline) || g.deadline < g.startDate.slice(0,7) || !["SAR","USD","EUR","GBP","AED","EGP","INR","CAD"].includes(g.currency))
       throw new Error("The savings target is invalid.");
   }
   for (const e of d.entries) {

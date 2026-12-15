@@ -3,7 +3,7 @@ require "json"
 
 class Milo::Document
   class Invalid < StandardError; end
-  CURRENCIES = %w[SAR USD EUR GBP AED EGP INR].freeze
+  CURRENCIES = %w[SAR USD EUR GBP AED EGP INR CAD].freeze
   MAX_BYTES = 2_000_000
   COLLECTIONS = %w[reminders tasks places entries earnings].freeze
 

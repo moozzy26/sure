@@ -8,6 +8,7 @@ Rails.application.routes.draw do
     delete :disconnect
   end
   post "purchase_alerts", to: "purchase_alerts#create"
+  match "milo/daybook", to: "milo#daybook", via: [ :get, :post ]
   get "milo/data", to: "milo#data"
   put "milo/data", to: "milo#update"
   get "milo/recovery", to: "milo#recovery"

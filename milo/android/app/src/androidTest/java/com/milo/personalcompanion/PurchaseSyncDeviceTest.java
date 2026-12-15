@@ -21,12 +21,13 @@ public class PurchaseSyncDeviceTest {
     Assume.assumeTrue("Requires a dedicated device paired to a QA account", config.exists());
     JSONObject input = new JSONObject(new String(Files.readAllBytes(config.toPath()), StandardCharsets.UTF_8));
     SharedPreferences prefs = context.getSharedPreferences("purchase_alerts", Context.MODE_PRIVATE);
-    assertFalse("Use a dedicated device without existing pairing", prefs.contains("code"));
+    assertFalse("Use a dedicated device without existing pairing", prefs.contains("owner"));
     File ready = new File(folder, "purchase-qa-ready");
     try {
+      String rule = input.getString("sender") + "/1234";
       assertTrue(prefs.edit().putString("server", BuildConfig.FINANCE_SERVER)
-          .putString("code", input.getString("code")).putString("sender", input.getString("sender"))
-          .putString("card", "1234").putLong("since", System.currentTimeMillis()).commit());
+          .putString("token/" + rule, input.getString("code")).putString("owner", "qa")
+          .putLong("since/" + rule, System.currentTimeMillis()).commit());
       assertTrue(ready.createNewFile());
       long deadline = SystemClock.elapsedRealtime() + 120000;
       while (prefs.getString("status", "").isEmpty() && SystemClock.elapsedRealtime() < deadline) {

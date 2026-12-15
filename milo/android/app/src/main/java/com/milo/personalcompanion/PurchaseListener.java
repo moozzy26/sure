@@ -18,7 +18,7 @@ import java.util.Locale;
 public class PurchaseListener extends NotificationListenerService {
   @Override public void onNotificationPosted(StatusBarNotification notice) {
     SharedPreferences prefs = getSharedPreferences("purchase_alerts", MODE_PRIVATE);
-    if (!prefs.contains("code") || !notice.getPackageName().equals(Telephony.Sms.getDefaultSmsPackage(this))) return;
+    if (!prefs.contains("owner") || !notice.getPackageName().equals(Telephony.Sms.getDefaultSmsPackage(this))) return;
     Notification n = notice.getNotification();
     if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0 || n.extras == null) return;
     androidx.core.app.NotificationCompat.MessagingStyle style =
@@ -35,10 +35,22 @@ public class PurchaseListener extends NotificationListenerService {
   }
 
   private void capture(SharedPreferences prefs, CharSequence sender, CharSequence text, long timestamp) {
-    if (sender == null || text == null || timestamp < prefs.getLong("since", Long.MAX_VALUE) ||
-        !prefs.getString("sender", "").equalsIgnoreCase(sender.toString().trim())) return;
-    PurchaseParser purchase = PurchaseParser.parse(text.toString(), prefs.getString("card", ""));
-    if (purchase == null) return;
+    if (sender == null || text == null) return;
+    String prefix = sender.toString().trim().toLowerCase(Locale.ROOT) + "/";
+    for (String key : prefs.getAll().keySet()) {
+      if (!key.startsWith("token/" + prefix)) continue;
+      String rule = key.substring("token/".length());
+      long since = prefs.getLong("since/" + rule, Long.MAX_VALUE);
+      if (timestamp < since) continue;
+      PurchaseParser purchase = PurchaseParser.parse(text.toString(), rule.substring(prefix.length()));
+      if (purchase == null) continue;
+      schedule(sender, text, timestamp, rule, since, purchase);
+      return;
+    }
+  }
+
+  private void schedule(CharSequence sender, CharSequence text, long timestamp, String rule,
+                        long since, PurchaseParser purchase) {
     try {
       String identity = sender+"\n"+timestamp+"\n"+text;
       byte[] digest = MessageDigest.getInstance("SHA-256").digest(identity.getBytes(StandardCharsets.UTF_8));
@@ -50,7 +62,9 @@ public class PurchaseListener extends NotificationListenerService {
       data.putString("amount",purchase.amount);
       data.putString("currency",purchase.currency);
       data.putString("date",new SimpleDateFormat("yyyy-MM-dd",Locale.ROOT).format(new Date(timestamp)));
-      data.putLong("since",prefs.getLong("since",0));
+      data.putLong("since",since);
+      data.putString("rule",rule);
+      data.putString("kind",purchase.kind);
       JobInfo job = new JobInfo.Builder(id.hashCode() & Integer.MAX_VALUE, new ComponentName(this,PurchaseDelivery.class))
           .setExtras(data).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true).build();
       getSystemService(JobScheduler.class).schedule(job);

@@ -5,7 +5,7 @@
     <% if @accounts.any? %>
       <%= form_with url: connect_purchase_inbox_path, method: :post, data: { turbo: false }, class: "space-y-2" do |form| %>
         <%= form.label :account_id, t("milo.inbox.account") %>
-        <%= form.collection_select :account_id, @accounts, :id, :name, selected: @connected&.id %>
+        <%= form.collection_select :account_id, @accounts, :id, :name %>
         <%= render DS::Button.new(text: t("milo.inbox.connect"), type: "submit") %>
       <% end %>
     <% else %>
@@ -14,10 +14,10 @@
     <% if @code %>
       <p><%= t("milo.inbox.code") %></p><code class="break-all" data-phone-connection data-turbo-temporary><%= @code %></code>
     <% end %>
-    <% if @connected %>
-      <p><%= t("milo.inbox.connected", account: @connected.name) %></p>
+    <% @connected.each do |account| %>
+      <p><%= t("milo.inbox.connected", account: account.name) %></p>
     <% end %>
-    <% if Current.user.preferences["purchase_phone"] %>
+    <% if Current.user.preferences["purchase_phones"] %>
       <%= button_to t("milo.inbox.disconnect"), disconnect_purchase_inbox_path, method: :delete %>
     <% end %>
   <% end %>

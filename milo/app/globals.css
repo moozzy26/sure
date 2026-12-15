@@ -890,3 +890,19 @@ footer > span {
 .sureNavigation { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--card); font-size: 0.875rem; }
 .sureNavigation a { color: var(--purple-dark); font-weight: 600; }
 .sureNavigation span { color: var(--muted); }
+
+.daybook {
+  width: min(100%, 48rem);
+  margin-inline: auto;
+  padding: 1rem 1rem 5rem;
+  display: grid;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+.daybook h1 { font-size: 2rem; margin-bottom: .5rem; }
+.daybook label, .daybook fieldset, .daybook > * { min-width: 0; }
+.daybook progress { width: 100%; accent-color: var(--purple-dark); }
+.cashFigures { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: .5rem; }
+.cashFigures strong { display: block; color: var(--purple-dark); font-size: 1.2rem; }
+.dayLine { display: flex; justify-content: space-between; gap: 1rem; }
+.workItem { display: grid; gap: .75rem; border-block-start: 1px solid var(--line); padding-top: .75rem; }

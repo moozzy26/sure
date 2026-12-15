@@ -16,6 +16,17 @@ public class PurchaseParserTest {
     assertEquals("SAR", event.currency);
   }
 
+  @Test public void identifiesCanadianTransfersAndDebitPurchases() {
+    assertEquals("interac_in", PurchaseParser.parse("Interac e-Transfer: $75.00 was deposited into your account.", "interac").kind);
+    assertEquals("interac_out", PurchaseParser.parse("Interac e-Transfer: You successfully sent $15.00 to Sam.", "interac").kind);
+    assertNull(PurchaseParser.parse("Interac e-Transfer: You received $50. Click to accept.", "interac"));
+    assertNull(PurchaseParser.parse("Interac e-Transfer: You received $20", "interac"));
+    assertNull(PurchaseParser.parse("Interac e-Transfer: USD $20 deposited into your account", "interac"));
+    assertNull(PurchaseParser.parse("Interac e-Transfer: You sent $20", "interac"));
+    assertNull(PurchaseParser.parse("Interac e-Transfer request for $50.00", "interac"));
+    assertEquals("CAD", PurchaseParser.parse("Interac debit purchase CAD $32.07 card **1234", "1234").currency);
+  }
+
   @Test public void skipsAmbiguousOrUnsuccessfulAlerts() {
     String[] ignored = {
       "Purchase USD 12 / EUR 11 card **1234", "Refund of purchase SAR 12 card **1234",

@@ -7,6 +7,7 @@
     <%= render DS::Link.new(text: t("milo.dashboard.open"), href: milo_path, variant: "secondary", icon: "notebook-pen") %>
   </div>
   <div class="flex flex-wrap gap-3">
+    <%= render DS::Link.new(text: t("milo.inbox.daybook"), href: milo_path(tab: "work"), variant: "secondary", icon: "book-open") %>
     <%= render DS::Link.new(text: t("milo.inbox.title"), href: purchase_inbox_path, variant: "outline", icon: "inbox") %>
     <%= render DS::Link.new(text: t("milo.inbox.budgets"), href: budgets_path, variant: "outline", icon: "wallet") %>
     <%= render DS::Link.new(text: t("milo.inbox.goals"), href: goals_path, variant: "outline", icon: "target") %>

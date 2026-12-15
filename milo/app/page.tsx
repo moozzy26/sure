@@ -1312,7 +1312,7 @@ function Home() {
             {tab === "settings" && (
               <div className="contentGrid">
                 {inSure() ? <SureAccount data={data} /> : <ServerConnection embedded />}
-                <section className="panel moreMenu"><h2>More from Milo</h2><p>Milo 2.2.0</p><button onClick={()=>setTab("tasks")}>Lists</button><button onClick={()=>setTab("places")}>Places</button><button onClick={()=>{setTab("money");setMoneySection("incoming");}}>Future earnings</button><h3>Settings</h3></section>
+                <section className="panel moreMenu"><h2>More from Milo</h2><p>Milo 2.3.0</p><button onClick={()=>setTab("tasks")}>Lists</button><button onClick={()=>setTab("places")}>Places</button><button onClick={()=>{setTab("money");setMoneySection("incoming");}}>Future earnings</button><h3>Settings</h3></section>
                 <section className="panel">
                   <div className="panelHead">
                     <h2>Milo on your phone</h2>
@@ -1372,7 +1372,7 @@ function Home() {
                           )
                         }
                       >
-                        {["SAR", "USD", "EUR", "GBP", "AED", "EGP", "INR"].map(
+                        {["SAR", "USD", "EUR", "GBP", "AED", "EGP", "INR", "CAD"].map(
                           (c) => (
                             <option key={c}>{c}</option>
                           ),
