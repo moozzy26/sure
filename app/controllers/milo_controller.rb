@@ -38,9 +38,10 @@ class MiloController < ApplicationController
   end
 
   def daybook
-    book = Milo::Daybook.new(Current.user, params[:date], params[:account_id])
+    account_id = request.post? ? params.require(:account_id) : params[:account_id]
+    book = Milo::Daybook.new(Current.user, params[:date], account_id)
     if request.post?
-      book.save!(params.permit(:account_id, :target, :batch, rows: [ :area, :kind, :name, :cents, :settle ]))
+      book.save!(params.permit(:target, :batch, rows: [ :area, :kind, :name, :cents, :settle ]))
     end
     render json: book.summary
   rescue Date::Error, Milo::Daybook::Invalid

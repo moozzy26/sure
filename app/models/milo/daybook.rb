@@ -30,7 +30,7 @@ class Milo::Daybook
   end
 
   def save!(payload)
-    raise Invalid unless @account && payload[:account_id] == @account.id
+    raise Invalid unless @account
     posted = []
     @user.with_locked_preferences do |prefs|
       book = prefs["daybook"] ||= {}
