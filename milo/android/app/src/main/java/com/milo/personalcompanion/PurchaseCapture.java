@@ -86,7 +86,10 @@ final class PurchaseCapture {
       data.putString("rule",rule);
       data.putString("kind",purchase.kind);
       JobInfo job = new JobInfo.Builder(id.hashCode() & Integer.MAX_VALUE, new ComponentName(context,PurchaseDelivery.class))
-          .setExtras(data).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true).build();
+          // Avoid Android batching a small purchase with unrelated background jobs.
+          // A missed network constraint is retried by PurchaseDelivery.
+          .setExtras(data).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+          .setOverrideDeadline(0L).setPersisted(true).build();
       int result = context.getSystemService(JobScheduler.class).schedule(job);
       status(context, result == JobScheduler.RESULT_SUCCESS ? "Purchase queued for delivery" : "Android could not queue this purchase");
     } catch (java.security.NoSuchAlgorithmException e) { throw new IllegalStateException(e); }

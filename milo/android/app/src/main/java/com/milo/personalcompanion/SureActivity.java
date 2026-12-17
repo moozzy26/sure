@@ -284,7 +284,7 @@ public class SureActivity extends BridgeActivity {
   private void goBack() { if (web.canGoBack()) web.goBack(); else finish(); }
   private void showMenu(View anchor) {
     PopupMenu menu = new PopupMenu(this, anchor);
-    String[] names = {"Reminders, lists, places & voice", "Overview & net worth", "Accounts", "Transactions", "Budgets", "Bills", "Goals", "Investments", "Reports", "Imports", "Rules", "Finance assistant", "Settings"};
+    String[] names = {"Reminders, lists, places & voice", "Overview & net worth", "Accounts", "Transactions", "Budgets", "Bills", "Goals", "Investments", "Reports", "Imports", "Rules", "Finance assistant", "Providers & settings"};
     String[] paths = {"/milo", "/", "/accounts", "/transactions", "/budgets", "/bills", "/goals", "/portfolio", "/reports", "/imports", "/rules", "/chats", "/settings/providers"};
     for (int i = 0; i < names.length; i++) { final String path = paths[i]; menu.getMenu().add(names[i]).setOnMenuItemClickListener(item -> { web.loadUrl(server + path); return true; }); }
     menu.getMenu().add("Purchase inbox").setOnMenuItemClickListener(item -> { web.loadUrl(server + "/purchase_inbox"); return true; });

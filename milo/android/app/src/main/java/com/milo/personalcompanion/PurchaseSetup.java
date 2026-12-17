@@ -32,6 +32,18 @@ final class PurchaseSetup {
         .contains(activity.getPackageName());
   }
 
+  private static String provider(SureActivity activity, String source) {
+    if (source.equals(PurchaseCapture.SMS)) return "Direct SMS";
+    if (!source.startsWith(PurchaseCapture.APP)) return "Messages notifications";
+    String pkg = source.substring(PurchaseCapture.APP.length());
+    PackageManager pm = activity.getPackageManager();
+    try {
+      return "Bank app · " + pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0));
+    } catch (PackageManager.NameNotFoundException missing) {
+      return "App unavailable · " + pkg;
+    }
+  }
+
   static void show(SureActivity activity, String server, String pairingCode) {
     show(activity, server, pairingCode, false);
   }
@@ -53,11 +65,12 @@ final class PurchaseSetup {
         if (!key.startsWith("token/")) continue;
         String rule = key.substring(6);
         String source = PurchaseCapture.source(prefs, rule);
-        String name = source.equals(PurchaseCapture.SMS) ? "Direct SMS" :
-            source.startsWith(PurchaseCapture.APP) ? source.substring(PurchaseCapture.APP.length()) : "Messages notifications";
+        String name = provider(activity, source);
+        boolean allowed = source.equals(PurchaseCapture.SMS) ? sms : notifications;
+        if (!allowed) name += " · Permission needed";
         Button manage = new Button(activity);
         manage.setAllCaps(false);
-        manage.setText(rule.replace("/", " · ") + "\n" + name);
+        manage.setText("Provider: " + rule.replace("/", " · ") + "\n" + name);
         manage.setOnClickListener(v -> choose(activity, server, prefs, rule, prefs.getString(key, ""), false));
         form.addView(manage);
       }
