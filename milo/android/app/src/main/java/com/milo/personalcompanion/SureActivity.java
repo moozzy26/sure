@@ -111,7 +111,7 @@ public class SureActivity extends BridgeActivity {
     LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
     root.setBackgroundColor(getColor(R.color.milo_paper));
     // Let only one layer reserve keyboard space. Resizing the window and also
-    // applying IME padding can collapse the WebView to zero height on a phone.
+    // applying IME padding can leave the WebView with zero height on a phone.
     getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
     ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
       androidx.core.graphics.Insets safe = insets.getInsets(WindowInsetsCompat.Type.systemBars());
