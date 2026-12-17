@@ -4,7 +4,7 @@
       <h2 class="text-lg font-medium text-primary"><%= t("milo.dashboard.title") %></h2>
       <p class="text-sm text-secondary"><%= t("milo.dashboard.subtitle") %></p>
     </div>
-    <%= render DS::Link.new(text: t("milo.dashboard.open"), href: milo_path, variant: "secondary", icon: "notebook-pen") %>
+    <%= render DS::Link.new(text: t("milo.dashboard.add"), href: new_transaction_path, frame: :modal, variant: "primary", icon: "plus") %>
   </div>
   <div class="flex flex-wrap gap-3">
     <%= render DS::Link.new(text: t("milo.inbox.daybook"), href: milo_path(tab: "work"), variant: "secondary", icon: "book-open") %>

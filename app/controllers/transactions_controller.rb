@@ -18,6 +18,8 @@ class TransactionsController < ApplicationController
     super
     apply_duplicate_attributes!
     set_new_transaction_form_options
+    account_id = @entry.account_id || @selected_account_id
+    @entry.currency = @transaction_currencies.fetch(account_id, @entry.currency) unless duplicate_source
   end
 
   def index
@@ -152,6 +154,7 @@ class TransactionsController < ApplicationController
       @entry.mark_user_modified!
       @entry.transaction.lock_attr!(:tag_ids) if @entry.transaction.tags.any?
       @entry.apply_immediate_rules_later
+      remember_transaction_defaults(@entry)
 
       respond_with_created_entry(@entry)
     else
@@ -763,6 +766,18 @@ class TransactionsController < ApplicationController
       entry.name = "" if entry_params[:name].blank?
     end
 
+    def remember_transaction_defaults(entry)
+      user = Current.user
+      account_id = entry.account_id
+      return if user.preferences["last_transaction_account"] == account_id &&
+        user.preferences.dig("transaction_currencies", account_id) == entry.currency
+
+      user.with_locked_preferences do |prefs|
+        prefs["last_transaction_account"] = account_id
+        (prefs["transaction_currencies"] ||= {})[account_id] = entry.currency
+      end
+    end
+
     def set_new_transaction_form_options
       accessible_accounts_scope = accessible_accounts
 
@@ -773,6 +788,11 @@ class TransactionsController < ApplicationController
         .alphabetically
         .includes(:account_providers, logo_attachment: :blob)
         .to_a
+      prefs = Current.user.preferences
+      @selected_account_id = Current.user.default_account_for_transactions&.id ||
+        @manual_accounts.find { |account| account.id == prefs["last_transaction_account"] }&.id
+      @selected_account_id ||= @manual_accounts.first.id if @manual_accounts.one?
+      @transaction_currencies = @account_currencies.merge(prefs.fetch("transaction_currencies", {}).slice(*@account_currencies.keys))
       @categories = Current.family.categories.alphabetically_by_hierarchy.to_a
       @merchants = Current.family.available_merchants_for(Current.user).with_attached_logo.alphabetically.to_a
       @tags = Current.family.tags.alphabetically.to_a

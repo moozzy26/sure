@@ -9,6 +9,18 @@ class TransactionsControllerTest < ActionDispatch::IntegrationTest
     @entry = entries(:transaction)
   end
 
+  test "transaction currency follows the last successful choice for this user and account" do
+    account = accounts(:depository)
+    post transactions_path, params: { entry: { account_id: account.id, name: "Personal", date: Date.current,
+      amount: "10.00", currency: "SAR", nature: "outflow", entryable_type: "Transaction", entryable_attributes: { exchange_rate: "0.266" } } }
+    assert_response :redirect
+    assert_equal "SAR", @user.reload.preferences.dig("transaction_currencies", account.id)
+    get new_transaction_path(account_id: account.id)
+    assert_select "select[name='entry[currency]'] option[selected][value='SAR']"
+    get new_transaction_path(account_id: accounts(:credit_card).id)
+    assert_select "select[name='entry[currency]'] option[selected][value='USD']"
+  end
+
   # Bills has always linked out to transactions. Until now nothing linked back,
   # so a transaction that settled a bill was a dead end. The link-back is part
   # of the preview-gated bills surface, so the viewer needs the flag.

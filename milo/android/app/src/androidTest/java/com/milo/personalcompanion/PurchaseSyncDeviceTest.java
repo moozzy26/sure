@@ -26,11 +26,12 @@ public class PurchaseSyncDeviceTest {
     try {
       String rule = input.getString("sender") + "/1234";
       assertTrue(prefs.edit().putString("server", BuildConfig.FINANCE_SERVER)
+          .putString("source/" + rule, input.optString("source", PurchaseCapture.MESSAGES))
           .putString("token/" + rule, input.getString("code")).putString("owner", "qa")
           .putLong("since/" + rule, System.currentTimeMillis()).commit());
       assertTrue(ready.createNewFile());
       long deadline = SystemClock.elapsedRealtime() + 120000;
-      while (prefs.getString("status", "").isEmpty() && SystemClock.elapsedRealtime() < deadline) {
+      while (!"Purchase received".equals(prefs.getString("status", "")) && SystemClock.elapsedRealtime() < deadline) {
         SystemClock.sleep(400);
       }
       assertEquals("Purchase received", prefs.getString("status", ""));

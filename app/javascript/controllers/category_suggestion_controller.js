@@ -15,6 +15,10 @@ export default class extends Controller {
     this.applyingSuggestion = false
   }
 
+  rememberName(event) {
+    if (event.target === this.nameTarget) this.typedName = this.nameTarget.value
+  }
+
   syncName(event) {
     // Async combobox options can arrive after submission. The visible free-text
     // value, including an intentional blank, is authoritative for the name.
@@ -32,7 +36,14 @@ export default class extends Controller {
     // Leaving the field after typing part of a name also fires a selection for the
     // highlighted option; only a name actually picked from the list carries a category.
     const { value, display } = event.detail
+    // Leaving the field while results are loading can emit an empty
+    // selection. Keep the free text, including a deliberate deletion.
+    if (!value && !display && this.typedName && !this.nameTarget.value) {
+      this.nameTarget.value = this.typedName
+      return
+    }
     if (!value || value !== display) return
+    this.typedName = display
 
     const option = event.target.querySelector(`[role="option"][data-value="${CSS.escape(value)}"]`)
     const categoryId = option?.querySelector("[data-category-id]")?.dataset.categoryId

@@ -1,17 +1,26 @@
+import type { VoiceDraft } from "../../lib/voice";
 import Input from "../ui/Input";
 import { useEffect, useState } from "react";
 import { localDay, cents } from "../../lib/model";
 import { acknowledgeSpeech, listen, stopListening, type SpeechPhase } from "../../lib/speech";
-import { sureRequest } from "../../lib/sure";
+import { browserKey, sureRequest } from "../../lib/sure";
 import { areas, kinds, totals, draftTotals, voiceRows, type Book, type Draft } from "../../lib/daybook";
 import Button from "../ui/Button";
 
 export default function Daybook() {
-  const [date, setDate] = useState(localDay());
+  const [pendingVoice, setReview] = useState<{ draft: VoiceDraft; text: string; id: string } | undefined>(() => {
+    if (!new URLSearchParams(location.search).has("review")) return;
+    try {
+      const pending = JSON.parse(sessionStorage.getItem(browserKey("payment-review")) || "null");
+      if (pending?.draft && ["expense", "income"].includes(pending.draft.kind) && typeof pending.text === "string" &&
+          typeof pending.id === "string" && /^[a-f0-9-]{36}$/.test(pending.id)) return pending;
+    } catch { return; }
+  });
+  const [date, setDate] = useState<string>(pendingVoice?.draft.date || localDay());
   const [account, setAccount] = useState("");
   const [book, setBook] = useState<Book>();
   const [drafts, setDrafts] = useState<Draft[]>([]);
-  const [batch, setBatch] = useState(crypto.randomUUID());
+  const [batch, setBatch] = useState<string>(pendingVoice?.id || crypto.randomUUID());
   const [target, setTarget] = useState("");
   const [text, setText] = useState("");
   const [phase, setPhase] = useState<SpeechPhase>("idle");
@@ -35,6 +44,19 @@ export default function Daybook() {
   const selected = book?.accounts.find(a => a.id === book.account);
   const currency = selected?.currency || "USD";
   const money = (value: number) => (value / 100).toLocaleString(undefined, { style: "currency", currency });
+  useEffect(() => {
+    if (!pendingVoice || !selected) return;
+    const { draft, text } = pendingVoice;
+    if (draft.kind !== "income" && draft.kind !== "expense") return;
+    if (draft.currency && draft.currency !== currency ) {
+      setMessage("Choose an account in " + draft.currency + " to review this payment.");
+      return;
+    }
+    setDrafts([{ area: /farm|feed|eggs|chicken/i.test(text) ? "farm" : /gig|client|visit/i.test(text) ? "gig" : "personal",
+      name: draft.title || text, kind: draft.kind, amount: draft.amount }]);
+    setMessage("Check the payment before saving.");
+    setReview(undefined);
+  }, [pendingVoice, selected, currency]);
   const today = (book?.rows || []).filter(row => row.date === date);
   const daily = totals(today);
   const month = totals(book?.rows || []);
@@ -60,7 +82,16 @@ export default function Daybook() {
       }) };
       const updated = await sureRequest("daybook", "POST", { ...values, date, account_id: selected.id });
       setBook(updated);
-      if (!plan) { setDrafts([]); setBatch(crypto.randomUUID()); }
+      if (!plan) {
+        setDrafts([]);
+        setBatch(crypto.randomUUID());
+        for (const key of ["payment-review", "milo-voice-draft-v1"]) {
+          try {
+            const stored = browserKey(key);
+            if (JSON.parse(sessionStorage.getItem(stored) || "null")?.id === batch) sessionStorage.removeItem(stored);
+          } catch { /* Payment has already been saved. */ }
+        }
+      }
       setMessage(plan ? "Monthly plan saved." : "Saved to " + selected.name + ".");
     } catch (error) { setMessage((error as Error).message); }
     finally { setSaving(false); }
@@ -91,7 +122,7 @@ export default function Daybook() {
   return <main className="daybook">
     <header><h1>Farm &amp; gigs</h1><nav><a href="/budgets">Budgets</a> · <a href="/goals">Savings</a> · <a href="/purchase_inbox">Purchase inbox</a></nav></header>
     <div className="formRow">
-      <label>Day<Input type="date" max={localDay()} value={date} disabled={busy || !!drafts.length} onChange={e => setDate(e.target.value)} /></label>
+      <label>Day<Input type="date" max={localDay()} value={date} disabled={busy || !!pendingVoice || !!drafts.length} onChange={e => setDate(e.target.value)} /></label>
       <label>Post to<select value={selected?.id || ""} disabled={busy || !!drafts.length} onChange={e => setAccount(e.target.value)}>
         {book?.accounts.map(a => <option key={a.id} value={a.id}>{a.name} · {a.currency}</option>)}
       </select></label>
@@ -116,7 +147,11 @@ export default function Daybook() {
           <Button variant="secondary" disabled={busy} onClick={() => save(true)}>Save monthly plan</Button>
         </div>
       </section>
-      <section className="panel">
+      {pendingVoice ? <Button variant="secondary" onClick={() => {
+        setReview(undefined);
+        setBatch(crypto.randomUUID());
+        setMessage("Voice payment left unsaved.");
+      }}>Leave payment unsaved</Button> : <section className="panel">
         <div className="panelHead"><h2>Log work and spending</h2></div>
         <div className="form">
           <label>Speak or type one item per line<textarea rows={3} value={text} onChange={e => setText(e.target.value)} placeholder="Visited Sam for tutoring 150 then visited Jo for 200 then spent 45 on feed" /></label>
@@ -137,14 +172,14 @@ export default function Daybook() {
           <Button variant="secondary" disabled={busy || drafts.length >= 50} onClick={() => setDrafts(rows => [...rows,{area:"gig",kind:"income",name:"",amount:""}])}>Add a row</Button>
           {!!drafts.length && <>{preview && <strong>Net change · {money(preview.net)}</strong>}<Button disabled={busy || !preview} onClick={() => save()}>Save {drafts.length} to {selected.name}</Button></>}
         </div>
-      </section>
+      </section>}
       <section className="panel"><div className="panelHead"><h2>Open credit</h2></div>
         <div className="form">
           {(["receivable","payable"] as const).map(kind => <div className="dayLine" key={kind}><span>{kind === "receivable" ? "Owed to you" : "You owe"}</span><strong>{money(book.credit.filter(d => d.kind === kind).reduce((n,d) => n+d.remaining,0))}</strong></div>)}
           {book.credit.map(debt => <div key={debt.id} className="workItem">
             <strong>{debt.name} · {money(debt.remaining)}</strong>
             <p>{debt.date} · {kinds[debt.kind]} · {book.accounts.find(a => a.id === debt.account)?.name}</p>
-            <Button disabled={busy || !!drafts.length} variant="secondary" onClick={() => {
+            <Button disabled={busy || !!pendingVoice || !!drafts.length} variant="secondary" onClick={() => {
               setAccount(debt.account);
               setDrafts([{...debt, settle:debt.id, amount:String(debt.remaining/100)}]);
               setMessage("Check the payment amount above. You can record a partial payment.");

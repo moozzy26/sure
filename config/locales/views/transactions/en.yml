@@ -50,6 +50,7 @@ en:
       back_to_categories: Back
       date: Date
       description: Description
+      description_hint: Type any description, such as Personal or Chicken feed. Suggestions are optional.
       description_placeholder: Describe transaction
       description_placeholder_optional: Leave blank to use the category/merchant name, or select one of those first
       expense: Expense

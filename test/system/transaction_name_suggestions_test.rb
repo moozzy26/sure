@@ -73,12 +73,30 @@ class TransactionNameSuggestionsTest < ApplicationSystemTestCase
     assert_category categories(:income)
   end
 
+  test "a phone accepts a new description and reopens with the saved currency" do
+    page.current_window.resize_to(390, 844)
+    account = accounts(:depository)
+    account.update!(currency: "SAR")
+    @user.update!(default_account: account)
+    visit new_transaction_url
+    assert_selector "select[name='entry[currency]'] option:checked[value='SAR']", visible: :all
+    fill_in "entry_name", with: "Personal"
+    find("input[name='entry[amount]']").set("15.50")
+    assert_field "entry_name", with: "Personal"
+    click_button "Add transaction"
+    assert_selector "body" do
+      account.entries.exists?(name: "Personal", currency: "SAR", amount: 15.50)
+    end
+    visit new_transaction_url
+    assert_selector "select[name='entry[currency]'] option:checked[value='SAR']", visible: :all
+  end
+
   test "mobile picker selects a name and category without a second suggestions menu" do
     page.current_window.resize_to(390, 844)
     visit new_transaction_url(account_id: accounts(:depository).id)
     find("#entry_name").click
 
-    within "dialog.hw-combobox__dialog" do
+    within ".hw-combobox" do
       find("input[role='combobox']").set("Starb")
       find("[role='option']", text: "Starbucks").click
     end
@@ -103,9 +121,7 @@ class TransactionNameSuggestionsTest < ApplicationSystemTestCase
       # The toast is short-lived and can disappear during a Turbo refresh.
       # Wait for the durable result instead, retaining browser-level coverage.
       assert_no_selector "turbo-frame#modal dialog[open]"
-      within "##{dom_id(accounts(:depository), :entries)}" do
-        assert_text name
-      end
+      assert_selector "##{dom_id(accounts(:depository), :entries)}", text: name
     end
 
     def select_starbucks

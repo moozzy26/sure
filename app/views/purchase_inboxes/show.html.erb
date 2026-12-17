@@ -5,14 +5,17 @@
     <% if @accounts.any? %>
       <%= form_with url: connect_purchase_inbox_path, method: :post, data: { turbo: false }, class: "space-y-2" do |form| %>
         <%= form.label :account_id, t("milo.inbox.account") %>
-        <%= form.collection_select :account_id, @accounts, :id, :name %>
+        <%= form.collection_select :account_id, @accounts, :id, ->(account) { "#{account.name} · #{account.currency}" }, selected: Current.user.preferences["last_transaction_account"] %>
         <%= render DS::Button.new(text: t("milo.inbox.connect"), type: "submit") %>
       <% end %>
     <% else %>
       <%= link_to t("milo.inbox.missing"), new_account_path %>
     <% end %>
     <% if @code %>
-      <p><%= t("milo.inbox.code") %></p><code class="break-all" data-phone-connection data-turbo-temporary><%= @code %></code>
+      <details data-turbo-temporary>
+        <summary><%= t("milo.inbox.code") %></summary>
+        <code class="break-all" data-phone-connection><%= @code %></code>
+      </details>
     <% end %>
     <% @connected.each do |account| %>
       <p><%= t("milo.inbox.connected", account: account.name) %></p>

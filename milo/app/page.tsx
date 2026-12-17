@@ -414,6 +414,7 @@ function Home() {
               key={id}
               aria-current={tab === id ? "page" : undefined}
               onClick={() => {
+                if (id === "money" && inSure()) { window.location.assign("/transactions"); return; }
                 setTab(id);
                 setVoiceOpen(false);
                 if(id==="money")setMoneySection("overview");
@@ -422,7 +423,7 @@ function Home() {
               }}
             >
               <Icon name={icon}/>
-              {inSure() && id === "money" ? "Notebook" : label}
+              {inSure() && id === "money" ? "Finance" : label}
             </button>
           ))}
         </nav>
@@ -457,7 +458,7 @@ function Home() {
             }}/>
             <div hidden={voiceOpen}>
             {(tab!=="money"||moneySection!=="overview")&&<button className="secondary otherVoice" onClick={openVoice}><Icon name="mic"/>Add by voice</button>}
-            {tab==="home"&&<section className="panel homeMenu"><h2>Your day, in one place</h2><button onClick={()=>setTab("reminders")}><Icon name="bell"/>Reminders · {active.length} open</button><button onClick={()=>setTab("tasks")}><Icon name="list"/>Lists · {data.tasks.filter(t=>!t.done).length} to do</button><button onClick={()=>setTab("places")}><Icon name="pin"/>Saved places · {data.places.length}</button><button onClick={()=>{setTab("money");setMoneySection("overview");}}><Icon name="bars"/>My money</button></section>}
+            {tab==="home"&&<section className="panel homeMenu"><h2>Your day, in one place</h2><button onClick={()=>setTab("reminders")}><Icon name="bell"/>Reminders · {active.length} open</button><button onClick={()=>setTab("tasks")}><Icon name="list"/>Lists · {data.tasks.filter(t=>!t.done).length} to do</button><button onClick={()=>setTab("places")}><Icon name="pin"/>Saved places · {data.places.length}</button><button onClick={()=>{if(inSure()){window.location.assign("/milo?tab=work");return;}setTab("money");setMoneySection("overview");}}><Icon name="bars"/>{inSure() ? "Farm & gigs" : "My money"}</button></section>}
             {tab === "reminders" && (
               <div className="contentGrid">
                 <section className="panel" id="reminderForm">
@@ -1312,7 +1313,7 @@ function Home() {
             {tab === "settings" && (
               <div className="contentGrid">
                 {inSure() ? <SureAccount data={data} /> : <ServerConnection embedded />}
-                <section className="panel moreMenu"><h2>More from Milo</h2><p>Milo 2.3.0</p><button onClick={()=>setTab("tasks")}>Lists</button><button onClick={()=>setTab("places")}>Places</button><button onClick={()=>{setTab("money");setMoneySection("incoming");}}>Future earnings</button><h3>Settings</h3></section>
+                <section className="panel moreMenu"><h2>More from Milo</h2><p>Milo 2.3.1</p><button onClick={()=>setTab("tasks")}>Lists</button><button onClick={()=>setTab("places")}>Places</button><button onClick={()=>{setTab("money");setMoneySection("incoming");}}>{inSure() ? "Previous records & future earnings" : "Future earnings"}</button><h3>Settings</h3></section>
                 <section className="panel">
                   <div className="panelHead">
                     <h2>Milo on your phone</h2>
