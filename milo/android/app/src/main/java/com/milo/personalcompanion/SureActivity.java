@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.os.Message;
 import android.print.PrintManager;
 import android.view.View;
+import android.view.WindowManager;
 import android.webkit.*;
 import android.widget.*;
 import com.getcapacitor.BridgeActivity;
@@ -109,8 +110,11 @@ public class SureActivity extends BridgeActivity {
     super.onCreate(state);
     LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
     root.setBackgroundColor(getColor(R.color.milo_paper));
+    // Let only one layer reserve keyboard space. Resizing the window and also
+    // applying IME padding can leave the WebView with zero height on a phone.
+    getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
     ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
-      androidx.core.graphics.Insets safe = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
+      androidx.core.graphics.Insets safe = insets.getInsets(WindowInsetsCompat.Type.systemBars());
       view.setPadding(safe.left, safe.top, safe.right, safe.bottom); return insets;
     });
     LinearLayout toolbar = new LinearLayout(this);
