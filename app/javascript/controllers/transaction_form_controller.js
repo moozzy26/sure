@@ -2,6 +2,18 @@ import ExchangeRateFormController from "controllers/exchange_rate_form_controlle
 
 // Connects to data-controller="transaction-form"
 export default class extends ExchangeRateFormController {
+  static values = { ...ExchangeRateFormController.values, currencyDefaults: Object };
+
+  onAccountChange() {
+    const currency = this.currencyDefaultsValue[this.accountTarget.value];
+    if (currency && this.hasCurrencyTarget && Array.from(this.currencyTarget.options).some(option => option.value === currency)) {
+      this.currencyTarget.value = currency;
+      this.currencyTarget.dispatchEvent(new Event("change", { bubbles: true }));
+    } else {
+      this.checkCurrencyDifference();
+    }
+  }
+
   static targets = [
     ...ExchangeRateFormController.targets,
     "account",

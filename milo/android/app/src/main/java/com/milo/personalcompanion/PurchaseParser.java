@@ -5,9 +5,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 final class PurchaseParser {
-  private static final Pattern PURCHASE = Pattern.compile("(?iu)(?<![\\p{L}\\p{N}])(?:purchase|purchased|spent|شراء)(?![\\p{L}\\p{N}])");
+  private static final Pattern PURCHASE = Pattern.compile("(?iu)(?<![\\p{L}\\p{N}])(?:purchase|purchased|spent|debited|paid at|paid to|pos payment|debit card payment|شراء|تم الخصم|تم خصم|دفع نقاط البيع)(?![\\p{L}\\p{N}])");
   private static final Pattern EXCLUDE = Pattern.compile(
-      "(?iu)otp|one.time|verification|code|declin|refund|revers|cancel|failed|attempt|pending|authoriz|unsuccessful|insufficient|not (?:approved|completed|processed|successful)|cashback|offer|لم تتم|لم يتم|رمز|رفض|مرتجع|استرداد|إلغاء|فشل|رصيد غير كاف");
+      "(?iu)otp|one.time|passcode|password|pin\\b|\\bnot\\b|never|will be|scheduled|payment due|\\bif you spend|request for|would be|could be|minimum spend|حد ائتماني|لم يخصم|سيتم خصم|قيد الانتظار|مرفوض|كلمة المرور|verification|code|declin|refund|revers|cancel|failed|attempt|pending|authoriz|unsuccessful|insufficient|not (?:approved|completed|processed|successful)|cashback|offer|لم تتم|لم يتم|رمز|رفض|مرتجع|استرداد|إلغاء|فشل|رصيد غير كاف");
   private static final String NUMBER = "(?<![0-9.,-])((?:[0-9]{1,3}(?:,[0-9]{3}){1,2}|[0-9]{1,10})(?:\\.[0-9]{1,2})?)(?![0-9]|[.,][0-9])";
   private static final String CURRENCY = "(SAR|CAD|USD|EUR|GBP|AED|ريال)";
   private static final Pattern MONEY = Pattern.compile("(?iu)(?<![A-Z])"+CURRENCY+"\\s*"+NUMBER+"|"+NUMBER+"\\s*"+CURRENCY+"(?![A-Z])");
@@ -32,7 +32,8 @@ final class PurchaseParser {
       int digit = Character.digit(ch, 10);
       normalized.append(digit >= 0 ? (char) ('0' + digit) : ch == '٫' ? '.' : ch == '٬' ? ',' : ch);
     }
-    body = normalized.toString();
+    body = normalized.toString().replaceAll("[\\u200e\\u200f\\u061c]", "")
+        .replaceAll("(?iu)ريال سعودي|ر\\.س\\.?", "SAR");
     if (EXCLUDE.matcher(body).find()) return null;
     if (lastFour.equals("interac")) {
       if (!INTERAC.matcher(body).find() || body.matches("(?is).*(?:USD|GBP|EUR|SAR|AED|request|accept|click|https?:|claim|expires|not |could not|waiting|sent you|deposit now|will be).*")) return null;
@@ -41,10 +42,13 @@ final class PurchaseParser {
       if (incoming == outgoing) return null;
       return amount(body.replaceAll("(?i)CAD *[$]", "CAD ").replace("$", "CAD "), incoming ? "interac_in" : "interac_out");
     }
-    if (!PURCHASE.matcher(body).find()) return null;
+    if (!PURCHASE.matcher(body).find() || body.matches("(?isu).*(?:cash withdrawal|withdrawn|refund|reimbursement|سحب نقدي|حوالة|تم إيداع|تم ايداع).*")) return null;
     // Match a masked or explicitly labelled card, never an amount or reference number.
-    Pattern card = Pattern.compile("(?iu)(?:[x*•]{2,}\\s*|(?:ending(?: in)?|card|بطاقة)[: #*]*?)"+lastFour+"(?![0-9])");
+    Pattern card = Pattern.compile("(?iu)(?:[x*•]{2,}\\s*|(?<![\\p{L}\\p{N}])(?:ending(?: in| with)?|card|mada|بطاقة|مدى|المنتهية بـ?)[:\\s#*•-]*|(?<![\\p{L}\\p{N}])\\*)"+lastFour+"(?![0-9])");
     if (!card.matcher(body).find()) return null;
+    if (Pattern.compile("(?iu)(?:[x*•]{2,}|(?:card|بطاقة|مدى)[: #*•-]*)\\s*(?!" + lastFour + ")[0-9]{4}(?![0-9])").matcher(body).find()) return null;
+    // Remove card digits before looking for an amount, e.g. "••1234 SAR 48.50".
+    body = card.matcher(body).replaceAll(" ");
     if (body.toLowerCase(java.util.Locale.ROOT).contains("interac") && !body.matches("(?is).*(?:CAD|USD|GBP|EUR|SAR|AED).*")) {
       body = body.replace("$", "CAD ");
     }

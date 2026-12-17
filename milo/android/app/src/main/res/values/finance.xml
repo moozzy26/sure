@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <dimen name="purchase_spacing">20dp</dimen>
     <!-- Native equivalents of Milo's paper, ink and purple semantic tokens. -->
     <color name="milo_paper">#F8F7F2</color>
     <color name="milo_ink">#252526</color>

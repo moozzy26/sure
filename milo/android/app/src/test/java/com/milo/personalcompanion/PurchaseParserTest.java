@@ -27,6 +27,20 @@ public class PurchaseParserTest {
     assertEquals("CAD", PurchaseParser.parse("Interac debit purchase CAD $32.07 card **1234", "1234").currency);
   }
 
+  @Test public void debitAlertsAndMadaPurchases() {
+    assertEquals("48.50", PurchaseParser.parse("SAR 48.50 debited from card ending in 1234 at Market", "1234").amount);
+    assertEquals("48.50", PurchaseParser.parse("شراء نقاط بيع\nبطاقة:مدى *١٢٣٤\nبمبلغ:٤٨٫٥٠ ر.س\nالرصيد ٩٠٠ ريال", "1234").amount);
+    assertEquals("48.50", PurchaseParser.parse("Debit card payment\nCard ••1234 SAR 48.50", "1234").amount);
+    assertEquals("48.50", PurchaseParser.parse("POS payment SAR 48.50 with mada *1234", "1234").amount);
+    assertNull(PurchaseParser.parse("SAR 55 will be debited from card **1234", "1234"));
+    assertNull(PurchaseParser.parse("Card **1234 was not debited SAR 55", "1234"));
+    assertNull(PurchaseParser.parse("SAR 55 debited from card **1234 cash withdrawal", "1234"));
+    assertNull(PurchaseParser.parse("شراء بطاقة *1234 بمبلغ 55 ريال رمز التحقق", "1234"));
+    assertNull(PurchaseParser.parse("Debit card payment SAR 55 card **1234 or **5678", "1234"));
+    assertNull(PurchaseParser.parse("POS payment SAR 55 reference 1234", "1234"));
+    assertNull(PurchaseParser.parse("Payment due on card **1234 SAR 55", "1234"));
+  }
+
   @Test public void skipsAmbiguousOrUnsuccessfulAlerts() {
     String[] ignored = {
       "Purchase USD 12 / EUR 11 card **1234", "Refund of purchase SAR 12 card **1234",

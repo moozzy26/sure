@@ -30,6 +30,56 @@ import java.util.concurrent.Executors;
 
 /** Sure is the primary app. Native companion plugins are restricted to its configured HTTPS origin. */
 public class SureActivity extends BridgeActivity {
+  private Runnable enableSms;
+  private boolean directSetup;
+  private boolean setupOpen;
+
+  private void offerPurchaseSetup() {
+    android.content.SharedPreferences onboarding = getSharedPreferences("milo_onboarding", MODE_PRIVATE);
+    if (setupOpen || onboarding.getBoolean("purchase_source_v1", false) || isFinishing()) return;
+    setupOpen = true;
+    new androidx.appcompat.app.AlertDialog.Builder(this)
+        .setTitle("Check new SMS for bank purchases?")
+        .setMessage("Android gives Milo access to incoming SMS. Only matching bank alerts are processed on this phone. The amount, currency, direction, date and a duplicate identifier go to your account. Your inbox history stays private.")
+        .setNegativeButton("Not now", (d,w) -> onboarding.edit().putBoolean("purchase_source_v1", true).apply())
+        .setNeutralButton("Notifications", (d,w) -> {
+          onboarding.edit().putBoolean("purchase_source_v1", true).apply();
+          openPurchaseSetup(false);
+        })
+        .setPositiveButton("Yes", (d,w) -> {
+          onboarding.edit().putBoolean("purchase_source_v1", true).apply();
+          requestPurchaseSms(() -> openPurchaseSetup(true));
+        }).show();
+  }
+
+  void openPurchaseInbox() {
+    web.loadUrl(server + "/purchase_inbox");
+  }
+
+  private void openPurchaseSetup(boolean direct) {
+    if (isFinishing() || !FinanceUrl.trusted(web.getUrl(), server)) return;
+    if (getSharedPreferences("purchase_alerts", MODE_PRIVATE).contains("owner")) {
+      PurchaseSetup.show(this, server, "");
+      return;
+    }
+    directSetup = direct;
+    web.loadUrl(server + "/purchase_inbox");
+  }
+
+  private final androidx.activity.result.ActivityResultLauncher<String> smsPermission =
+      registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.RequestPermission(), granted -> {
+        Runnable pending = enableSms;
+        enableSms = null;
+        if (pending == null) return;
+        if (granted) pending.run();
+        else PurchaseSetup.smsDenied(this);
+      });
+
+  void requestPurchaseSms(Runnable action) {
+    enableSms = action;
+    smsPermission.launch(android.Manifest.permission.RECEIVE_SMS);
+  }
+
   private static final int IMPORT = 40, EXPORT = 41;
   private static final int MAX_BLOB_BYTES = 32 * 1024 * 1024;
   private WebView web;
@@ -181,6 +231,17 @@ public class SureActivity extends BridgeActivity {
               // The listener already verifies the trusted origin and main frame.
               clearPhoneSession(); return;
             }
+            if ("dashboardReady".equals(data.optString("action"))) { offerPurchaseSetup(); return; }
+            if ("pairPurchase".equals(data.optString("action"))) {
+              if ("/purchase_inbox/connect".equals(Uri.parse(v.getUrl()).getPath())) {
+                String code = data.optString("code");
+                if (code.matches("[a-f0-9-]{36}[.][a-f0-9]{48}")) {
+                  PurchaseSetup.show(this, server, code, directSetup);
+                  directSetup = false;
+                }
+              }
+              return;
+            }
             if ("print".equals(data.optString("action"))) { printPage(); return; }
             if (!"export".equals(data.optString("action"))) return;
             byte[] bytes = android.util.Base64.decode(data.getString("base64"), android.util.Base64.DEFAULT);
@@ -195,6 +256,9 @@ public class SureActivity extends BridgeActivity {
     // The export channel is scoped to the same trusted origin as the companion plugins.
     view.evaluateJavascript("(() => { if(window.__miloFinanceActions) return; window.__miloFinanceActions=true;"
       + "const sessionCheck=()=>{if(location.pathname==='/sessions/new')MiloFinanceActions.postMessage(JSON.stringify({action:'sessionEnded'}))};document.addEventListener('turbo:load',sessionCheck);sessionCheck();"
+      + "const purchaseSetup=()=>{if(document.querySelector('#milo-day')) MiloFinanceActions.postMessage(JSON.stringify({action:'dashboardReady'}));"
+      + "const code=document.querySelector('[data-phone-connection]');if(location.pathname==='/purchase_inbox/connect'&&code&&!code.dataset.opened){code.dataset.opened='1';MiloFinanceActions.postMessage(JSON.stringify({action:'pairPurchase',code:code.textContent.trim()}))}};"
+      + "document.addEventListener('turbo:load',purchaseSetup);purchaseSetup();"
       + "window.print=()=>MiloFinanceActions.postMessage(JSON.stringify({action:'print'}));"
       + "const original=HTMLAnchorElement.prototype.click;const blobs=new Map();const create=URL.createObjectURL.bind(URL),revoke=URL.revokeObjectURL.bind(URL);"
       + "URL.createObjectURL=b=>{const u=create(b);blobs.set(u,b);return u};URL.revokeObjectURL=u=>{blobs.delete(u);revoke(u)};"
@@ -207,6 +271,8 @@ public class SureActivity extends BridgeActivity {
       + "})()", null);
   }
   private void clearPhoneSession() {
+    enableSms = null;
+    directSetup = false;
     getSharedPreferences("purchase_alerts", MODE_PRIVATE).edit().clear().apply();
     web.clearHistory(); web.clearCache(true);
     new com.capacitorjs.plugins.localnotifications.LocalNotificationManager(
@@ -218,9 +284,10 @@ public class SureActivity extends BridgeActivity {
   private void goBack() { if (web.canGoBack()) web.goBack(); else finish(); }
   private void showMenu(View anchor) {
     PopupMenu menu = new PopupMenu(this, anchor);
-    String[] names = {"Reminders, lists, places & voice", "Overview & net worth", "Accounts", "Transactions", "Budgets", "Bills", "Goals", "Investments", "Reports", "Imports", "Rules", "Finance assistant", "Settings"};
+    String[] names = {"Reminders, lists, places & voice", "Overview & net worth", "Accounts", "Transactions", "Budgets", "Bills", "Goals", "Investments", "Reports", "Imports", "Rules", "Finance assistant", "Providers & settings"};
     String[] paths = {"/milo", "/", "/accounts", "/transactions", "/budgets", "/bills", "/goals", "/portfolio", "/reports", "/imports", "/rules", "/chats", "/settings/providers"};
     for (int i = 0; i < names.length; i++) { final String path = paths[i]; menu.getMenu().add(names[i]).setOnMenuItemClickListener(item -> { web.loadUrl(server + path); return true; }); }
+    menu.getMenu().add("Purchase inbox").setOnMenuItemClickListener(item -> { web.loadUrl(server + "/purchase_inbox"); return true; });
     menu.getMenu().add("Purchase alerts").setOnMenuItemClickListener(item -> {
       if (FinanceUrl.trusted(web.getUrl(), server) && "/purchase_inbox/connect".equals(Uri.parse(web.getUrl()).getPath())) {
         web.evaluateJavascript("document.querySelector('[data-phone-connection]')?.textContent || ''", encoded -> {
@@ -239,7 +306,7 @@ public class SureActivity extends BridgeActivity {
     menu.getMenu().add("Server connection").setOnMenuItemClickListener(item -> {
       startActivity(new Intent(this, MainActivity.class).putExtra("offline", true).putExtra("connection", true)); return true;
     });
-    menu.getMenu().add("Offline companion").setOnMenuItemClickListener(item -> {
+    menu.getMenu().add("Previous offline records").setOnMenuItemClickListener(item -> {
       startActivity(new Intent(this, MainActivity.class).putExtra("offline", true)); return true;
     });
     menu.getMenu().add(R.string.finance_refresh).setOnMenuItemClickListener(item -> { web.reload(); return true; });

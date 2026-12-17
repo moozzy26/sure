@@ -8,6 +8,7 @@ import { applyVoice, reviewVoice, VoiceDraft } from "../../lib/voice";
 import { listen, stopListening, cancelListening, pendingSpeech, acknowledgeSpeech, openMicrophoneSettings, SpeechPhase } from "../../lib/speech";
 const DRAFT_KEY="milo-voice-draft-v1";
 import Icon from "./Icon";
+import Button from "../ui/Button";
 type Props={data:Data;today:string;open:boolean;onClose:()=>void;commit:(data:Data,message:string,undo?:boolean)=>Promise<boolean>;onSaved:(draft:VoiceDraft)=>void;onUndo:()=>Promise<boolean>;canUndo:boolean};
 const labels={expense:"expense",income:"income",earning:"future earning",reminder:"reminder",task:"task",place:"place"};
 export default function VoiceCommands({data,today,open,onClose,commit,onSaved,onUndo,canUndo}:Props){
@@ -49,7 +50,7 @@ export default function VoiceCommands({data,today,open,onClose,commit,onSaved,on
       setDraft(next);pendingReminder.current=next.kind==="reminder"&&!next.due?next:null;
       if(next.kind==="reminder"&&!next.due)setError(next.date?"What time? Say ‘at 9 am’ or choose the date and time below.":"Choose a date and time for your reminder.");
       if(["expense","income","earning"].includes(next.kind)&&!next.amount)setError("The amount is unclear. Enter it below before saving.");
-      if(next.currency&&next.currency!==latest.current.currency)setError(`You said ${next.currency}; Milo uses ${latest.current.currency}. Enter the amount in ${latest.current.currency} below. No automatic currency conversion.`);
+      if(!(inSure() && ["income","expense"].includes(next.kind)) && next.currency&&next.currency!==latest.current.currency)setError(`You said ${next.currency}; Milo uses ${latest.current.currency}. Enter the amount in ${latest.current.currency} below. No automatic currency conversion.`);
     }catch(e){setDraft(null);setError((e as Error).message);}
   }
   async function speak(){
@@ -75,6 +76,14 @@ export default function VoiceCommands({data,today,open,onClose,commit,onSaved,on
   const offline=native();
   const microphoneAvailable=offline||!!browserRecognition();
   const financial=draft&&["income","expense","earning"].includes(draft.kind);
+  const ledger = inSure() && draft && (draft.kind === "expense" || draft.kind === "income");
+  function reviewInLedger() {
+    if (!ledger || !draft) return;
+    try {
+      sessionStorage.setItem(browserKey("payment-review"), JSON.stringify({ draft, text, id: recordId.current }));
+      window.location.assign("/milo?tab=work&review=1");
+    } catch { setError("Open Farm & gigs and enter your payment there."); }
+  }
   return <section className="voicePage" aria-label="Add by voice"><div className="voiceHeading"><button type="button" aria-label="Back from voice entry" onClick={()=>{session.current++;void cancelListening().catch(()=>{});onClose();}}><Icon name="arrow"/></button><h1>Add by voice</h1></div>
     {!offline&&<p className="voiceDraftNotice">{microphoneAvailable?"Browser voice may send audio to your browser’s speech provider and needs internet. Tap the microphone to start. For offline voice, use the installed Milo Android app.":"This browser does not support microphone transcription. Open Milo in Chrome, use the installed Android app, or type your command below."}</p>}
     <button className={`microphoneOrb ${listening?"listening":""}`} type="button" aria-label={listening?"Listening":"Start microphone"} disabled={listening||saving||!hydrated||!microphoneAvailable} onClick={()=>void speak()}><Icon name="mic" size={62}/></button>
@@ -85,8 +94,10 @@ export default function VoiceCommands({data,today,open,onClose,commit,onSaved,on
     {text&&<blockquote className="transcript">“{text}”</blockquote>}
     {!text&&<p className="voiceExample">“My salary is 5000 today”<br/>“I spent 20 on food today”</p>}
     {error&&<div><p className="banner error" role="alert">{error}</p>{offline&&!listening&&<button type="button" className="secondary" onClick={()=>void openMicrophoneSettings().catch(e=>setError(e.message))}>Open microphone settings</button>}</div>}
-    {draft?.currency&&draft.currency!==data.currency&&<button type="button" className="secondary" onClick={()=>{setDraft({...draft,currency:data.currency});setError("");}}>Use this amount in {data.currency} (no conversion)</button>}
-    {draft&&<form id="voiceReview" onSubmit={e=>{e.preventDefault();void save();}}><h2>{labels[draft.kind][0].toUpperCase()+labels[draft.kind].slice(1)} ready to save</h2><div className="voiceFields">
+    {ledger && <div className="voiceFields"><p>Review the account, currency and amount in Farm &amp; gigs before saving.</p>
+      <Button onClick={reviewInLedger}>Review payment</Button></div>}
+    {!ledger && draft?.currency&&draft.currency!==data.currency&&<button type="button" className="secondary" onClick={()=>{setDraft({...draft,currency:data.currency});setError("");}}>Use this amount in {data.currency} (no conversion)</button>}
+    {!ledger && draft&&<form id="voiceReview" onSubmit={e=>{e.preventDefault();void save();}}><h2>{labels[draft.kind][0].toUpperCase()+labels[draft.kind].slice(1)} ready to save</h2><div className="voiceFields">
       {financial&&<><label>Amount ({data.currency})<input aria-label={`Voice amount (${data.currency})`} required type="number" min="0.01" step="0.01" inputMode="decimal" value={draft.amount} onChange={e=>setDraft({...draft,amount:e.target.value,currency:data.currency})}/></label><label>Category<select value={draft.category} onChange={e=>setDraft({...draft,category:e.target.value})}>{["Everyday","Food","Transport","Home","Health","Shopping","Salary","Freelance","Gift","Other"].map(c=><option key={c}>{c}</option>)}</select></label><label>{draft.kind==="earning"?"Expected date":"Date"}<input required type="date" max={draft.kind==="earning"?undefined:today} value={draft.date} onChange={e=>setDraft({...draft,date:e.target.value})}/></label></>}
       <label>{financial?"Note":"Name"}<input required maxLength={150} value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})}/></label>
       {draft.kind==="reminder"&&<label>Date and time<input required type="datetime-local" value={draft.due} onChange={e=>setDraft({...draft,due:e.target.value})}/></label>}

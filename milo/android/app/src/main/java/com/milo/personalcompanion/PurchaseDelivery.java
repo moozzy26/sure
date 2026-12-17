@@ -37,7 +37,10 @@ public class PurchaseDelivery extends JobService {
       for (String key : new String[]{"amount","currency","date","event_id","kind"}) payload.put(key,alert.getString(key));
       try (OutputStream out = http.getOutputStream()) { out.write(payload.toString().getBytes(StandardCharsets.UTF_8)); }
       int status = http.getResponseCode();
-      prefs.edit().putString("status", status/100==2 ? "Purchase received" : "Delivery returned "+status).apply();
+      if (status / 100 == 2) PurchaseCapture.status(this, "Purchase received");
+      else if (status == 401) PurchaseCapture.status(this, "Connection expired. Generate a new code in Purchase inbox.");
+      else if (status == 422) PurchaseCapture.status(this, "Check the account currency and payment date.");
+      else PurchaseCapture.status(this, "Delivery returned " + status);
       return status == 408 || status == 429 || status >= 500;
     } catch (Exception failure) { return true; }
     finally { if (http != null) http.disconnect(); }
