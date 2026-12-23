@@ -61,4 +61,44 @@ class PurchaseAlertsControllerTest < ActionDispatch::IntegrationTest
       assert_response :unauthorized
     end
   end
+
+  test "withdrawals move funds once and never count either leg as spending" do
+    assert_difference -> { Transfer.count }, 1 do
+      2.times { post "/purchase_alerts", headers: @auth, params: @purchase.merge(kind: "withdrawal"), as: :json }
+    end
+    assert_response :ok
+    entry = @account.entries.find_by!(external_id: @purchase[:event_id])
+    assert_equal "Cash withdrawal", entry.name
+    assert_equal BigDecimal("48.50"), entry.amount
+    transfer = Transfer.find_by!(outflow_transaction: entry.transaction)
+    assert_equal "cash", transfer.to_account.accountable.subtype
+    assert_equal @account.currency, transfer.to_account.currency
+    assert_equal @user, transfer.to_account.owner
+    assert_equal(-entry.amount, transfer.inflow_transaction.entry.amount)
+    [ transfer.inflow_transaction, transfer.outflow_transaction ].each do |transaction|
+      assert_includes Transaction::BUDGET_EXCLUDED_KINDS, transaction.kind
+    end
+    assert_no_difference -> { Account.count } do
+      post "/purchase_alerts", headers: @auth, params: @purchase.merge(kind: "withdrawal", event_id: "c" * 64), as: :json
+      assert_response :created
+    end
+  end
+
+  test "a recovered alert and its later automatic delivery share a single entry" do
+    assert_difference -> { @account.entries.count }, 1 do
+      post "/purchase_alerts", headers: @auth, params: @purchase.merge(manual: true, merchant: "Green Market"), as: :json
+      assert_response :created
+      post "/purchase_alerts", headers: @auth, params: @purchase.merge(event_id: "b" * 64, recovery_id: @purchase[:event_id]), as: :json
+      assert_response :ok
+      post "/purchase_alerts", headers: @auth, params: @purchase.merge(manual: true, event_id: "c" * 64), as: :json
+      assert_response :conflict
+    end
+    assert_equal "Green Market", @account.entries.find_by!(external_id: @purchase[:event_id]).name
+  end
+
+  test "invalid merchant data falls back to the generic transaction name" do
+    post "/purchase_alerts", headers: @auth, params: @purchase.merge(merchant: "Card 12345678"), as: :json
+    assert_response :created
+    assert_equal "Card purchase", @account.entries.find_by!(external_id: @purchase[:event_id]).name
+  end
 end

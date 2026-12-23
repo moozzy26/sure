@@ -34,7 +34,7 @@ public class PurchaseParserTest {
     assertEquals("48.50", PurchaseParser.parse("POS payment SAR 48.50 with mada *1234", "1234").amount);
     assertNull(PurchaseParser.parse("SAR 55 will be debited from card **1234", "1234"));
     assertNull(PurchaseParser.parse("Card **1234 was not debited SAR 55", "1234"));
-    assertNull(PurchaseParser.parse("SAR 55 debited from card **1234 cash withdrawal", "1234"));
+    assertEquals("withdrawal", PurchaseParser.parse("SAR 55 debited from card **1234 cash withdrawal", "1234").kind);
     assertNull(PurchaseParser.parse("شراء بطاقة *1234 بمبلغ 55 ريال رمز التحقق", "1234"));
     assertNull(PurchaseParser.parse("Debit card payment SAR 55 card **1234 or **5678", "1234"));
     assertNull(PurchaseParser.parse("POS payment SAR 55 reference 1234", "1234"));
@@ -49,5 +49,29 @@ public class PurchaseParserTest {
       "Purchase on card **1234 for SAR -5", "Purchase on card **1234 for SAR 1,25"
     };
     for (String alert : ignored) assertNull(alert, PurchaseParser.parse(alert, "1234"));
+  }
+
+  @Test public void separatesMerchantFromPurchaseDetails() {
+    PurchaseParser result = PurchaseParser.parse("Purchase amount: SAR 28.50\nMerchant Name: Green Market\nCard: **1234\nBalance SAR 900", "1234");
+    assertEquals("28.50", result.amount);
+    assertEquals("Green Market", result.merchant);
+    assertEquals("Market", PurchaseParser.parse("Purchase SAR 48.50 at Market using card **1234", "1234").merchant);
+    assertEquals("متجر الأمل", PurchaseParser.parse("شراء\nبطاقة:مدى *١٢٣٤\nبمبلغ:٤٨٫٥٠ ر.س\nلدى:متجر الأمل", "1234").merchant);
+    assertNull(PurchaseParser.parse("Purchase amount: SAR 25 Merchant: Card 12345678\nCard **1234", "1234").merchant);
+    assertNull(PurchaseParser.parse("OTP for purchase SAR 20 at Market card **1234", "1234"));
+  }
+
+  @Test public void onlyConfirmedCashWithdrawalsWithOneAmountAndMatchingCard() {
+    PurchaseParser atm = PurchaseParser.parse("ATM withdrawal SAR 200.00 card **1234 balance SAR 450", "1234");
+    assertEquals("withdrawal", atm.kind);
+    assertEquals("200.00", atm.amount);
+    assertNull(atm.merchant);
+    assertEquals("withdrawal", PurchaseParser.parse("سحب نقدي\nبطاقة:مدى *١٢٣٤\nبمبلغ:٢٠٠ ريال", "1234").kind);
+    for (String text : new String[]{"Cash withdrawal limit SAR 200", "Declined ATM withdrawal SAR 200",
+        "Cash withdrawal SAR 200 Fee SAR 5", "ATM withdrawal request SAR 200", "سحب نقدي مرفوض 200 ريال",
+        "Cash withdrawal reversed SAR 200", "ATM withdrawal SAR 200 OTP 123456", "Purchase SAR 10 cash withdrawal"}) {
+      assertNull(text, PurchaseParser.parse(text + " card **1234", "1234"));
+    }
+    assertNull(PurchaseParser.parse("ATM withdrawal SAR 200 card **5678", "1234"));
   }
 }

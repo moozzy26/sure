@@ -63,35 +63,49 @@ final class PurchaseCapture {
       matchedSource = true;
       PurchaseParser purchase = PurchaseParser.parse(text.toString(), rule.substring(rule.lastIndexOf('/') + 1));
       if (purchase == null) continue;
-      schedule(context, sender, text, timestamp, rule, since, purchase);
+      schedule(context, sender, text, timestamp, rule, since, purchase, false);
       return;
     }
     if (matchedSource) status(context, "Alert skipped. Check the last four digits, currency and purchase wording.");
   }
 
-  private static void schedule(Context context, CharSequence sender, CharSequence text, long timestamp, String rule,
-                        long since, PurchaseParser purchase) {
+  private static String identifier(String identity) {
     try {
-      String identity = sender+"\n"+timestamp+"\n"+text;
       byte[] digest = MessageDigest.getInstance("SHA-256").digest(identity.getBytes(StandardCharsets.UTF_8));
       StringBuilder hex = new StringBuilder();
       for (byte b : digest) hex.append(String.format(Locale.ROOT,"%02x",b & 255));
-      String id = hex.toString();
-      PersistableBundle data = new PersistableBundle();
-      data.putString("event_id",id);
-      data.putString("amount",purchase.amount);
-      data.putString("currency",purchase.currency);
-      data.putString("date",new SimpleDateFormat("yyyy-MM-dd",Locale.ROOT).format(new Date(timestamp)));
-      data.putLong("since",since);
-      data.putString("rule",rule);
-      data.putString("kind",purchase.kind);
-      JobInfo job = new JobInfo.Builder(id.hashCode() & Integer.MAX_VALUE, new ComponentName(context,PurchaseDelivery.class))
-          // Avoid Android batching a small purchase with unrelated background jobs.
-          // A missed network constraint is retried by PurchaseDelivery.
-          .setExtras(data).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-          .setOverrideDeadline(0L).setPersisted(true).build();
-      int result = context.getSystemService(JobScheduler.class).schedule(job);
-      status(context, result == JobScheduler.RESULT_SUCCESS ? "Purchase queued for delivery" : "Android could not queue this purchase");
+      return hex.toString();
     } catch (java.security.NoSuchAlgorithmException e) { throw new IllegalStateException(e); }
+  }
+
+  static boolean recover(Context context, String rule, long since, String text, long timestamp, PurchaseParser purchase) {
+    if (since <= 0 || since != prefs(context).getLong("since/" + rule, 0)) return false;
+    return schedule(context, "", text, timestamp, rule, since, purchase, true);
+  }
+
+  private static boolean schedule(Context context, CharSequence sender, CharSequence text, long timestamp, String rule,
+                        long since, PurchaseParser purchase, boolean manual) {
+    String date = new SimpleDateFormat("yyyy-MM-dd",Locale.ROOT).format(new Date(timestamp));
+    String recoveryId = identifier("recovery\n" + rule + "\n" + date + "\n" + text.toString().trim());
+    String id = manual ? recoveryId : identifier(sender+"\n"+timestamp+"\n"+text);
+    PersistableBundle data = new PersistableBundle();
+    data.putString("event_id",id);
+    data.putString("amount",purchase.amount);
+    data.putString("currency",purchase.currency);
+    data.putString("date", date);
+    data.putString("recovery_id", recoveryId);
+    data.putBoolean("manual", manual);
+    if (purchase.merchant != null) data.putString("merchant", purchase.merchant);
+    data.putLong("since",since);
+    data.putString("rule",rule);
+    data.putString("kind",purchase.kind);
+    JobInfo job = new JobInfo.Builder(id.hashCode() & Integer.MAX_VALUE, new ComponentName(context,PurchaseDelivery.class))
+        // Avoid Android batching a small purchase with unrelated background jobs.
+        // A missed network constraint is retried by PurchaseDelivery.
+        .setExtras(data).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+        .setOverrideDeadline(0L).setPersisted(true).build();
+    int result = context.getSystemService(JobScheduler.class).schedule(job);
+    status(context, result == JobScheduler.RESULT_SUCCESS ? "Purchase queued for delivery" : "Android could not queue this purchase");
+    return result == JobScheduler.RESULT_SUCCESS;
   }
 }

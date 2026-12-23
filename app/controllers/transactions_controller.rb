@@ -792,6 +792,10 @@ class TransactionsController < ApplicationController
       @selected_account_id = Current.user.default_account_for_transactions&.id ||
         @manual_accounts.find { |account| account.id == prefs["last_transaction_account"] }&.id
       @selected_account_id ||= @manual_accounts.first.id if @manual_accounts.one?
+      unless @selected_account_id
+        linked = prefs.fetch("purchase_phones", {}).values.pluck("account_id").uniq
+        @selected_account_id = @manual_accounts.find { |account| account.id == linked.first }&.id if linked.one?
+      end
       @transaction_currencies = @account_currencies.merge(prefs.fetch("transaction_currencies", {}).slice(*@account_currencies.keys))
       @categories = Current.family.categories.alphabetically_by_hierarchy.to_a
       @merchants = Current.family.available_merchants_for(Current.user).with_attached_logo.alphabetically.to_a
