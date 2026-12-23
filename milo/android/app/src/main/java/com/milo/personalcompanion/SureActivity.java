@@ -41,7 +41,7 @@ public class SureActivity extends BridgeActivity {
     setupOpen = true;
     new androidx.appcompat.app.AlertDialog.Builder(this)
         .setTitle("Check new SMS for bank purchases?")
-        .setMessage("Android gives Milo access to incoming SMS. Only matching bank alerts are processed on this phone. The amount, currency, direction, date and a duplicate identifier go to your account. Your inbox history stays private.")
+        .setMessage("Android gives Milo access to incoming SMS. Only matching bank alerts are processed on this phone. Milo sends amount, currency, date, payment type, recognized merchant and duplicate identifiers to your account. ATM withdrawals move to cash. Your inbox history stays private.")
         .setNegativeButton("Not now", (d,w) -> onboarding.edit().putBoolean("purchase_source_v1", true).apply())
         .setNeutralButton("Notifications", (d,w) -> {
           onboarding.edit().putBoolean("purchase_source_v1", true).apply();

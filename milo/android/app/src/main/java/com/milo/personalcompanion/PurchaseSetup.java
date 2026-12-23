@@ -60,7 +60,7 @@ final class PurchaseSetup {
         + (notifications ? "on" : "off") + "\n" + prefs.getString("status", "No recent delivery status"));
     boolean sameServer = server.equals(prefs.getString("server", ""));
     if (sameServer && prefs.contains("owner")) {
-      note(activity, form, "Tap a connection to change its source or test an alert.");
+      note(activity, form, "Tap a connection to change its source or import a missed alert. Purchases include the merchant when recognized. Withdrawals move to cash.");
       for (String key : prefs.getAll().keySet()) {
         if (!key.startsWith("token/")) continue;
         String rule = key.substring(6);
@@ -124,11 +124,13 @@ final class PurchaseSetup {
 
   private static void choose(SureActivity activity, String server, SharedPreferences prefs,
                              String rule, String token, boolean pairing) {
-    String[] choices = {"Direct SMS", "Messages notifications", "Bank app notifications", "Test a message privately"};
+    String[] choices = pairing
+        ? new String[]{"Direct SMS", "Messages notifications", "Bank app notifications"}
+        : new String[]{"Direct SMS", "Messages notifications", "Bank app notifications", "Test or import one alert"};
     new AlertDialog.Builder(activity).setTitle("Choose one source per card")
         .setItems(choices, (d, which) -> {
           if (which == 3) {
-            testMessage(activity, rule.substring(rule.lastIndexOf('/') + 1));
+            testMessage(activity, rule, prefs.getLong("since/" + rule, 0));
             return;
           }
           if (which == 0) {
@@ -189,20 +191,48 @@ final class PurchaseSetup {
             new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + activity.getPackageName())))).show();
   }
 
-  private static void testMessage(SureActivity activity, String digits) {
+  private static void testMessage(SureActivity activity, String rule, long since) {
     EditText input = new EditText(activity);
-    input.setHint("Paste a purchase alert without private details");
+    input.setHint("Paste one bank alert");
     input.setSaveEnabled(false);
+    input.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
+        | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
     if (Build.VERSION.SDK_INT >= 26) input.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_NO);
-    new AlertDialog.Builder(activity).setTitle("Test only · no transaction")
-        .setMessage("Keep the last four digits and currency. Never paste a PIN or verification code.")
-        .setView(input).setNegativeButton("Cancel", null).setPositiveButton("Test", (d,w) -> {
-          PurchaseParser result = PurchaseParser.parse(input.getText().toString(), digits);
+    new AlertDialog.Builder(activity).setTitle("Check one alert privately")
+        .setMessage("Keep the last four digits and currency. Never paste a PIN or verification code. Preview stays on this phone.")
+        .setView(input).setNegativeButton("Cancel", null).setPositiveButton("Preview", (d,w) -> {
+          String text = input.getText().toString().trim();
           input.getText().clear();
-          new AlertDialog.Builder(activity).setTitle(result == null ? "No safe match" : "Recognized")
-              .setMessage(result == null ? "Check the last four digits, currency and wording. You can enter it in Farm & gigs."
-                  : result.currency + " " + result.amount + (result.kind.equals("interac_in") ? " in" : " out") + ". Nothing was saved.")
-              .setPositiveButton("OK", null).show();
+          PurchaseParser result = PurchaseParser.parse(text, rule.substring(rule.lastIndexOf('/') + 1));
+          if (result == null) {
+            new AlertDialog.Builder(activity).setTitle("No safe match")
+                .setMessage("Check the card digits, amount and currency. You can also use Add transaction.")
+                .setPositiveButton("OK", null).show();
+            return;
+          }
+          String label = result.kind.equals("withdrawal") ? "Transfer to cash" :
+              result.kind.equals("interac_in") ? "Interac received" : result.kind.equals("interac_out") ? "Interac sent" :
+              result.merchant == null ? "Card purchase" : result.merchant;
+          String summary = label + " · " + result.currency + " " + result.amount;
+          new AlertDialog.Builder(activity).setTitle("Preview only")
+              .setMessage(summary + "\nNothing has been saved. Choose the date on your bank alert to import this once.")
+              .setNegativeButton("Close", null)
+              .setPositiveButton("Choose date", (a,b) -> {
+                java.util.Calendar date = java.util.Calendar.getInstance();
+                android.app.DatePickerDialog picker = new android.app.DatePickerDialog(activity, (v,year,month,day) -> {
+                  date.set(year,month,day,12,0,0);
+                  String when = android.text.format.DateFormat.getDateFormat(activity).format(date.getTime());
+                  new AlertDialog.Builder(activity).setTitle("Record this alert?")
+                      .setMessage(summary + "\n" + when + "\nCheck your transactions first. Milo sends the details shown and a duplicate identifier, never the message body.")
+                      .setNegativeButton("Cancel", null).setPositiveButton("Record once", (x,y) -> {
+                        boolean queued = PurchaseCapture.recover(activity, rule, since, text, date.getTimeInMillis(), result);
+                        Toast.makeText(activity, queued ? "Queued. Check Purchase alerts for the result." :
+                            "Could not queue. Check your connection in Purchase alerts.", Toast.LENGTH_LONG).show();
+                      }).show();
+                }, date.get(java.util.Calendar.YEAR), date.get(java.util.Calendar.MONTH), date.get(java.util.Calendar.DAY_OF_MONTH));
+                picker.getDatePicker().setMaxDate(System.currentTimeMillis());
+                picker.show();
+              }).show();
         }).show();
   }
 

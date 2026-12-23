@@ -34,11 +34,13 @@ public class PurchaseDelivery extends JobService {
       http.setRequestProperty("Authorization","Bearer "+token);
       http.setRequestProperty("Content-Type","application/json");
       JSONObject payload = new JSONObject();
-      for (String key : new String[]{"amount","currency","date","event_id","kind"}) payload.put(key,alert.getString(key));
+      for (String key : new String[]{"amount","currency","date","event_id","kind","merchant","recovery_id"}) payload.put(key,alert.getString(key));
+      payload.put("manual",alert.getBoolean("manual",false));
       try (OutputStream out = http.getOutputStream()) { out.write(payload.toString().getBytes(StandardCharsets.UTF_8)); }
       int status = http.getResponseCode();
       if (status / 100 == 2) PurchaseCapture.status(this, "Purchase received");
       else if (status == 401) PurchaseCapture.status(this, "Connection expired. Generate a new code in Purchase inbox.");
+      else if (status == 409) PurchaseCapture.status(this, "Possible duplicate. Check transactions for that date and amount. No new entry added.");
       else if (status == 422) PurchaseCapture.status(this, "Check the account currency and payment date.");
       else PurchaseCapture.status(this, "Delivery returned " + status);
       return status == 408 || status == 429 || status >= 500;
